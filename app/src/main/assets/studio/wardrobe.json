@@ -1,0 +1,5345 @@
+[
+ {
+  "ids": [
+   "000708"
+  ],
+  "name": "Eclipse",
+  "costume": "Dream Bride",
+  "date": "2025-06-19",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Eclipse",
+   "伊柯利普斯",
+   "エクリプス",
+   "이클립스",
+   "Dream Bride",
+   "梦中的新娘",
+   "夢の中の花嫁",
+   "夢中的新娘",
+   "꿈속의 신부"
+  ]
+ },
+ {
+  "ids": [
+   "000202"
+  ],
+  "name": "Justia",
+  "costume": "White Reaper",
+  "date": "2023-06-22",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Justia",
+   "悠丝缇亚",
+   "ユースティア",
+   "悠絲緹亞",
+   "유스티아",
+   "White Reaper",
+   "皎洁死神",
+   "白い死神",
+   "皎潔死神",
+   "하얀 사신"
+  ]
+ },
+ {
+  "ids": [
+   "000203"
+  ],
+  "name": "Justia",
+  "costume": "Blood Glutton",
+  "date": "2024-02-07",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Justia",
+   "悠丝缇亚",
+   "ユースティア",
+   "悠絲緹亞",
+   "유스티아",
+   "Blood Glutton",
+   "血之贪食者",
+   "血の貪食者",
+   "血之貪食者",
+   "피의 탐식자"
+  ]
+ },
+ {
+  "ids": [
+   "000106"
+  ],
+  "name": "Lathel",
+  "costume": "Pool Party",
+  "date": "2023-08-02",
+  "element": "fire",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Lathel",
+   "拉德尔",
+   "ラテル",
+   "拉德爾",
+   "라텔",
+   "Pool Party",
+   "泳池派对",
+   "プールパーティ",
+   "泳池派對",
+   "풀 파티"
+  ]
+ },
+ {
+  "ids": [
+   "002401"
+  ],
+  "name": "Diana",
+  "costume": "Adventurer of the Unknown",
+  "date": "2023-10-26",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Diana",
+   "黛安娜",
+   "ディアナ",
+   "디아나",
+   "Adventurer of the Unknown",
+   "未知探究者",
+   "未知の探求者",
+   "未知的探究者",
+   "미지의 탐구자"
+  ]
+ },
+ {
+  "ids": [
+   "000506"
+  ],
+  "name": "Rou",
+  "costume": "Stray Cat",
+  "date": "2024-12-05",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Rou",
+   "鲁",
+   "ルゥ",
+   "魯",
+   "루",
+   "Stray Cat",
+   "流浪猫",
+   "ストレイ・キャット",
+   "流浪貓",
+   "스트레이 캣"
+  ]
+ },
+ {
+  "ids": [
+   "000801"
+  ],
+  "name": "Rubia",
+  "costume": "Thorn of the Desert",
+  "date": "2023-06-22",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Rubia",
+   "露比雅",
+   "ルヴィア",
+   "루비아",
+   "Thorn of the Desert",
+   "沙漠之刺",
+   "砂漠の棘",
+   "사막의 가시"
+  ]
+ },
+ {
+  "ids": [
+   "000301"
+  ],
+  "name": "Scheherazade",
+  "costume": "The Lapis Witch",
+  "date": "2023-06-22",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Scheherazade",
+   "莎赫拉查德",
+   "シェラザード",
+   "세헤라자드",
+   "The Lapis Witch",
+   "苍蓝魔女",
+   "蒼の魔女",
+   "蒼藍魔女",
+   "푸른 마녀"
+  ]
+ },
+ {
+  "ids": [
+   "000304"
+  ],
+  "name": "Scheherazade",
+  "costume": "Code Name S",
+  "date": "2023-06-22",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Scheherazade",
+   "莎赫拉查德",
+   "シェラザード",
+   "세헤라자드",
+   "Code Name S",
+   "代号S",
+   "コードネームS",
+   "代號S",
+   "코드네임 S"
+  ]
+ },
+ {
+  "ids": [
+   "000306"
+  ],
+  "name": "Scheherazade",
+  "costume": "Pool Party",
+  "date": "2023-08-10",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Scheherazade",
+   "莎赫拉查德",
+   "シェラザード",
+   "세헤라자드",
+   "Pool Party",
+   "泳池派对",
+   "プールパーティ",
+   "泳池派對",
+   "풀 파티"
+  ]
+ },
+ {
+  "ids": [
+   "000707"
+  ],
+  "name": "Eclipse",
+  "costume": "Beach Vacation",
+  "date": "2024-09-05",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Eclipse",
+   "伊柯利普斯",
+   "エクリプス",
+   "이클립스",
+   "Beach Vacation",
+   "海滨度假",
+   "ビーチバカンス",
+   "海邊度假",
+   "비치 바캉스"
+  ]
+ },
+ {
+  "ids": [
+   "000403"
+  ],
+  "name": "Gray",
+  "costume": "Vanguard",
+  "date": "2023-06-22",
+  "element": "wind",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Gray",
+   "格雷",
+   "グレイ",
+   "그레이",
+   "Vanguard",
+   "先锋大将",
+   "先鋒隊",
+   "先鋒大將",
+   "선봉장"
+  ]
+ },
+ {
+  "ids": [
+   "000504"
+  ],
+  "name": "Rou",
+  "costume": "Nature's Claw",
+  "date": "2023-06-22",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Rou",
+   "鲁",
+   "ルゥ",
+   "魯",
+   "루",
+   "Nature's Claw",
+   "自然之爪",
+   "自然の爪",
+   "自然的腳爪",
+   "자연의 발톱"
+  ]
+ },
+ {
+  "ids": [
+   "000204"
+  ],
+  "name": "Justia",
+  "costume": "Kendo Club",
+  "date": "2023-06-22",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Justia",
+   "悠丝缇亚",
+   "ユースティア",
+   "悠絲緹亞",
+   "유스티아",
+   "Kendo Club",
+   "剑道社",
+   "剣道部",
+   "劍道社",
+   "검도부"
+  ]
+ },
+ {
+  "ids": [
+   "000601"
+  ],
+  "name": "Olstein",
+  "costume": "The Fiend Scholar",
+  "date": "2023-06-22",
+  "element": "wind",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Olstein",
+   "奥尔施塔因",
+   "オルシュタイン",
+   "奧爾施塔因",
+   "올슈타인",
+   "The Fiend Scholar",
+   "魔物学家",
+   "魔物学者",
+   "魔獸學家",
+   "마물학자"
+  ]
+ },
+ {
+  "ids": [
+   "003401"
+  ],
+  "name": "Morpeah",
+  "costume": "Beach Vacation",
+  "date": "2024-08-22",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Morpeah",
+   "墨菲亚",
+   "モルフェア",
+   "墨菲亞",
+   "모르페아",
+   "Beach Vacation",
+   "海滨度假",
+   "ビーチバカンス",
+   "海邊度假",
+   "비치 바캉스"
+  ]
+ },
+ {
+  "ids": [
+   "001004"
+  ],
+  "name": "Sylvia",
+  "costume": "Admiral",
+  "date": "2023-08-23",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Sylvia",
+   "席比雅",
+   "シルヴィア",
+   "실비아",
+   "Admiral",
+   "海军队长",
+   "海軍隊長",
+   "海軍上將",
+   "해군 대장"
+  ]
+ },
+ {
+  "ids": [
+   "000701"
+  ],
+  "name": "Eclipse",
+  "costume": "Dimension Witch",
+  "date": "2023-06-22",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Eclipse",
+   "伊柯利普斯",
+   "エクリプス",
+   "이클립스",
+   "Dimension Witch",
+   "空间魔女",
+   "空間の魔女",
+   "空間魔女",
+   "공간의 마녀"
+  ]
+ },
+ {
+  "ids": [
+   "003303"
+  ],
+  "name": "Nebris",
+  "costume": "New Hire",
+  "date": "2024-12-05",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   1
+  ],
+  "aliases": [
+   "Nebris",
+   "内布利斯",
+   "ネブリス",
+   "內布利斯",
+   "네브리스",
+   "New Hire",
+   "新进员工",
+   "新入社員",
+   "新進員工",
+   "신입 사원"
+  ]
+ },
+ {
+  "ids": [
+   "020201"
+  ],
+  "name": "Yomi",
+  "costume": "Gentle Destroyer",
+  "date": "2024-10-02",
+  "element": "wind",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Yomi",
+   "咏",
+   "詠",
+   "요미",
+   "Gentle Destroyer",
+   "温和的破坏者",
+   "穏やかな破壊者",
+   "溫和的破壞者",
+   "온화한 파괴자"
+  ]
+ },
+ {
+  "ids": [
+   "020501"
+  ],
+  "name": "Hikage",
+  "costume": "Kind Ruthlessness",
+  "date": "2024-10-02",
+  "element": "wind",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Hikage",
+   "日影",
+   "히카게",
+   "Kind Ruthlessness",
+   "和蔼的无情",
+   "優しき無情",
+   "和藹的無情",
+   "상냥한 무정"
+  ]
+ },
+ {
+  "ids": [
+   "003301"
+  ],
+  "name": "Nebris",
+  "costume": "Labyrinth Gatekeeper",
+  "date": "2024-09-26",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "0033",
+  "dating": [],
+  "aliases": [
+   "Nebris",
+   "内布利斯",
+   "ネブリス",
+   "內布利斯",
+   "네브리스",
+   "Labyrinth Gatekeeper",
+   "迷宫的门卫",
+   "迷宮の門番",
+   "迷宮的門衛",
+   "미궁의 문지기"
+  ]
+ },
+ {
+  "ids": [
+   "002406"
+  ],
+  "name": "Diana",
+  "costume": "Anti-dystopia",
+  "date": "2024-01-04",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Diana",
+   "黛安娜",
+   "ディアナ",
+   "디아나",
+   "Anti-dystopia",
+   "反乌托邦",
+   "アンチ・ディストピア",
+   "反烏托邦",
+   "안티 디스토피아"
+  ]
+ },
+ {
+  "ids": [
+   "000401"
+  ],
+  "name": "Gray",
+  "costume": "The Sharpshooter of the Mist",
+  "date": "2023-06-22",
+  "element": "wind",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Gray",
+   "格雷",
+   "グレイ",
+   "그레이",
+   "The Sharpshooter of the Mist",
+   "迷雾神射手",
+   "霧の名射手",
+   "迷霧神射手",
+   "안개의 명사수"
+  ]
+ },
+ {
+  "ids": [
+   "003402"
+  ],
+  "name": "Morpeah",
+  "costume": "Daydream Bunny",
+  "date": "2024-12-17",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   2
+  ],
+  "aliases": [
+   "Morpeah",
+   "墨菲亚",
+   "モルフェア",
+   "墨菲亞",
+   "모르페아",
+   "Daydream Bunny",
+   "白日梦兔女郎",
+   "デイドリーム・バニー",
+   "白日夢兔女郎",
+   "데이드림 바니"
+  ]
+ },
+ {
+  "ids": [
+   "003203"
+  ],
+  "name": "Loen",
+  "costume": "Celebrity Bunny",
+  "date": "2024-12-17",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   3
+  ],
+  "aliases": [
+   "Loen",
+   "罗安",
+   "ロエン",
+   "羅安",
+   "로엔",
+   "Celebrity Bunny",
+   "名人兔女郎",
+   "セレブリティ・バニー",
+   "셀레브리티 바니"
+  ]
+ },
+ {
+  "ids": [
+   "001206"
+  ],
+  "name": "Liatris",
+  "costume": "Neon Stalker",
+  "date": "2023-09-13",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Liatris",
+   "莉亚特里斯",
+   "リアトリス",
+   "莉亞特里斯",
+   "리아트리스",
+   "Neon Stalker",
+   "霓虹跟踪狂",
+   "ネオン・ストーカー",
+   "霓虹跟蹤狂",
+   "네온 스토커"
+  ]
+ },
+ {
+  "ids": [
+   "000101"
+  ],
+  "name": "Lathel",
+  "costume": "Herb Tracker",
+  "date": "2023-09-13",
+  "element": "fire",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Lathel",
+   "拉德尔",
+   "ラテル",
+   "拉德爾",
+   "라텔",
+   "Herb Tracker",
+   "草药猎人",
+   "薬草採集者",
+   "草藥獵人",
+   "약초 추적자"
+  ]
+ },
+ {
+  "ids": [
+   "001106"
+  ],
+  "name": "Teresse",
+  "costume": "Medical Club",
+  "date": "2024-03-14",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   4
+  ],
+  "aliases": [
+   "Teresse",
+   "泰瑞丝",
+   "テレーゼ",
+   "泰瑞絲",
+   "테레제",
+   "Medical Club",
+   "保健部",
+   "保健委員",
+   "保健社",
+   "양호부"
+  ]
+ },
+ {
+  "ids": [
+   "003202"
+  ],
+  "name": "Loen",
+  "costume": "Track and Field Team",
+  "date": "2024-07-18",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Loen",
+   "罗安",
+   "ロエン",
+   "羅安",
+   "로엔",
+   "Track and Field Team",
+   "田径社社员",
+   "陸上部 部員",
+   "田徑社社員",
+   "육상부 부원"
+  ]
+ },
+ {
+  "ids": [
+   "003101"
+  ],
+  "name": "Elpis",
+  "costume": "Hand of Salvation",
+  "date": "2023-06-22",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "300302",
+  "dating": [],
+  "aliases": [
+   "Elpis",
+   "厄尔比斯",
+   "エルピス",
+   "厄爾比斯",
+   "엘피스",
+   "Hand of Salvation",
+   "救赎之手",
+   "救いの手",
+   "救贖之手",
+   "구원의 손길"
+  ]
+ },
+ {
+  "ids": [
+   "003801"
+  ],
+  "name": "Liberta",
+  "costume": "Dark Saintess",
+  "date": "2025-03-13",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Liberta",
+   "黎维塔",
+   "リベルタ",
+   "黎維塔",
+   "리베르타",
+   "Dark Saintess",
+   "暗黑圣女",
+   "暗黒聖女",
+   "暗黑聖女",
+   "암흑 성녀"
+  ]
+ },
+ {
+  "ids": [
+   "000806"
+  ],
+  "name": "Rubia",
+  "costume": "Maid Name C",
+  "date": "2024-02-22",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Rubia",
+   "露比雅",
+   "ルヴィア",
+   "루비아",
+   "Maid Name C",
+   "女仆代号C",
+   "メイドネームC",
+   "女僕代號C",
+   "메이드네임 C"
+  ]
+ },
+ {
+  "ids": [
+   "020401"
+  ],
+  "name": "Yumi",
+  "costume": "Dancing Snowflake",
+  "date": "2024-10-17",
+  "element": "water",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Yumi",
+   "雪泉",
+   "유미",
+   "Dancing Snowflake",
+   "雪花之舞",
+   "雪花の舞",
+   "눈꽃의 춤"
+  ]
+ },
+ {
+  "ids": [
+   "063401"
+  ],
+  "name": "Julie",
+  "costume": "Healer",
+  "date": "2023-06-22",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Julie",
+   "茱莉",
+   "ジュリー",
+   "줄리",
+   "Healer",
+   "恢复师",
+   "回復師",
+   "恢復師",
+   "회복사"
+  ]
+ },
+ {
+  "ids": [
+   "001207"
+  ],
+  "name": "Liatris",
+  "costume": "Maid Name R",
+  "date": "2024-02-15",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Liatris",
+   "莉亚特里斯",
+   "リアトリス",
+   "莉亞特里斯",
+   "리아트리스",
+   "Maid Name R",
+   "女仆代号R",
+   "メイドネームR",
+   "女僕代號R",
+   "메이드네임 R"
+  ]
+ },
+ {
+  "ids": [
+   "000502"
+  ],
+  "name": "Rou",
+  "costume": "Red Riding Hood",
+  "date": "2023-09-26",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Rou",
+   "鲁",
+   "ルゥ",
+   "魯",
+   "루",
+   "Red Riding Hood",
+   "小红帽",
+   "赤ずきん",
+   "小紅帽",
+   "빨간모자"
+  ]
+ },
+ {
+  "ids": [
+   "060706"
+  ],
+  "name": "Rafina",
+  "costume": "Game Club",
+  "date": "2024-03-28",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Rafina",
+   "拉菲娜",
+   "ラフィーナ",
+   "라피나",
+   "Game Club",
+   "游戏社",
+   "ゲーム部",
+   "遊戲社",
+   "게임부"
+  ]
+ },
+ {
+  "ids": [
+   "020101"
+  ],
+  "name": "Roxy",
+  "costume": "Respected Master",
+  "date": "2024-05-23",
+  "element": "water",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Roxy",
+   "洛琪希",
+   "ロキシー",
+   "록시",
+   "Respected Master",
+   "受尊敬的师傅",
+   "尊敬される師匠",
+   "受尊敬的師傅",
+   "존경받는 스승"
+  ]
+ },
+ {
+  "ids": [
+   "000501"
+  ],
+  "name": "Rou",
+  "costume": "White Cat",
+  "date": "2023-06-22",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Rou",
+   "鲁",
+   "ルゥ",
+   "魯",
+   "루",
+   "White Cat",
+   "白色猫咪",
+   "白猫",
+   "白色貓咪",
+   "하얀 고양이"
+  ]
+ },
+ {
+  "ids": [
+   "003802"
+  ],
+  "name": "Liberta",
+  "costume": "Onsen Manager",
+  "date": "2025-01-31",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Liberta",
+   "黎维塔",
+   "リベルタ",
+   "黎維塔",
+   "리베르타",
+   "Onsen Manager",
+   "温泉管理员",
+   "温泉管理人",
+   "溫泉管理者",
+   "온천 관리인"
+  ]
+ },
+ {
+  "ids": [
+   "001201"
+  ],
+  "name": "Liatris",
+  "costume": "Rodev's Star",
+  "date": "2023-06-22",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Liatris",
+   "莉亚特里斯",
+   "リアトリス",
+   "莉亞特里斯",
+   "리아트리스",
+   "Rodev's Star",
+   "罗戴夫之星",
+   "ロデブの星",
+   "羅戴夫之星",
+   "로데브의 별"
+  ]
+ },
+ {
+  "ids": [
+   "063301"
+  ],
+  "name": "Cynthia",
+  "costume": "Warmth within the Severe Cold",
+  "date": "2023-06-22",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Cynthia",
+   "辛西亚",
+   "シンシア",
+   "辛西亞",
+   "신시아",
+   "Warmth within the Severe Cold",
+   "寒日温暖",
+   "酷寒の中の温もり",
+   "酷寒中的熱氣",
+   "혹한 속의 온기"
+  ]
+ },
+ {
+  "ids": [
+   "060602"
+  ],
+  "name": "Lecliss",
+  "costume": "Android Queen",
+  "date": "2023-06-22",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Lecliss",
+   "莱克莉斯",
+   "レクリス",
+   "萊克莉斯",
+   "레클리스",
+   "Android Queen",
+   "机械人女王",
+   "アンドロイドクイーン",
+   "安卓女王",
+   "안드로이드 퀸"
+  ]
+ },
+ {
+  "ids": [
+   "061002"
+  ],
+  "name": "Helena",
+  "costume": "B-Rank Idol",
+  "date": "2023-06-22",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Helena",
+   "海伦娜",
+   "ヘレナ",
+   "海倫娜",
+   "헬레나",
+   "B-Rank Idol",
+   "B级偶像",
+   "B級アイドル",
+   "B級偶像",
+   "B급 아이돌"
+  ]
+ },
+ {
+  "ids": [
+   "066801"
+  ],
+  "name": "Refithea",
+  "costume": "The Gluttonous",
+  "date": "2024-05-01",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Refithea",
+   "芮彼泰雅",
+   "レピテア",
+   "레피테아",
+   "The Gluttonous",
+   "贪婪之星",
+   "貪欲の星",
+   "貪婪之星",
+   "탐욕의 별"
+  ]
+ },
+ {
+  "ids": [
+   "020801"
+  ],
+  "name": "High Elf Archer",
+  "costume": "Daughter of Starwind",
+  "date": "2025-05-08",
+  "element": "wind",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "High Elf Archer",
+   "妖精弓手",
+   "엘프 궁수",
+   "Daughter of Starwind",
+   "星风之女",
+   "星風の娘",
+   "星風之女",
+   "별바람의 딸"
+  ]
+ },
+ {
+  "ids": [
+   "060501"
+  ],
+  "name": "Anastasia",
+  "costume": "Gentle Maid",
+  "date": "2023-08-31",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Anastasia",
+   "安娜塔西亚",
+   "アナスタシア",
+   "安娜塔西亞",
+   "아나스타샤",
+   "Gentle Maid",
+   "和善女仆",
+   "優しきメイド",
+   "和藹的女僕",
+   "상냥한 메이드"
+  ]
+ },
+ {
+  "ids": [
+   "060801"
+  ],
+  "name": "Elise",
+  "costume": "Lovely Lady",
+  "date": "2023-06-22",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Elise",
+   "爱丽洁",
+   "エリーゼ",
+   "愛麗潔",
+   "엘리제",
+   "Lovely Lady",
+   "可爱小姐",
+   "愛しいレディ",
+   "可愛的小姐",
+   "사랑스러운 아가씨"
+  ]
+ },
+ {
+  "ids": [
+   "003703"
+  ],
+  "name": "Blade",
+  "costume": "Young Lady",
+  "date": "2025-02-27",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Blade",
+   "布莱德",
+   "ブレイド",
+   "布萊德",
+   "블레이드",
+   "Young Lady",
+   "小公主",
+   "公女",
+   "소공녀"
+  ]
+ },
+ {
+  "ids": [
+   "001107"
+  ],
+  "name": "Teresse",
+  "costume": "Beachside Angel",
+  "date": "2024-08-14",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Teresse",
+   "泰瑞丝",
+   "テレーゼ",
+   "泰瑞絲",
+   "테레제",
+   "Beachside Angel",
+   "海滨天使",
+   "ビーチの天使",
+   "海邊天使",
+   "해변의 천사"
+  ]
+ },
+ {
+  "ids": [
+   "020002"
+  ],
+  "name": "Eris",
+  "costume": "Your Very Own Cat",
+  "date": "2024-06-05  ",
+  "element": "fire",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Eris",
+   "艾莉丝",
+   "エリス",
+   "艾莉絲",
+   "에리스",
+   "Your Very Own Cat",
+   "只属于你的猫咪",
+   "あなただけの猫",
+   "只屬於你的貓咪",
+   "당신만의 고양이"
+  ]
+ },
+ {
+  "ids": [
+   "003701"
+  ],
+  "name": "Blade",
+  "costume": "Apostle",
+  "date": "2025-02-13",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Blade",
+   "布莱德",
+   "ブレイド",
+   "布萊德",
+   "블레이드",
+   "Apostle",
+   "使徒",
+   "使者",
+   "사도"
+  ]
+ },
+ {
+  "ids": [
+   "060601"
+  ],
+  "name": "Lecliss",
+  "costume": "Killer Doll",
+  "date": "2023-06-22",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Lecliss",
+   "莱克莉斯",
+   "レクリス",
+   "萊克莉斯",
+   "레클리스",
+   "Killer Doll",
+   "杀人娃娃",
+   "殺人人形",
+   "殺人娃娃",
+   "살인 인형"
+  ]
+ },
+ {
+  "ids": [
+   "020102"
+  ],
+  "name": "Roxy",
+  "costume": "Emerging Desire",
+  "date": "2024-05-23",
+  "element": "water",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Roxy",
+   "洛琪希",
+   "ロキシー",
+   "록시",
+   "Emerging Desire",
+   "泄露的欲望",
+   "漏れ出る欲望",
+   "洩露的慾望",
+   "새어 나온 욕망"
+  ]
+ },
+ {
+  "ids": [
+   "020301"
+  ],
+  "name": "Yozakura",
+  "costume": "Fist of Conviction",
+  "date": "2024-10-02",
+  "element": "wind",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Yozakura",
+   "夜樱",
+   "夜桜",
+   "夜櫻",
+   "요자쿠라",
+   "Fist of Conviction",
+   "信念之拳",
+   "信念の拳",
+   "신념의 주먹"
+  ]
+ },
+ {
+  "ids": [
+   "000201"
+  ],
+  "name": "Justia",
+  "costume": "Knight of Blood",
+  "date": "2023-06-22",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Justia",
+   "悠丝缇亚",
+   "ユースティア",
+   "悠絲緹亞",
+   "유스티아",
+   "Knight of Blood",
+   "血骑士",
+   "鮮血の騎士",
+   "血騎士",
+   "피의 기사"
+  ]
+ },
+ {
+  "ids": [
+   "065802"
+  ],
+  "name": "Nartas",
+  "costume": "Anonymous Sage",
+  "date": "2023-12-14",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Nartas",
+   "纳罗达斯",
+   "ナルタス",
+   "納羅達斯",
+   "나르타스",
+   "Anonymous Sage",
+   "无名道士",
+   "名も無き道士",
+   "無名道士",
+   "무명도사"
+  ]
+ },
+ {
+  "ids": [
+   "000406"
+  ],
+  "name": "Gray",
+  "costume": "Pool Party",
+  "date": "2023-08-02",
+  "element": "wind",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Gray",
+   "格雷",
+   "グレイ",
+   "그레이",
+   "Pool Party",
+   "泳池派对",
+   "プールパーティ",
+   "泳池派對",
+   "풀 파티"
+  ]
+ },
+ {
+  "ids": [
+   "061101"
+  ],
+  "name": "Eleaneer",
+  "costume": "Piercing Magic Bow",
+  "date": "2023-06-22",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Eleaneer",
+   "艾尼尔",
+   "エレニール",
+   "艾尼爾",
+   "에레니르",
+   "Piercing Magic Bow",
+   "穿透魔弓",
+   "貫く魔弓",
+   "貫穿的魔弓",
+   "꿰뚫는 마궁"
+  ]
+ },
+ {
+  "ids": [
+   "060502"
+  ],
+  "name": "Anastasia",
+  "costume": "Fire Graffiti",
+  "date": "2023-08-31",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Anastasia",
+   "安娜塔西亚",
+   "アナスタシア",
+   "安娜塔西亞",
+   "아나스타샤",
+   "Fire Graffiti",
+   "热火涂鸦",
+   "ファイアグラフィティ",
+   "火之塗鴉",
+   "파이어 그라피티"
+  ]
+ },
+ {
+  "ids": [
+   "061404"
+  ],
+  "name": "Zenith",
+  "costume": "Poolside Guardian",
+  "date": "2025-07-03",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Zenith",
+   "杰尼斯",
+   "ジェニス",
+   "傑尼斯",
+   "제니스",
+   "Poolside Guardian",
+   "水上守护者",
+   "水遊びの守護者",
+   "水上守護者",
+   "물놀이 수호자"
+  ]
+ },
+ {
+  "ids": [
+   "061302"
+  ],
+  "name": "Dalvi",
+  "costume": "Bright Moon",
+  "date": "2023-12-07",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   20
+  ],
+  "aliases": [
+   "Dalvi",
+   "达非",
+   "キュウビ",
+   "達非",
+   "달비",
+   "Bright Moon",
+   "明月",
+   "명월"
+  ]
+ },
+ {
+  "ids": [
+   "060402"
+  ],
+  "name": "Celia",
+  "costume": "Descendant of the Great Witch",
+  "date": "2023-06-22",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Celia",
+   "西利亚",
+   "セリア",
+   "西利亞",
+   "셀리아",
+   "Descendant of the Great Witch",
+   "大魔女后裔",
+   "大魔女の末裔",
+   "大魔女的後裔",
+   "대마녀의 후예"
+  ]
+ },
+ {
+  "ids": [
+   "020601"
+  ],
+  "name": "Goblin Slayer",
+  "costume": "Orcbolg",
+  "date": "2025-05-08",
+  "element": "fire",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Goblin Slayer",
+   "哥布林杀手",
+   "ゴブリンスレイヤー",
+   "哥布林殺手",
+   "고블린 슬레이어",
+   "Orcbolg",
+   "小鬼杀手",
+   "小鬼を殺す者",
+   "小鬼殺手",
+   "소귀 살해자"
+  ]
+ },
+ {
+  "ids": [
+   "003501"
+  ],
+  "name": "Sacred Justia",
+  "costume": "Reclaimed Destiny",
+  "date": "2024-07-04",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Sacred Justia",
+   "神圣悠丝缇亚",
+   "神聖ユースティア",
+   "神聖悠絲緹亞",
+   "신성 유스티아",
+   "Reclaimed Destiny",
+   "找回的命运",
+   "取り戻せし運命",
+   "找回的命運",
+   "되찾은 운명"
+  ]
+ },
+ {
+  "ids": [
+   "066403"
+  ],
+  "name": "Angelica",
+  "costume": "Neon Savior",
+  "date": "2023-09-21",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   10
+  ],
+  "aliases": [
+   "Angelica",
+   "安洁莉卡",
+   "アンジェリカ",
+   "安潔莉卡",
+   "안젤리카",
+   "Neon Savior",
+   "霓虹救星",
+   "ネオン・セイヴァー",
+   "네온 세이비어"
+  ]
+ },
+ {
+  "ids": [
+   "000706"
+  ],
+  "name": "Eclipse",
+  "costume": "Nightmare Bunny",
+  "date": "2023-12-21",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   11
+  ],
+  "aliases": [
+   "Eclipse",
+   "伊柯利普斯",
+   "エクリプス",
+   "이클립스",
+   "Nightmare Bunny",
+   "恶梦兔女郎",
+   "ナイトメア・バニー",
+   "惡夢兔女郎",
+   "나이트메어 바니"
+  ]
+ },
+ {
+  "ids": [
+   "020001"
+  ],
+  "name": "Eris",
+  "costume": "Esteemed Adventurer",
+  "date": "2024-06-05",
+  "element": "fire",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Eris",
+   "艾莉丝",
+   "エリス",
+   "艾莉絲",
+   "에리스",
+   "Esteemed Adventurer",
+   "受祝福的冒险家",
+   "有望な冒険家",
+   "受祝福的冒險家",
+   "촉망받는 모험가"
+  ]
+ },
+ {
+  "ids": [
+   "061001"
+  ],
+  "name": "Helena",
+  "costume": "Top Idol",
+  "date": "2023-06-22",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Helena",
+   "海伦娜",
+   "ヘレナ",
+   "海倫娜",
+   "헬레나",
+   "Top Idol",
+   "顶尖偶像",
+   "トップアイドル",
+   "頂尖偶像",
+   "톱 아이돌"
+  ]
+ },
+ {
+  "ids": [
+   "001001"
+  ],
+  "name": "Sylvia",
+  "costume": "Desert Flower",
+  "date": "2023-06-22",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Sylvia",
+   "席比雅",
+   "シルヴィア",
+   "실비아",
+   "Desert Flower",
+   "沙漠之花",
+   "砂漠の華",
+   "사막의 꽃"
+  ]
+ },
+ {
+  "ids": [
+   "061402"
+  ],
+  "name": "Zenith",
+  "costume": "Robin Hood",
+  "date": "2023-10-26",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Zenith",
+   "杰尼斯",
+   "ジェニス",
+   "傑尼斯",
+   "제니스",
+   "Robin Hood",
+   "罗宾汉",
+   "ロビンフッド",
+   "羅賓漢",
+   "로빈 후드"
+  ]
+ },
+ {
+  "ids": [
+   "001101"
+  ],
+  "name": "Teresse",
+  "costume": "Angel of Destruction",
+  "date": "2023-06-22",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Teresse",
+   "泰瑞丝",
+   "テレーゼ",
+   "泰瑞絲",
+   "테레제",
+   "Angel of Destruction",
+   "毁灭天使",
+   "破壊の天使",
+   "破壞的天使",
+   "파괴의 천사"
+  ]
+ },
+ {
+  "ids": [
+   "060701"
+  ],
+  "name": "Rafina",
+  "costume": "Steel Engine",
+  "date": "2023-06-22",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Rafina",
+   "拉菲娜",
+   "ラフィーナ",
+   "라피나",
+   "Steel Engine",
+   "钢铁引擎",
+   "鋼のエンジン",
+   "鋼鐵引擎",
+   "강철엔진"
+  ]
+ },
+ {
+  "ids": [
+   "061102"
+  ],
+  "name": "Eleaneer",
+  "costume": "B-Rank Idol",
+  "date": "2023-06-22",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Eleaneer",
+   "艾尼尔",
+   "エレニール",
+   "艾尼爾",
+   "에레니르",
+   "B-Rank Idol",
+   "B级偶像",
+   "B級アイドル",
+   "B級偶像",
+   "B급 아이돌"
+  ]
+ },
+ {
+  "ids": [
+   "003403"
+  ],
+  "name": "Morpeah",
+  "costume": "Apostle",
+  "date": "2025-04-24",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Morpeah",
+   "墨菲亚",
+   "モルフェア",
+   "墨菲亞",
+   "모르페아",
+   "Apostle",
+   "使徒",
+   "使者",
+   "사도"
+  ]
+ },
+ {
+  "ids": [
+   "066402"
+  ],
+  "name": "Angelica",
+  "costume": "Pool Party",
+  "date": "2023-08-17",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Angelica",
+   "安洁莉卡",
+   "アンジェリカ",
+   "安潔莉卡",
+   "안젤리카",
+   "Pool Party",
+   "泳池派对",
+   "プールパーティ",
+   "泳池派對",
+   "풀 파티"
+  ]
+ },
+ {
+  "ids": [
+   "020701"
+  ],
+  "name": "Priestess",
+  "costume": "Earth Mother Believer",
+  "date": "2025-05-08",
+  "element": "light",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Priestess",
+   "女神官",
+   "여신관",
+   "Earth Mother Believer",
+   "地母神的祭司",
+   "地母神の愛娘",
+   "지모신의 사제"
+  ]
+ },
+ {
+  "ids": [
+   "065102"
+  ],
+  "name": "Yuri",
+  "costume": "Whitebolt",
+  "date": "2023-11-30",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Yuri",
+   "尤里",
+   "ユリ",
+   "유리",
+   "Whitebolt",
+   "白雷",
+   "백뢰"
+  ]
+ },
+ {
+  "ids": [
+   "060302"
+  ],
+  "name": "Alec",
+  "costume": "Sword Breaker",
+  "date": "2023-06-22",
+  "element": "fire",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Alec",
+   "艾瑞克",
+   "アレック",
+   "알렉",
+   "Sword Breaker",
+   "破剑士",
+   "ソードブレーカー",
+   "劍之毀滅者",
+   "소드 브레이커"
+  ]
+ },
+ {
+  "ids": [
+   "060802"
+  ],
+  "name": "Elise",
+  "costume": "Code Name O",
+  "date": "2023-06-22",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   5
+  ],
+  "aliases": [
+   "Elise",
+   "爱丽洁",
+   "エリーゼ",
+   "愛麗潔",
+   "엘리제",
+   "Code Name O",
+   "代号O",
+   "コードネーム O",
+   "代號O",
+   "코드네임 O"
+  ]
+ },
+ {
+  "ids": [
+   "060403"
+  ],
+  "name": "Celia",
+  "costume": "Masquerade Bunny",
+  "date": "2023-12-28",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Celia",
+   "西利亚",
+   "セリア",
+   "西利亞",
+   "셀리아",
+   "Masquerade Bunny",
+   "化妆舞会兔女郎",
+   "マスカレイド・バニー",
+   "化裝舞會兔女郎",
+   "마스커레이드 바니"
+  ]
+ },
+ {
+  "ids": [
+   "000804"
+  ],
+  "name": "Rubia",
+  "costume": "The Empress of the Ocean",
+  "date": "2023-09-06",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Rubia",
+   "露比雅",
+   "ルヴィア",
+   "루비아",
+   "The Empress of the Ocean",
+   "大海女帝",
+   "海の女帝",
+   "바다의 여제"
+  ]
+ },
+ {
+  "ids": [
+   "067102"
+  ],
+  "name": "Granhildr",
+  "costume": "Comeback Idol",
+  "date": "2024-01-25",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Granhildr",
+   "格兰希特",
+   "グランヒルト",
+   "葛蘭西特",
+   "그란힐트",
+   "Comeback Idol",
+   "回归偶像",
+   "カムバックアイドル",
+   "回歸偶像",
+   "컴백 아이돌"
+  ]
+ },
+ {
+  "ids": [
+   "066902"
+  ],
+  "name": "Glacia",
+  "costume": "Alice",
+  "date": "2023-09-25",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Glacia",
+   "克蕾西亚",
+   "グレイシア",
+   "克蕾西亞",
+   "글레이시아",
+   "Alice",
+   "爱丽丝",
+   "アリス",
+   "愛麗絲",
+   "앨리스"
+  ]
+ },
+ {
+  "ids": [
+   "101103",
+   "060903"
+  ],
+  "name": "Seir",
+  "costume": "New Hire",
+  "date": "2024-10-31",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Seir",
+   "赛尔",
+   "セイル",
+   "賽爾",
+   "세이르",
+   "New Hire",
+   "新进员工",
+   "新入社員",
+   "新進員工",
+   "신입 사원"
+  ]
+ },
+ {
+  "ids": [
+   "101201",
+   "062701"
+  ],
+  "name": "Jayden",
+  "costume": "Beautiful Girl Devotee",
+  "date": "2023-06-22",
+  "element": "light",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Jayden",
+   "杰登",
+   "ジェイデン",
+   "傑登",
+   "제이든",
+   "Beautiful Girl Devotee",
+   "美少女信奉者",
+   "美少女信者",
+   "미소녀 신봉자"
+  ]
+ },
+ {
+  "ids": [
+   "067101"
+  ],
+  "name": "Granhildr",
+  "costume": "The Void",
+  "date": "2024-02-29",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Granhildr",
+   "格兰希特",
+   "グランヒルト",
+   "葛蘭西特",
+   "그란힐트",
+   "The Void",
+   "虚无之星",
+   "虚無の星",
+   "虛無之星",
+   "허무의 별"
+  ]
+ },
+ {
+  "ids": [
+   "100501",
+   "060101"
+  ],
+  "name": "Wiggle",
+  "costume": "Bomb Fanatic",
+  "date": "2023-06-22",
+  "element": "fire",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Wiggle",
+   "威格",
+   "ウィグル",
+   "위글",
+   "Bomb Fanatic",
+   "炸弹狂",
+   "爆弾狂",
+   "炸彈狂",
+   "폭탄광"
+  ]
+ },
+ {
+  "ids": [
+   "067002"
+  ],
+  "name": "Ventana",
+  "costume": "Snow White",
+  "date": "2023-10-11",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Ventana",
+   "班塔纳",
+   "ヴェンタナ",
+   "班塔納",
+   "벤타나",
+   "Snow White",
+   "白雪公主",
+   "スノーホワイト",
+   "백설"
+  ]
+ },
+ {
+  "ids": [
+   "067004"
+  ],
+  "name": "Ventana",
+  "costume": "Onsen Practitioner",
+  "date": "2025-01-16",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   15
+  ],
+  "aliases": [
+   "Ventana",
+   "班塔纳",
+   "ヴェンタナ",
+   "班塔納",
+   "벤타나",
+   "Onsen Practitioner",
+   "温泉修行者",
+   "温泉修行人",
+   "溫泉修行者",
+   "온천 수행자"
+  ]
+ },
+ {
+  "ids": [
+   "001002"
+  ],
+  "name": "Sylvia",
+  "costume": "The Sword Queen",
+  "date": "2023-11-23",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Sylvia",
+   "席比雅",
+   "シルヴィア",
+   "실비아",
+   "The Sword Queen",
+   "剑后",
+   "剣后",
+   "劍后",
+   "검후"
+  ]
+ },
+ {
+  "ids": [
+   "061305"
+  ],
+  "name": "Dalvi",
+  "costume": "Summer Vacation",
+  "date": "2024-06-20",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Dalvi",
+   "达非",
+   "キュウビ",
+   "達非",
+   "달비",
+   "Summer Vacation",
+   "暑假",
+   "サマーバカンス",
+   "여름휴가"
+  ]
+ },
+ {
+  "ids": [
+   "100401",
+   "000901"
+  ],
+  "name": "Remnunt",
+  "costume": "Combat Doctor",
+  "date": "2023-06-22",
+  "element": "water",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Remnunt",
+   "雷南特",
+   "レムナント",
+   "램넌트",
+   "Combat Doctor",
+   "战斗医生",
+   "戦闘医師",
+   "戰鬥醫師",
+   "전투 의사"
+  ]
+ },
+ {
+  "ids": [
+   "066802"
+  ],
+  "name": "Refithea",
+  "costume": "Pure White Blessing",
+  "date": "2024-04-25",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Refithea",
+   "芮彼泰雅",
+   "レピテア",
+   "레피테아",
+   "Pure White Blessing",
+   "纯白祝福",
+   "純白の祝福",
+   "純白的祝福",
+   "새하얀 축복"
+  ]
+ },
+ {
+  "ids": [
+   "103601",
+   "062501"
+  ],
+  "name": "Maria",
+  "costume": "Archmage",
+  "date": "2023-06-22",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Maria",
+   "玛丽亚",
+   "マリア",
+   "瑪麗亞",
+   "마리아",
+   "Archmage",
+   "大魔法师",
+   "大魔術師",
+   "大魔法師",
+   "대마법사"
+  ]
+ },
+ {
+  "ids": [
+   "003201"
+  ],
+  "name": "Loen",
+  "costume": "Last Hope",
+  "date": "2024-05-09",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "300501",
+  "dating": [],
+  "aliases": [
+   "Loen",
+   "罗安",
+   "ロエン",
+   "羅安",
+   "로엔",
+   "Last Hope",
+   "最后的希望",
+   "最後の希望",
+   "最後希望",
+   "마지막 희망"
+  ]
+ },
+ {
+  "ids": [
+   "003603"
+  ],
+  "name": "Olivier",
+  "costume": "Fallen Wings",
+  "date": "2025-07-17",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Olivier",
+   "奥利维耶",
+   "オリビエ",
+   "奧利維爾",
+   "올리비에",
+   "Fallen Wings",
+   "堕落之翼",
+   "堕ちた翼",
+   "墮落之翼",
+   "타락한 날개"
+  ]
+ },
+ {
+  "ids": [
+   "101401",
+   "061901"
+  ],
+  "name": "Samay",
+  "costume": "Kind Liberator",
+  "date": "2023-06-22",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Samay",
+   "莎美",
+   "サメイ",
+   "사메이",
+   "Kind Liberator",
+   "深情解放者",
+   "優しき解放者",
+   "溫柔的解放者",
+   "다정한 해방자"
+  ]
+ },
+ {
+  "ids": [
+   "101402",
+   "061902"
+  ],
+  "name": "Samay",
+  "costume": "Kind Student",
+  "date": "2023-06-22",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Samay",
+   "莎美",
+   "サメイ",
+   "사메이",
+   "Kind Student",
+   "和善学生",
+   "優しき学生",
+   "和藹的學生",
+   "상냥한 학생"
+  ]
+ },
+ {
+  "ids": [
+   "067502"
+  ],
+  "name": "Luvencia",
+  "costume": "Deal Snatcher",
+  "date": "2024-11-07",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Luvencia",
+   "卢班希亚",
+   "ルベンシア",
+   "盧班希亞",
+   "루벤시아",
+   "Deal Snatcher",
+   "印鉴掠夺者",
+   "契約奪取者",
+   "印鑑掠奪者",
+   "인감 탈취자"
+  ]
+ },
+ {
+  "ids": [
+   "067201"
+  ],
+  "name": "Venaka",
+  "costume": "DJ",
+  "date": "2024-06-20",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Venaka",
+   "贝那卡",
+   "ベナカ",
+   "貝那卡",
+   "베나카",
+   "DJ"
+  ]
+ },
+ {
+  "ids": [
+   "103301",
+   "064801"
+  ],
+  "name": "Lydia",
+  "costume": "Apprentice Spearman",
+  "date": "2023-06-22",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Lydia",
+   "黎迪雅",
+   "リディア",
+   "리디아",
+   "Apprentice Spearman",
+   "见习枪兵",
+   "見習い槍兵",
+   "實習槍兵",
+   "견습 창병"
+  ]
+ },
+ {
+  "ids": [
+   "100301",
+   "001501"
+  ],
+  "name": "Lisianne",
+  "costume": "Wandering Priest",
+  "date": "2023-06-22",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Lisianne",
+   "莉西安",
+   "リシアンヌ",
+   "리시안느",
+   "Wandering Priest",
+   "流浪神职者",
+   "放浪の聖職者",
+   "流浪神職人員",
+   "방랑 성직자"
+  ]
+ },
+ {
+  "ids": [
+   "000102"
+  ],
+  "name": "Lathel",
+  "costume": "Lonely Survivor",
+  "date": "2023-06-22",
+  "element": "fire",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Lathel",
+   "拉德尔",
+   "ラテル",
+   "拉德爾",
+   "라텔",
+   "Lonely Survivor",
+   "孤独生还者",
+   "ローンサバイバー",
+   "孤獨的生存者",
+   "론리 서바이버"
+  ]
+ },
+ {
+  "ids": [
+   "000206"
+  ],
+  "name": "Justia",
+  "costume": "Pool Party",
+  "date": "2023-08-02",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Justia",
+   "悠丝缇亚",
+   "ユースティア",
+   "悠絲緹亞",
+   "유스티아",
+   "Pool Party",
+   "泳池派对",
+   "プールパーティ",
+   "泳池派對",
+   "풀 파티"
+  ]
+ },
+ {
+  "ids": [
+   "000103"
+  ],
+  "name": "Lathel",
+  "costume": "Homunculus",
+  "date": "2023-09-13",
+  "element": "fire",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Lathel",
+   "拉德尔",
+   "ラテル",
+   "拉德爾",
+   "라텔",
+   "Homunculus",
+   "霍尔蒙克斯",
+   "ホムンクルス",
+   "霍爾蒙克斯",
+   "호문쿨루스"
+  ]
+ },
+ {
+  "ids": [
+   "000104"
+  ],
+  "name": "Lathel",
+  "costume": "Dark Knight",
+  "date": "2023-06-22",
+  "element": "fire",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Lathel",
+   "拉德尔",
+   "ラテル",
+   "拉德爾",
+   "라텔",
+   "Dark Knight",
+   "暗黑骑士",
+   "暗黒騎士",
+   "暗黑騎士",
+   "암흑 기사"
+  ]
+ },
+ {
+  "ids": [
+   "067303"
+  ],
+  "name": "Levia",
+  "costume": "Overheat",
+  "date": "2024-12-17",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Levia",
+   "莱维亚",
+   "レヴィア",
+   "萊維亞",
+   "레비아",
+   "Overheat",
+   "过热",
+   "オーバーヒート",
+   "過熱",
+   "오버히트"
+  ]
+ },
+ {
+  "ids": [
+   "062002"
+  ],
+  "name": "Andrew",
+  "costume": "Specialist",
+  "date": "2023-06-22",
+  "element": "fire",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Andrew",
+   "安德鲁",
+   "アンドリュー",
+   "安德魯",
+   "앤드류",
+   "Specialist",
+   "专家",
+   "スペシャリスト",
+   "專家",
+   "스페셜리스트"
+  ]
+ },
+ {
+  "ids": [
+   "000296"
+  ],
+  "name": "Justia",
+  "costume": "Hot Summer Dream",
+  "date": "2025-06-16",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   7
+  ],
+  "aliases": [
+   "Justia",
+   "悠丝缇亚",
+   "ユースティア",
+   "悠絲緹亞",
+   "유스티아",
+   "Hot Summer Dream",
+   "仲夏之梦",
+   "真夏の夢",
+   "仲夏之夢",
+   "한여름의 꿈"
+  ]
+ },
+ {
+  "ids": [
+   "067202"
+  ],
+  "name": "Venaka",
+  "costume": "Wind Dancer",
+  "date": "2024-12-05",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Venaka",
+   "贝那卡",
+   "ベナカ",
+   "貝那卡",
+   "베나카",
+   "Wind Dancer",
+   "风之舞姬",
+   "風の踊り子",
+   "風之舞姬",
+   "바람의 무희"
+  ]
+ },
+ {
+  "ids": [
+   "000303"
+  ],
+  "name": "Scheherazade",
+  "costume": "The Magic School Professor",
+  "date": "2023-06-22",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Scheherazade",
+   "莎赫拉查德",
+   "シェラザード",
+   "세헤라자드",
+   "The Magic School Professor",
+   "魔法学校教授",
+   "魔法學校教授",
+   "마법학교 교수"
+  ]
+ },
+ {
+  "ids": [
+   "065103"
+  ],
+  "name": "Yuri",
+  "costume": "Comeback Idol",
+  "date": "2024-01-18",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Yuri",
+   "尤里",
+   "ユリ",
+   "유리",
+   "Comeback Idol",
+   "回归偶像",
+   "カムバックアイドル",
+   "回歸偶像",
+   "컴백 아이돌"
+  ]
+ },
+ {
+  "ids": [
+   "067301"
+  ],
+  "name": "Levia",
+  "costume": "Track and Field Captain",
+  "date": "2024-07-25",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Levia",
+   "莱维亚",
+   "レヴィア",
+   "萊維亞",
+   "레비아",
+   "Track and Field Captain",
+   "田径社社长",
+   "陸上部 部長",
+   "田徑社社長",
+   "육상부 부장"
+  ]
+ },
+ {
+  "ids": [
+   "000105"
+  ],
+  "name": "Lathel",
+  "costume": "Promise of Vengeance",
+  "date": "2025-02-12",
+  "element": "fire",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Lathel",
+   "拉德尔",
+   "ラテル",
+   "拉德爾",
+   "라텔",
+   "Promise of Vengeance",
+   "复仇的誓言",
+   "復讐の誓い",
+   "復仇的誓約",
+   "복수의 맹세"
+  ]
+ },
+ {
+  "ids": [
+   "067603"
+  ],
+  "name": "Wilhelmina",
+  "costume": "Water Park Queen",
+  "date": "2025-06-19",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   6
+  ],
+  "aliases": [
+   "Wilhelmina",
+   "威廉明娜",
+   "ウィルヘルミナ",
+   "빌헬미나",
+   "Water Park Queen",
+   "水上乐园女王",
+   "ウォーターパークの女王",
+   "水上樂園女王",
+   "워터파크의 여왕"
+  ]
+ },
+ {
+  "ids": [
+   "103701",
+   "062601"
+  ],
+  "name": "Arines",
+  "costume": "Priest of Vitality",
+  "date": "2023-06-22",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Arines",
+   "阿里内斯",
+   "アリネス",
+   "阿里內斯",
+   "아리네스",
+   "Priest of Vitality",
+   "活力祭司",
+   "活力の司祭",
+   "活力的祭司",
+   "활력의 사제"
+  ]
+ },
+ {
+  "ids": [
+   "100801",
+   "001601"
+  ],
+  "name": "Bernie",
+  "costume": "Righteous Raider Girl",
+  "date": "2023-06-22",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Bernie",
+   "维尔尼",
+   "ベルニー",
+   "維爾尼",
+   "베르니",
+   "Righteous Raider Girl",
+   "侠盗少女",
+   "義賊少女",
+   "의적 소녀"
+  ]
+ },
+ {
+  "ids": [
+   "003601"
+  ],
+  "name": "Olivier",
+  "costume": "Faithful Wings",
+  "date": "2025-11-20",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Olivier",
+   "奥利维耶",
+   "オリビエ",
+   "奧利維爾",
+   "올리비에",
+   "Faithful Wings",
+   "信实之翼",
+   "信心の翼",
+   "忠實之翼",
+   "신실의 날개"
+  ]
+ },
+ {
+  "ids": [
+   "066906"
+  ],
+  "name": "Glacia",
+  "costume": "Disciplinary Committee",
+  "date": "2024-03-21",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Glacia",
+   "克蕾西亚",
+   "グレイシア",
+   "克蕾西亞",
+   "글레이시아",
+   "Disciplinary Committee",
+   "纪律部",
+   "風紀委員会",
+   "糾察隊",
+   "선도부"
+  ]
+ },
+ {
+  "ids": [
+   "067302"
+  ],
+  "name": "Levia",
+  "costume": "Night of Jealousy",
+  "date": "2024-09-12",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Levia",
+   "莱维亚",
+   "レヴィア",
+   "萊維亞",
+   "레비아",
+   "Night of Jealousy",
+   "猜忌之夜",
+   "嫉妬の夜",
+   "忌妒之夜",
+   "시기의 밤"
+  ]
+ },
+ {
+  "ids": [
+   "003001"
+  ],
+  "name": "Layla",
+  "costume": "Anvil of Creation",
+  "date": "2023-06-22",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Layla",
+   "蕾拉",
+   "レイラ",
+   "레일라",
+   "Anvil of Creation",
+   "创造铁砧",
+   "想像の金床",
+   "創造的鐵砧",
+   "창조의 모루"
+  ]
+ },
+ {
+  "ids": [
+   "067403"
+  ],
+  "name": "Michaela",
+  "costume": "Acting Archbishop",
+  "date": "2025-03-27",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Michaela",
+   "米卡艾拉",
+   "ミカエラ",
+   "米卡埃拉",
+   "미카엘라",
+   "Acting Archbishop",
+   "神圣者",
+   "大主教代行",
+   "神聖者",
+   "거룩한 자"
+  ]
+ },
+ {
+  "ids": [
+   "060702"
+  ],
+  "name": "Rafina",
+  "costume": "Code Name A",
+  "date": "2023-06-22",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Rafina",
+   "拉菲娜",
+   "ラフィーナ",
+   "라피나",
+   "Code Name A",
+   "代号A",
+   "コードネームA",
+   "代號A",
+   "코드네임 A"
+  ]
+ },
+ {
+  "ids": [
+   "067402"
+  ],
+  "name": "Michaela",
+  "costume": "Queen of Signatures",
+  "date": "2024-11-21",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Michaela",
+   "米卡艾拉",
+   "ミカエラ",
+   "米卡埃拉",
+   "미카엘라",
+   "Queen of Signatures",
+   "签名女王",
+   "サインの女王",
+   "簽名女王",
+   "서명의 여왕"
+  ]
+ },
+ {
+  "ids": [
+   "067401"
+  ],
+  "name": "Michaela",
+  "costume": "Beachside Justice",
+  "date": "2024-08-29",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Michaela",
+   "米卡艾拉",
+   "ミカエラ",
+   "米卡埃拉",
+   "미카엘라",
+   "Beachside Justice",
+   "海滨正义",
+   "浜辺の正義",
+   "海邊正義",
+   "해변의 정의"
+  ]
+ },
+ {
+  "ids": [
+   "020901"
+  ],
+  "name": "Sword Maiden",
+  "costume": "Supreme God Archbishop",
+  "date": "2025-05-22",
+  "element": "light",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Sword Maiden",
+   "剑之圣女",
+   "剣の乙女",
+   "劍之聖女",
+   "검의 처녀",
+   "Supreme God Archbishop",
+   "至高神的大主教",
+   "至高神の大司教",
+   "지고신의 대주교"
+  ]
+ },
+ {
+  "ids": [
+   "003302"
+  ],
+  "name": "Nebris",
+  "costume": "Laid-back Lifeguard",
+  "date": "2024-06-27",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Nebris",
+   "内布利斯",
+   "ネブリス",
+   "內布利斯",
+   "네브리스",
+   "Laid-back Lifeguard",
+   "松散的救生员",
+   "ユルいライフガード",
+   "鬆散的救生員",
+   "느슨한 라이프 가드"
+  ]
+ },
+ {
+  "ids": [
+   "062001"
+  ],
+  "name": "Andrew",
+  "costume": "Loyal Butler",
+  "date": "2023-06-22",
+  "element": "fire",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Andrew",
+   "安德鲁",
+   "アンドリュー",
+   "安德魯",
+   "앤드류",
+   "Loyal Butler",
+   "忠直管家",
+   "忠実な執事",
+   "忠誠耿直的管家",
+   "충직한 집사"
+  ]
+ },
+ {
+  "ids": [
+   "067503"
+  ],
+  "name": "Luvencia",
+  "costume": "Wild Dog",
+  "date": "2025-01-02",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Luvencia",
+   "卢班希亚",
+   "ルベンシア",
+   "盧班希亞",
+   "루벤시아",
+   "Wild Dog",
+   "野犬",
+   "ワイルドドッグ",
+   "와일드독"
+  ]
+ },
+ {
+  "ids": [
+   "066803"
+  ],
+  "name": "Refithea",
+  "costume": "Poolside Fairy",
+  "date": "2025-06-26",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Refithea",
+   "芮彼泰雅",
+   "レピテア",
+   "레피테아",
+   "Poolside Fairy",
+   "水上精灵",
+   "水遊びの妖精",
+   "水上精靈",
+   "물놀이 요정"
+  ]
+ },
+ {
+  "ids": [
+   "063001"
+  ],
+  "name": "Ingrid",
+  "costume": "Kardis' Bullet",
+  "date": "2023-06-22",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Ingrid",
+   "英格利得",
+   "イングリッド",
+   "잉그리드",
+   "Kardis' Bullet",
+   "卡迪斯的子弹",
+   "カディスの弾丸",
+   "卡迪斯的子彈",
+   "카디스의 탄환"
+  ]
+ },
+ {
+  "ids": [
+   "060301"
+  ],
+  "name": "Alec",
+  "costume": "The Destruction",
+  "date": "2023-06-22",
+  "element": "fire",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Alec",
+   "艾瑞克",
+   "アレック",
+   "알렉",
+   "The Destruction",
+   "毁灭之星",
+   "破壊の星",
+   "毀滅之星",
+   "파괴의 별"
+  ]
+ },
+ {
+  "ids": [
+   "067003"
+  ],
+  "name": "Ventana",
+  "costume": "Comeback Idol",
+  "date": "2024-02-01",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Ventana",
+   "班塔纳",
+   "ヴェンタナ",
+   "班塔納",
+   "벤타나",
+   "Comeback Idol",
+   "回归偶像",
+   "カムバックアイドル",
+   "回歸偶像",
+   "컴백 아이돌"
+  ]
+ },
+ {
+  "ids": [
+   "000604"
+  ],
+  "name": "Olstein",
+  "costume": "Sage of Blue Clouds",
+  "date": "2023-11-16",
+  "element": "wind",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Olstein",
+   "奥尔施塔因",
+   "オルシュタイン",
+   "奧爾施塔因",
+   "올슈타인",
+   "Sage of Blue Clouds",
+   "青云道士",
+   "青雲の道士",
+   "青雲道士",
+   "청운의 도사"
+  ]
+ },
+ {
+  "ids": [
+   "000402"
+  ],
+  "name": "Gray",
+  "costume": "B-Rank Manager",
+  "date": "2023-06-05",
+  "element": "wind",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Gray",
+   "格雷",
+   "グレイ",
+   "그레이",
+   "B-Rank Manager",
+   "B级老板",
+   "B級社長",
+   "B級老闆",
+   "B급 사장"
+  ]
+ },
+ {
+  "ids": [
+   "066401"
+  ],
+  "name": "Angelica",
+  "costume": "The Fallen",
+  "date": "2023-10-11",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Angelica",
+   "安洁莉卡",
+   "アンジェリカ",
+   "安潔莉卡",
+   "안젤리카",
+   "The Fallen",
+   "堕落之星",
+   "堕落の星",
+   "墮落之星",
+   "타락의 별"
+  ]
+ },
+ {
+  "ids": [
+   "067601"
+  ],
+  "name": "Wilhelmina",
+  "costume": "Iron Monarch",
+  "date": "2025-04-10",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Wilhelmina",
+   "威廉明娜",
+   "ウィルヘルミナ",
+   "빌헬미나",
+   "Iron Monarch",
+   "钢铁君主",
+   "鋼の君主",
+   "鋼鐵君主",
+   "강철의 군주"
+  ]
+ },
+ {
+  "ids": [
+   "003602"
+  ],
+  "name": "Olivier",
+  "costume": "Apostle",
+  "date": "2025-07-31",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Olivier",
+   "奥利维耶",
+   "オリビエ",
+   "奧利維爾",
+   "올리비에",
+   "Apostle",
+   "使徒",
+   "使者",
+   "사도"
+  ]
+ },
+ {
+  "ids": [
+   "001006"
+  ],
+  "name": "Sylvia",
+  "costume": "Bikini Agent",
+  "date": "2025-08-14",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   8
+  ],
+  "aliases": [
+   "Sylvia",
+   "席比雅",
+   "シルヴィア",
+   "실비아",
+   "Bikini Agent",
+   "比基尼特工",
+   "ビキニエージェント",
+   "比基尼特務",
+   "비키니 에이전트"
+  ]
+ },
+ {
+  "ids": [
+   "001197"
+  ],
+  "name": "Teresse",
+  "costume": "Milky Bikini",
+  "date": "2025-08-14",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   9
+  ],
+  "aliases": [
+   "Teresse",
+   "泰瑞丝",
+   "テレーゼ",
+   "泰瑞絲",
+   "테레제",
+   "Milky Bikini",
+   "奶牛比基尼",
+   "ミルキービキニ",
+   "밀키 비키니"
+  ]
+ },
+ {
+  "ids": [
+   "000807"
+  ],
+  "name": "Rubia",
+  "costume": "Maid Bikini",
+  "date": "2025-08-28",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Rubia",
+   "露比雅",
+   "ルヴィア",
+   "루비아",
+   "Maid Bikini",
+   "女仆比基尼",
+   "メイドビキニ",
+   "女僕比基尼",
+   "메이드 비키니"
+  ]
+ },
+ {
+  "ids": [
+   "004001"
+  ],
+  "name": "Darian",
+  "costume": "Prophetic Dream",
+  "date": "2025-09-25",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Darian",
+   "达丽安",
+   "ダリアン",
+   "達麗安",
+   "다리안",
+   "Prophetic Dream",
+   "启示之梦",
+   "啓示の夢",
+   "啟示之夢",
+   "계시의 꿈"
+  ]
+ },
+ {
+  "ids": [
+   "004101"
+  ],
+  "name": "Tyr",
+  "costume": "Starlight Guardian",
+  "date": "2025-09-25",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Tyr",
+   "提尔",
+   "ティル",
+   "提爾",
+   "티르",
+   "Starlight Guardian",
+   "星光守护者",
+   "星光の守護者",
+   "星光守護者",
+   "별빛의 수호자"
+  ]
+ },
+ {
+  "ids": [
+   "003901"
+  ],
+  "name": "Sonya",
+  "costume": "Shadowed Dream",
+  "date": "2025-09-11",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Sonya",
+   "索尼娅",
+   "ソーニャ",
+   "索妮亞",
+   "소냐",
+   "Shadowed Dream",
+   "潜藏的梦",
+   "深裏の夢",
+   "潛藏的夢",
+   "이면의 꿈"
+  ]
+ },
+ {
+  "ids": [
+   "067604"
+  ],
+  "name": "Wilhelmina",
+  "costume": "Frozen Queen",
+  "date": "2025-12-16",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Wilhelmina",
+   "威廉明娜",
+   "ウィルヘルミナ",
+   "빌헬미나",
+   "Frozen Queen",
+   "银雪凝光女王",
+   "フローズン・クイーン",
+   "冰雪女王",
+   "프로즌 퀸"
+  ]
+ },
+ {
+  "ids": [
+   "002403"
+  ],
+  "name": "Diana",
+  "costume": "Magical Innovator",
+  "date": "2026-02-12",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Diana",
+   "黛安娜",
+   "ディアナ",
+   "디아나",
+   "Magical Innovator",
+   "魔法匠心",
+   "マジカル・イノベーター",
+   "魔法革新者",
+   "매지컬 이노베이터"
+  ]
+ },
+ {
+  "ids": [
+   "003604"
+  ],
+  "name": "Olivier",
+  "costume": "Retired Legend",
+  "date": "2026-02-26",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   16
+  ],
+  "aliases": [
+   "Olivier",
+   "奥利维耶",
+   "オリビエ",
+   "奧利維爾",
+   "올리비에",
+   "Retired Legend",
+   "传奇退役",
+   "伝説のOG",
+   "引退的傳奇",
+   "은퇴한 전설"
+  ]
+ },
+ {
+  "ids": [
+   "003702"
+  ],
+  "name": "Blade",
+  "costume": "Onsen Swordfighter",
+  "date": "2026-01-29",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Blade",
+   "布莱德",
+   "ブレイド",
+   "布萊德",
+   "블레이드",
+   "Onsen Swordfighter",
+   "温泉剑客",
+   "温泉剣客",
+   "溫泉劍客",
+   "온천 검객"
+  ]
+ },
+ {
+  "ids": [
+   "003902"
+  ],
+  "name": "Sonya",
+  "costume": "Little Pumpkin Girl",
+  "date": "2025-10-23",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Sonya",
+   "索尼娅",
+   "ソーニャ",
+   "索妮亞",
+   "소냐",
+   "Little Pumpkin Girl",
+   "卖南瓜的少女",
+   "かぼちゃ売りの少女",
+   "賣南瓜的少女",
+   "호박팔이 소녀"
+  ]
+ },
+ {
+  "ids": [
+   "004002"
+  ],
+  "name": "Darian",
+  "costume": "Bittersweet Bunny",
+  "date": "2025-12-16",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Darian",
+   "达丽安",
+   "ダリアン",
+   "達麗安",
+   "다리안",
+   "Bittersweet Bunny",
+   "半糖余韵兔女郎",
+   "ビタースウィート・バニー",
+   "苦甜兔女郎",
+   "비터스윗 바니"
+  ]
+ },
+ {
+  "ids": [
+   "004102"
+  ],
+  "name": "Tyr",
+  "costume": "Innocent Bunny",
+  "date": "2025-09-25",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   13
+  ],
+  "aliases": [
+   "Tyr",
+   "提尔",
+   "ティル",
+   "提爾",
+   "티르",
+   "Innocent Bunny",
+   "澄心无邪兔女郎",
+   "イノセント・バニー",
+   "軟萌兔女郎",
+   "이노센트 바니"
+  ]
+ },
+ {
+  "ids": [
+   "004201"
+  ],
+  "name": "Palette",
+  "costume": "Shattered Dream",
+  "date": "2026-03-12",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Palette",
+   "帕莱特",
+   "パレット",
+   "帕萊特",
+   "팔레트",
+   "Shattered Dream",
+   "惊悚之梦",
+   "恐怖の夢",
+   "恐懼之夢",
+   "공포의 꿈"
+  ]
+ },
+ {
+  "ids": [
+   "061103"
+  ],
+  "name": "Eleaneer",
+  "costume": "Shadow Bunny",
+  "date": "2025-12-16",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   24
+  ],
+  "aliases": [
+   "Eleaneer",
+   "艾尼尔",
+   "エレニール",
+   "艾尼爾",
+   "에레니르",
+   "Shadow Bunny",
+   "夜色流影兔女郎",
+   "シャドウ・バニー",
+   "酷魅兔女郎",
+   "쉐도우 바니"
+  ]
+ },
+ {
+  "ids": [
+   "067103"
+  ],
+  "name": "Granhildr",
+  "costume": "Boo Ghost",
+  "date": "2025-10-23",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Granhildr",
+   "格兰希特",
+   "グランヒルト",
+   "葛蘭西特",
+   "그란힐트",
+   "Boo Ghost",
+   "恶作剧幽灵",
+   "サプライズゴースト",
+   "惡作劇幽靈",
+   "깜짝 유령"
+  ]
+ },
+ {
+  "ids": [
+   "067701"
+  ],
+  "name": "Granadair",
+  "costume": "Shrine Maiden of Purification",
+  "date": "2026-01-15",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Granadair",
+   "葛拉娜德",
+   "グラナデ",
+   "그라나데",
+   "Shrine Maiden of Purification",
+   "净化巫女",
+   "浄化の巫女",
+   "淨化巫女",
+   "정화의 무녀"
+  ]
+ },
+ {
+  "ids": [
+   "067702"
+  ],
+  "name": "Granadair",
+  "costume": "Queen of Gluttis",
+  "date": "2026-01-15",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Granadair",
+   "葛拉娜德",
+   "グラナデ",
+   "그라나데",
+   "Queen of Gluttis",
+   "葛洛堤的女王",
+   "グラティの女王",
+   "葛洛堤女王",
+   "글러티의 여왕"
+  ]
+ },
+ {
+  "ids": [
+   "003892"
+  ],
+  "name": "Liberta",
+  "costume": "Hedonist",
+  "date": "2026-02-08",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   14
+  ],
+  "aliases": [
+   "Liberta",
+   "黎维塔",
+   "リベルタ",
+   "黎維塔",
+   "리베르타",
+   "Hedonist",
+   "享乐主义者",
+   "享楽探究者",
+   "享樂主義者",
+   "쾌락 추구자"
+  ]
+ },
+ {
+  "ids": [
+   "061492"
+  ],
+  "name": "Zenith",
+  "costume": "Stranger Bunny",
+  "date": "2025-12-16",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   12
+  ],
+  "aliases": [
+   "Zenith",
+   "杰尼斯",
+   "ジェニス",
+   "傑尼斯",
+   "제니스",
+   "Stranger Bunny",
+   "神秘面纱兔女郎",
+   "ストレンジャー・バニー",
+   "神秘兔女郎",
+   "스트레인저 바니"
+  ]
+ },
+ {
+  "ids": [
+   "067801"
+  ],
+  "name": "Mamonir",
+  "costume": "Night of Death",
+  "date": "2026-03-26",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Mamonir",
+   "马莫尼勒",
+   "マモニル",
+   "馬莫尼勒",
+   "마모니르",
+   "Night of Death",
+   "玄夜",
+   "終焉の夜",
+   "死亡之夜",
+   "죽음의 밤"
+  ]
+ },
+ {
+  "ids": [
+   "061092"
+  ],
+  "name": "Helena",
+  "costume": "Rising Star",
+  "date": "2026-03-26",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Helena",
+   "海伦娜",
+   "ヘレナ",
+   "海倫娜",
+   "헬레나",
+   "Rising Star",
+   "新星",
+   "ライジング・スター",
+   "閃耀新星",
+   "라이징 스타"
+  ]
+ },
+ {
+  "ids": [
+   "021001"
+  ],
+  "name": "Ikaruga",
+  "costume": "Noble Flame",
+  "date": "2026-04-09",
+  "element": "fire",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Ikaruga",
+   "斑鸠",
+   "斑鳩",
+   "이카루가",
+   "Noble Flame",
+   "纯净之焰",
+   "清廉の炎",
+   "清廉之焰",
+   "청렴한 불꽃"
+  ]
+ },
+ {
+  "ids": [
+   "067803"
+  ],
+  "name": "Mamonir",
+  "costume": "Miracle Marine",
+  "date": "2026-04-23",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Mamonir",
+   "马莫尼勒",
+   "マモニル",
+   "馬莫尼勒",
+   "마모니르",
+   "Miracle Marine",
+   "奇迹海洋",
+   "ミラクル・マリン",
+   "奇蹟海洋",
+   "미라클 마린"
+  ]
+ },
+ {
+  "ids": [
+   "004202"
+  ],
+  "name": "Palette",
+  "costume": "Miracle Violet",
+  "date": "2026-04-23",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   17
+  ],
+  "aliases": [
+   "Palette",
+   "帕莱特",
+   "パレット",
+   "帕萊特",
+   "팔레트",
+   "Miracle Violet",
+   "奇迹紫罗兰",
+   "ミラクル・ヴァイオレット",
+   "奇蹟紫羅蘭",
+   "미라클 바이올렛"
+  ]
+ },
+ {
+  "ids": [
+   "003803"
+  ],
+  "name": "Liberta",
+  "costume": "Miracle Rose",
+  "date": "2026-04-23",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Liberta",
+   "黎维塔",
+   "リベルタ",
+   "黎維塔",
+   "리베르타",
+   "Miracle Rose",
+   "奇迹玫瑰",
+   "ミラクル・ローズ",
+   "奇蹟玫瑰",
+   "미라클 로즈"
+  ]
+ },
+ {
+  "ids": [
+   "000396"
+  ],
+  "name": "Scheherazade",
+  "costume": "Deliberate Ace",
+  "date": "2026-06-04",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   18
+  ],
+  "aliases": [
+   "Scheherazade",
+   "莎赫拉查德",
+   "シェラザード",
+   "세헤라자드",
+   "Deliberate Ace",
+   "从容的王牌",
+   "デリバレート・エース",
+   "致勝王牌",
+   "딜리버레이트 에이스"
+  ]
+ },
+ {
+  "ids": [
+   "004091"
+  ],
+  "name": "Darian",
+  "costume": "Herald of Enlightenment",
+  "date": "2026-06-04",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Darian",
+   "达丽安",
+   "ダリアン",
+   "達麗安",
+   "다리안",
+   "Herald of Enlightenment",
+   "启蒙信使",
+   "啓蒙の使者",
+   "啟蒙使者",
+   "계몽의 전령"
+  ]
+ },
+ {
+  "ids": [
+   "004301"
+  ],
+  "name": "Nekyndalia",
+  "costume": "Deadeye",
+  "date": "2026-06-04",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Nekyndalia",
+   "内肯达莉亚",
+   "ネケンダリア",
+   "涅肯達莉亞",
+   "네켄달리아",
+   "Deadeye",
+   "神枪手",
+   "デッドアイ",
+   "致命之眼",
+   "데드아이"
+  ]
+ },
+ {
+  "ids": [
+   "067491"
+  ],
+  "name": "Michaela",
+  "costume": "True Liberation",
+  "date": "2026-06-04",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Michaela",
+   "米卡艾拉",
+   "ミカエラ",
+   "米卡埃拉",
+   "미카엘라",
+   "True Liberation",
+   "真意解放",
+   "トゥルー・リベレーション",
+   "終極解脫",
+   "트루 리버레이션"
+  ]
+ },
+ {
+  "ids": [
+   "067504"
+  ],
+  "name": "Luvencia",
+  "costume": "Ocean Vanguard",
+  "date": "2026-06-04",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Luvencia",
+   "卢班希亚",
+   "ルベンシア",
+   "盧班希亞",
+   "루벤시아",
+   "Ocean Vanguard",
+   "海洋先锋",
+   "オーシャン・ヴァンガード",
+   "海洋先鋒",
+   "오션 뱅가드"
+  ]
+ },
+ {
+  "ids": [
+   "100101",
+   "001301"
+  ],
+  "name": "Gynt",
+  "costume": "Lugo Hunter",
+  "date": "2023-06-22",
+  "element": "wind",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Gynt",
+   "君特",
+   "ギュント",
+   "귄트",
+   "Lugo Hunter",
+   "卢戈猎人",
+   "ルーゴ狩人",
+   "盧戈獵人",
+   "루고 사냥꾼"
+  ]
+ },
+ {
+  "ids": [
+   "100201",
+   "001401"
+  ],
+  "name": "Fred",
+  "costume": "Lugo Defense Force",
+  "date": "2023-06-22",
+  "element": "wind",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Fred",
+   "弗雷德",
+   "フレッド",
+   "프레드",
+   "Lugo Defense Force",
+   "卢戈卫队",
+   "ルーゴ守備隊",
+   "盧戈守衛隊",
+   "루고 수비대"
+  ]
+ },
+ {
+  "ids": [
+   "100502",
+   "060102"
+  ],
+  "name": "Wiggle",
+  "costume": "Bomb in the Hoodie",
+  "date": "2023-06-22",
+  "element": "fire",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Wiggle",
+   "威格",
+   "ウィグル",
+   "위글",
+   "Bomb in the Hoodie",
+   "炸弹帽衫",
+   "ボムインザフード",
+   "帽T下的炸彈",
+   "밤 인 더 후드"
+  ]
+ },
+ {
+  "ids": [
+   "100601",
+   "060201"
+  ],
+  "name": "Lucrezia",
+  "costume": "Seductive Wings",
+  "date": "2023-06-22",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Lucrezia",
+   "卢克雷齐亚",
+   "ルクレチア",
+   "盧克雷齊亞",
+   "루크레치아",
+   "Seductive Wings",
+   "诱惑之翼",
+   "誘惑の翼",
+   "誘惑的翅膀",
+   "유혹의 날개"
+  ]
+ },
+ {
+  "ids": [
+   "060401",
+   "101601"
+  ],
+  "name": "Celia",
+  "costume": "The Curse",
+  "date": "2023-06-22",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Celia",
+   "西利亚",
+   "セリア",
+   "西利亞",
+   "셀리아",
+   "The Curse",
+   "诅咒之星",
+   "呪いの星",
+   "詛咒之星",
+   "저주의 별"
+  ]
+ },
+ {
+  "ids": [
+   "101101",
+   "060901"
+  ],
+  "name": "Seir",
+  "costume": "Demon's Daughter",
+  "date": "2023-06-22",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Seir",
+   "赛尔",
+   "セイル",
+   "賽爾",
+   "세이르",
+   "Demon's Daughter",
+   "恶魔之女",
+   "悪魔の娘",
+   "惡魔之女",
+   "악마의 딸"
+  ]
+ },
+ {
+  "ids": [
+   "101102",
+   "060902"
+  ],
+  "name": "Seir",
+  "costume": "B-Rank Idol",
+  "date": "2023-07-20",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Seir",
+   "赛尔",
+   "セイル",
+   "賽爾",
+   "세이르",
+   "B-Rank Idol",
+   "B级偶像",
+   "B級アイドル",
+   "B級偶像",
+   "B급 아이돌"
+  ]
+ },
+ {
+  "ids": [
+   "101501",
+   "062101"
+  ],
+  "name": "Kry",
+  "costume": "Liberated Marauder",
+  "date": "2023-06-22",
+  "element": "dark",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Kry",
+   "克莱",
+   "クライ",
+   "克萊",
+   "크라이",
+   "Liberated Marauder",
+   "解放掠夺者",
+   "開放された略奪者",
+   "解放的掠奪者",
+   "해방된 약탈자"
+  ]
+ },
+ {
+  "ids": [
+   "101502",
+   "062102"
+  ],
+  "name": "Kry",
+  "costume": "Violent Student",
+  "date": "2023-06-22",
+  "element": "dark",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Kry",
+   "克莱",
+   "クライ",
+   "克萊",
+   "크라이",
+   "Violent Student",
+   "粗暴学生",
+   "乱暴な学生",
+   "粗暴的學生",
+   "난폭한 학생"
+  ]
+ },
+ {
+  "ids": [
+   "101202",
+   "062702"
+  ],
+  "name": "Jayden",
+  "costume": "Manga Research Club",
+  "date": "2023-06-22",
+  "element": "light",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Jayden",
+   "杰登",
+   "ジェイデン",
+   "傑登",
+   "제이든",
+   "Manga Research Club",
+   "漫画研究社",
+   "漫画研究部",
+   "漫畫研究社",
+   "만화 연구부"
+  ]
+ },
+ {
+  "ids": [
+   "101301",
+   "062801"
+  ],
+  "name": "Emma",
+  "costume": "Haggard Delinquent",
+  "date": "2023-06-22",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Emma",
+   "艾玛",
+   "エマ",
+   "艾瑪",
+   "엠마",
+   "Haggard Delinquent",
+   "麻烦问题儿童",
+   "刺々しい不良",
+   "難伺候的問題學生",
+   "까칠한 불량아"
+  ]
+ },
+ {
+  "ids": [
+   "101302",
+   "062802"
+  ],
+  "name": "Emma",
+  "costume": "School Queen",
+  "date": "2023-06-22",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Emma",
+   "艾玛",
+   "エマ",
+   "艾瑪",
+   "엠마",
+   "School Queen",
+   "校园女王",
+   "学校のクイーン",
+   "學校女王",
+   "학교의 여왕"
+  ]
+ },
+ {
+  "ids": [
+   "103201",
+   "064701"
+  ],
+  "name": "Carlson",
+  "costume": "The Mercenary Knight",
+  "date": "2023-06-22",
+  "element": "water",
+  "gender": "male",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Carlson",
+   "卡森",
+   "カーソン",
+   "칼슨",
+   "The Mercenary Knight",
+   "佣兵骑士",
+   "傭兵騎士",
+   "용병 기사"
+  ]
+ },
+ {
+  "ids": [
+   "103401",
+   "064901"
+  ],
+  "name": "Rigenette",
+  "costume": "Little Hunter",
+  "date": "2023-06-22",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Rigenette",
+   "莉兹内",
+   "リジー",
+   "莉茲內",
+   "리즈넷",
+   "Little Hunter",
+   "小猎人",
+   "チビ狩人",
+   "小獵人",
+   "꼬마 사냥꾼"
+  ]
+ },
+ {
+  "ids": [
+   "103501",
+   "065001"
+  ],
+  "name": "Beatrice",
+  "costume": "The Mighty Warrior of the Tribe",
+  "date": "2023-06-22",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Beatrice",
+   "比阿特丽丝",
+   "ベアトリス",
+   "比阿特麗絲",
+   "베아트리체",
+   "The Mighty Warrior of the Tribe",
+   "部族大战士",
+   "部族の大戦士",
+   "部族的大戰士",
+   "부족의 대전사"
+  ]
+ },
+ {
+  "ids": [
+   "067104"
+  ],
+  "name": "Granhildr",
+  "costume": "Combat Medic",
+  "date": "2026-06-18",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   19
+  ],
+  "aliases": [
+   "Granhildr",
+   "格兰希特",
+   "グランヒルト",
+   "葛蘭西特",
+   "그란힐트",
+   "Combat Medic",
+   "战地医疗兵",
+   "コンバット・メディック",
+   "戰地醫護兵",
+   "컴뱃 메딕"
+  ]
+ },
+ {
+  "ids": [
+   "060804"
+  ],
+  "name": "Elise",
+  "costume": "Naive Lady",
+  "date": "2026-07-02",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Elise",
+   "爱丽洁",
+   "エリーゼ",
+   "愛麗潔",
+   "엘리제",
+   "Naive Lady",
+   "稚心佳人",
+   "ナイーヴ・レディ",
+   "天真的小姐",
+   "나이브 레이디"
+  ]
+ },
+ {
+  "ids": [
+   "003392"
+  ],
+  "name": "Nebris",
+  "costume": "Lucky Bikini",
+  "date": "2026-07-02",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Nebris",
+   "内布利斯",
+   "ネブリス",
+   "內布利斯",
+   "네브리스",
+   "Lucky Bikini",
+   "幸运比基尼",
+   "ラッキー・ビキニ",
+   "幸運比基尼",
+   "럭키 비키니"
+  ]
+ },
+ {
+  "ids": [
+   "061306"
+  ],
+  "name": "Dalvi",
+  "costume": "Tricky Lover",
+  "date": "2026-07-16",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Dalvi",
+   "达非",
+   "キュウビ",
+   "達非",
+   "달비",
+   "Tricky Lover",
+   "机智恋人",
+   "トリッキー・ラヴァー",
+   "詭計戀人",
+   "트릭키 러버"
+  ]
+ },
+ {
+  "ids": [
+   "066907"
+  ],
+  "name": "Glacia",
+  "costume": "Heavenly Guardian Successor",
+  "date": "2026-07-30",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Glacia",
+   "克蕾西亚",
+   "グレイシア",
+   "克蕾西亞",
+   "글레이시아",
+   "Heavenly Guardian Successor",
+   "天守传人",
+   "天守の継承者",
+   "天守繼承者",
+   "천수의 계승자"
+  ]
+ },
+ {
+  "ids": [
+   "001092"
+  ],
+  "name": "Sylvia",
+  "costume": "Crimson Lotus",
+  "date": "2026-07-30",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Sylvia",
+   "席比雅",
+   "シルヴィア",
+   "실비아",
+   "Crimson Lotus",
+   "红莲",
+   "紅蓮",
+   "홍련"
+  ]
+ },
+ {
+  "ids": [
+   "065193"
+  ],
+  "name": "Yuri",
+  "costume": "Forever Mascot",
+  "date": "2026-07-30",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   21
+  ],
+  "aliases": [
+   "Yuri",
+   "尤里",
+   "ユリ",
+   "유리",
+   "Forever Mascot",
+   "永远的吉祥物",
+   "永遠のマスコット",
+   "永遠的吉祥物",
+   "영원한 마스코트"
+  ]
+ },
+ {
+  "ids": [
+   "061003"
+  ],
+  "name": "Helena",
+  "costume": "Sunny Inn Hand",
+  "date": "2026-08-13",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Helena",
+   "海伦娜",
+   "ヘレナ",
+   "海倫娜",
+   "헬레나",
+   "Sunny Inn Hand",
+   "客栈晴晖",
+   "客桟の陽光",
+   "客棧暖陽",
+   "객잔의 햇살"
+  ]
+ },
+ {
+  "ids": [
+   "061392"
+  ],
+  "name": "Dalvi",
+  "costume": "Butterfly Dream",
+  "date": "2026-08-13",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Dalvi",
+   "达非",
+   "キュウビ",
+   "達非",
+   "달비",
+   "Butterfly Dream",
+   "蝶梦",
+   "胡蝶の夢",
+   "蝶夢",
+   "호접몽"
+  ]
+ },
+ {
+  "ids": [
+   "067901"
+  ],
+  "name": "Aquila",
+  "costume": "Savage Warrior",
+  "date": "2026-08-27",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Aquila",
+   "阿奇拉",
+   "アクィラ",
+   "아킬라",
+   "Savage Warrior",
+   "战场猛兽",
+   "戦場の野獣",
+   "戰場猛獸",
+   "전장의 야수"
+  ]
+ },
+ {
+  "ids": [
+   "003793"
+  ],
+  "name": "Blade",
+  "costume": "Tender Dream",
+  "date": "2026-08-27",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Blade",
+   "布莱德",
+   "ブレイド",
+   "布萊德",
+   "블레이드",
+   "Tender Dream",
+   "薄梦阑珊",
+   "微睡みの夢心地",
+   "慵懶夢境",
+   "나른한 꿈결"
+  ]
+ },
+ {
+  "ids": [
+   "021101"
+  ],
+  "name": "Kyouka Uzen",
+  "costume": "Eternal Chains",
+  "date": "2026-09-10",
+  "element": "light",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Kyouka Uzen",
+   "羽前京香",
+   "우젠 쿄카",
+   "Eternal Chains",
+   "无穷之锁",
+   "無窮の鎖",
+   "無窮之鎖",
+   "무한의 사슬"
+  ]
+ },
+ {
+  "ids": [
+   "021201"
+  ],
+  "name": "Tenka Izumo",
+  "costume": "Ame-no-Mitori",
+  "date": "2026-09-10",
+  "element": "dark",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Tenka Izumo",
+   "出云天花",
+   "出雲天花",
+   "이즈모 텐카",
+   "Ame-no-Mitori",
+   "天御鸟命",
+   "天御鳥命",
+   "아메노미토리"
+  ]
+ },
+ {
+  "ids": [
+   "021291"
+  ],
+  "name": "Tenka Izumo",
+  "costume": "Special Date",
+  "date": "2026-09-10",
+  "element": "dark",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Tenka Izumo",
+   "出云天花",
+   "出雲天花",
+   "이즈모 텐카",
+   "Special Date",
+   "特别外出",
+   "特別なお出かけ",
+   "特別外出",
+   "특별한 외출"
+  ]
+ },
+ {
+  "ids": [
+   "021301"
+  ],
+  "name": "Ren Yamashiro",
+  "costume": "Lord of the Cosmos",
+  "date": "2026-09-23",
+  "element": "light",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Ren Yamashiro",
+   "山城恋",
+   "山城戀",
+   "야마시로 렌",
+   "Lord of the Cosmos",
+   "无限宇宙之全一",
+   "無限宇宙の全一",
+   "無限宇宙之全一",
+   "무한우주의 전일"
+  ]
+ },
+ {
+  "ids": [
+   "021391"
+  ],
+  "name": "Ren Yamashiro",
+  "costume": "Role Reversal",
+  "date": "2026-09-23",
+  "element": "light",
+  "gender": "female",
+  "collab": true,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Ren Yamashiro",
+   "山城恋",
+   "山城戀",
+   "야마시로 렌",
+   "Role Reversal",
+   "关系逆转",
+   "主従逆転",
+   "主僕逆轉",
+   "관계 역전"
+  ]
+ },
+ {
+  "ids": [
+   "004302"
+  ],
+  "name": "Nekyndalia",
+  "costume": "Unraveling Mummy",
+  "date": "2026-10-08",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Nekyndalia",
+   "内肯达莉亚",
+   "ネケンダリア",
+   "涅肯達莉亞",
+   "네켄달리아",
+   "Unraveling Mummy",
+   "白缕轻缠木乃伊",
+   "ゆるゆるミイラ",
+   "殘破木乃伊",
+   "헐거운 미라"
+  ]
+ },
+ {
+  "ids": [
+   "004192"
+  ],
+  "name": "Tyr",
+  "costume": "Clumsy Wuff",
+  "date": "2026-10-08",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Tyr",
+   "提尔",
+   "ティル",
+   "提爾",
+   "티르",
+   "Clumsy Wuff",
+   "笨拙小狼",
+   "不器用な狼",
+   "傻呼呼小狼",
+   "서투른 늑대"
+  ]
+ },
+ {
+  "ids": [
+   "067902"
+  ],
+  "name": "Aquila",
+  "costume": "Sealed Desires",
+  "date": "2026-10-22",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   22
+  ],
+  "aliases": [
+   "Aquila",
+   "阿奇拉",
+   "アクィラ",
+   "아킬라",
+   "Sealed Desires",
+   "被封印的欲望",
+   "封印されし欲望",
+   "封印的欲望",
+   "봉인된 욕망"
+  ]
+ },
+ {
+  "ids": [
+   "068001"
+  ],
+  "name": "Valze",
+  "costume": "Night of Betrayal",
+  "date": "2026-11-05",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Valze",
+   "斐杰",
+   "バルゼ",
+   "斐傑",
+   "발제",
+   "Night of Betrayal",
+   "叛夜",
+   "叛逆の夜",
+   "背叛之夜",
+   "배반의 밤"
+  ]
+ },
+ {
+  "ids": [
+   "001297"
+  ],
+  "name": "Liatris",
+  "costume": "Sweet Temptation",
+  "date": "2026-11-05",
+  "element": "fire",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Liatris",
+   "莉亚特里斯",
+   "リアトリス",
+   "莉亞特里斯",
+   "리아트리스",
+   "Sweet Temptation",
+   "甜蜜的诱惑",
+   "甘い誘惑",
+   "甜蜜的誘惑",
+   "달콤한 유혹"
+  ]
+ },
+ {
+  "ids": [
+   "067203"
+  ],
+  "name": "Venaka",
+  "costume": "Cheers to Victory",
+  "date": "2026-11-19",
+  "element": "wind",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Venaka",
+   "贝那卡",
+   "ベナカ",
+   "貝那卡",
+   "베나카",
+   "Cheers to Victory",
+   "折桂之姿",
+   "勝利の主役",
+   "勝利應援",
+   "승리의 주역"
+  ]
+ },
+ {
+  "ids": [
+   "003502"
+  ],
+  "name": "Sacred Justia",
+  "costume": "Pure Santa",
+  "date": "2026-12-03",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Sacred Justia",
+   "神圣悠丝缇亚",
+   "神聖ユースティア",
+   "神聖悠絲緹亞",
+   "신성 유스티아",
+   "Pure Santa",
+   "纯白圣诞",
+   "ピュア・サンタ",
+   "純白聖誕",
+   "퓨어 산타"
+  ]
+ },
+ {
+  "ids": [
+   "003694"
+  ],
+  "name": "Olivier",
+  "costume": "Magical Winter",
+  "date": "2026-12-03",
+  "element": "light",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Olivier",
+   "奥利维耶",
+   "オリビエ",
+   "奧利維爾",
+   "올리비에",
+   "Magical Winter",
+   "魔法冬日",
+   "マジカル・ウィンター",
+   "매지컬 윈터"
+  ]
+ },
+ {
+  "ids": [
+   "067592"
+  ],
+  "name": "Luvencia",
+  "costume": "Override Santa",
+  "date": "2026-12-03",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [
+   23
+  ],
+  "aliases": [
+   "Luvencia",
+   "卢班希亚",
+   "ルベンシア",
+   "盧班希亞",
+   "루벤시아",
+   "Override Santa",
+   "逾矩圣诞",
+   "オーバーライド・サンタ",
+   "疾馳聖誕",
+   "오버라이드 산타"
+  ]
+ },
+ {
+  "ids": [
+   "067804"
+  ],
+  "name": "Mamonir",
+  "costume": "Miracle Santa",
+  "date": "2026-12-03",
+  "element": "water",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Mamonir",
+   "马莫尼勒",
+   "マモニル",
+   "馬莫尼勒",
+   "마모니르",
+   "Miracle Santa",
+   "奇迹圣诞",
+   "ミラクル・サンタ",
+   "奇蹟聖誕",
+   "미라클 산타"
+  ]
+ },
+ {
+  "ids": [
+   "004292"
+  ],
+  "name": "Palette",
+  "costume": "Miracle Present",
+  "date": "2026-12-17",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Palette",
+   "帕莱特",
+   "パレット",
+   "帕萊特",
+   "팔레트",
+   "Miracle Present",
+   "奇迹馈赠",
+   "ミラクル・プレゼント",
+   "奇蹟贈禮",
+   "미라클 프레젠트"
+  ]
+ },
+ {
+  "ids": [
+   "068002"
+  ],
+  "name": "Valze",
+  "costume": "Dominant Santa",
+  "date": "2026-12-17",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Valze",
+   "斐杰",
+   "バルゼ",
+   "斐傑",
+   "발제",
+   "Dominant Santa",
+   "禁忌圣诞",
+   "ドミナント・サンタ",
+   "聖誕主宰",
+   "도미넌트 산타"
+  ]
+ },
+ {
+  "ids": [
+   "068092"
+  ],
+  "name": "Valze",
+  "costume": "Ace Hunter",
+  "date": "2026-12-17",
+  "element": "dark",
+  "gender": "female",
+  "collab": false,
+  "npc": "",
+  "dating": [],
+  "aliases": [
+   "Valze",
+   "斐杰",
+   "バルゼ",
+   "斐傑",
+   "발제",
+   "Ace Hunter",
+   "王牌猎人",
+   "エースハンター",
+   "王牌獵人",
+   "에이스 헌터"
+  ]
+ }
+]
