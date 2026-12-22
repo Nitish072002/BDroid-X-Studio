@@ -97,9 +97,12 @@ data class Rack(val outfit: Outfit, val items: List<Entry>) {
 }
 
 fun visibleEntries(entries: List<Entry>, selected: Set<Uri>, query: String, kind: String,
-                   status: String, sort: String): List<Entry> {
+                   status: String, sort: String, arrivals: Set<Uri> = emptySet(),
+                   installed: Set<Uri> = emptySet()): List<Entry> {
     val matches = entries.filter { e ->
         (kind == "All" || kind == e.kind.label) && when (status) {
+            "New" -> e.mod.sourceUri in arrivals
+            "Installed" -> e.mod.ready && e.uri in installed
             "Selected" -> e.uri in selected
             "Unselected" -> e.uri !in selected && e.mod.ready
             "Ready" -> e.mod.ready

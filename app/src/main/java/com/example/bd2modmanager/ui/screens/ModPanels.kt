@@ -1,5 +1,14 @@
 package com.example.bd2modmanager.ui.screens
 
+import android.content.SharedPreferences
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import com.example.bd2modmanager.R
+import androidx.compose.ui.platform.LocalContext
+import com.example.bd2modmanager.service.AnimationChoices
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
@@ -23,26 +32,44 @@ import java.util.Date
 
 @Composable
 internal fun Welcome(data: StudioData, a: Actions, browse: () -> Unit) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp, 10.dp),
-        horizontalAlignment = Alignment.CenterHorizontally) {
-        Column(Modifier.widthIn(max = 480.dp).fillMaxWidth().clip(RoundedCornerShape(21.dp)).background(Panel)) {
-            Banner(Modifier.fillMaxWidth().height(196.dp))
-            Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("Your mod library", fontSize = 24.sp, fontWeight = FontWeight.Bold)
-                Text("Choose the folder that holds your ZIP files or unzipped mods. You can add more ZIPs after setup.",
-                    color = Ash, style = MaterialTheme.typography.bodyMedium)
-                if (data.error != null) Text(data.error, color = Rose)
-                Primary("Choose mods folder", Icons.Outlined.FolderOpen, Modifier.fillMaxWidth(), action = a.pick)
-                OutlinedButton(browse, Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = RoundedCornerShape(14.dp)) {
-                    Icon(Icons.Outlined.PeopleAlt, null, Modifier.size(19.dp))
+    BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        val hero = (maxHeight * .49f).coerceIn(172.dp, 352.dp)
+        val compact = maxHeight < 550.dp
+        Column(Modifier.widthIn(max = 560.dp).fillMaxSize().verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.fillMaxWidth().height(hero), contentAlignment = Alignment.BottomCenter) {
+                Art("banner.webp", Modifier.matchParentSize(), crop = true)
+                Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(
+                    Color(0xAC270A1B), Color(0x35270920), Color(0xB41B0B1B), Ink))))
+                Box(Modifier.matchParentSize().background(Brush.radialGradient(
+                    listOf(Color.Transparent, Ink.copy(alpha = .46f)))))
+                Box(Modifier.align(Alignment.TopEnd).padding(12.dp)) {
+                    RoundAction(Icons.Rounded.PlayArrow, "Launch game", action = a.play)
+                }
+                AppIcon(Modifier.size(if (compact) 74.dp else 94.dp))
+            }
+            Column(Modifier.padding(horizontal = 26.dp, vertical = 15.dp),
+                horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge,
+                    textAlign = TextAlign.Center)
+                Text("Mod manager for BrownDust II", color = Gold, style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(top = 2.dp), textAlign = TextAlign.Center)
+                Spacer(Modifier.height(if (compact) 18.dp else 30.dp))
+                Text("Choose the folder with your mod ZIPs or unzipped mods. You can add more later.",
+                    color = Ash, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+                if (data.error != null) Text(data.error, color = Rose, modifier = Modifier.padding(top = 10.dp))
+                Spacer(Modifier.height(22.dp))
+                Primary("Choose mods folder", Icons.Rounded.FolderOpen, Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                    action = a.pick)
+                Spacer(Modifier.height(11.dp))
+                Button(browse, Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Tile, contentColor = Paper)) {
+                    Icon(Icons.Rounded.PeopleAlt, null, Modifier.size(19.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Browse characters")
+                    Text("Browse characters", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
-        Text("Modified Android edition  ·  PC design by @bruhnn", color = Ash, fontSize = 11.sp,
-            textAlign = TextAlign.Center, modifier = Modifier.padding(14.dp))
     }
 }
 
@@ -51,7 +78,7 @@ internal fun ModRows(rows: List<Entry>, data: StudioData, a: Actions, state: Laz
                      details: (Entry) -> Unit, reset: () -> Unit, table: Boolean) {
     val active = remember(rows) { rows.filter { it.mod.ready }.map { it.uri } }
     val all = active.isNotEmpty() && data.selected.containsAll(active)
-    LazyColumn(Modifier.fillMaxSize().testTag("mods"), state = state, contentPadding = PaddingValues(14.dp, 0.dp, 14.dp, 12.dp)) {
+    LazyColumn(Modifier.fillMaxSize().testTag("mods"), state = state, contentPadding = PaddingValues(16.dp, 0.dp, 16.dp, 12.dp)) {
         if (data.error != null) item {
             OptionRow("Check folder", data.error, Icons.Outlined.WarningAmber, action = a.pick)
         }
@@ -62,7 +89,7 @@ internal fun ModRows(rows: List<Entry>, data: StudioData, a: Actions, state: Laz
                 data.error == null -> {
                     Empty("No mods yet", "Add a mod ZIP or place one folder per mod in " + data.folder.shortPath() + ".",
                         Icons.Outlined.FolderOpen, "Import ZIP", a.add)
-                    OptionRow("Choose another folder", data.folder.shortPath(), Icons.Outlined.DriveFileMove, action = a.pick)
+                    OptionRow("Choose another folder", data.folder.shortPath(), Icons.AutoMirrored.Outlined.DriveFileMove, action = a.pick)
                 }
             }
         } else {
@@ -70,20 +97,18 @@ internal fun ModRows(rows: List<Entry>, data: StudioData, a: Actions, state: Laz
                 Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("${rows.size} shown", color = Ash, fontSize = 13.sp, modifier = Modifier.weight(1f))
                     TextButton({ a.visible(active) }, enabled = active.isNotEmpty(), contentPadding = PaddingValues(6.dp, 0.dp)) {
-                        Icon(if (all) Icons.Outlined.Deselect else Icons.Outlined.SelectAll, null, Modifier.size(17.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text(if (all) "Deselect shown" else "Select shown", fontSize = 13.sp)
+                        Text(if (all) "Deselect shown" else "Select shown", fontSize = 14.sp)
                     }
                 }
             }
             if (table) item { TableHeading() }
             itemsIndexed(rows, key = { _, e -> e.uri.toString() }) { i, e ->
-                val first = if (i == 0) 15.dp else 0.dp
-                val last = if (i == rows.lastIndex) 15.dp else 0.dp
+                val first = if (i == 0) 20.dp else 0.dp
+                val last = if (i == rows.lastIndex) 20.dp else 0.dp
                 Column(Modifier.clip(RoundedCornerShape(first, first, last, last))) {
                     if (table) TableLine(e, data, a, details)
-                    else ModLine(e, e.uri in data.selected, { a.toggle(e.uri) }, { details(e) }, { a.preview(e.mod) })
-                    if (i < rows.lastIndex) HorizontalDivider(color = Edge.copy(.76f))
+                    else ModLine(e, e.uri in data.selected, e.uri in data.installed, e.mod.sourceUri in data.newSources, { a.toggle(e.uri) }, { details(e) }, { a.preview(e.mod) })
+                    if (i < rows.lastIndex) InsetDivider(if (table) 48.dp else 70.dp)
                 }
             }
         }
@@ -98,7 +123,7 @@ internal fun CostumePanel(rack: Rack, data: StudioData, a: Actions, open: (Entry
             Section("Mods for this costume")
         }
         items(rack.items, key = { it.uri.toString() }) { e ->
-            ModLine(e, e.uri in data.selected, { a.toggle(e.uri) }, { open(e) }, { a.preview(e.mod) })
+            ModLine(e, e.uri in data.selected, e.uri in data.installed, e.mod.sourceUri in data.newSources, { a.toggle(e.uri) }, { open(e) }, { a.preview(e.mod) })
             HorizontalDivider(color = Edge)
         }
         if (rack.items.isEmpty()) item {
@@ -113,10 +138,39 @@ internal fun CostumePanel(rack: Rack, data: StudioData, a: Actions, open: (Entry
     }
 }
 
+/** Also updates when the separate preview Activity saves a choice. */
+@Composable
+private fun NextAnimations(e: Entry, details: Boolean = false) {
+    val ctx = LocalContext.current
+    val choices = remember(ctx) { AnimationChoices(ctx) }
+    val key = e.uri.toString()
+    var saved by remember(key, choices) { mutableStateOf(choices.summary(key)) }
+    DisposableEffect(choices, key) {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, id ->
+            if (id == key) saved = choices.summary(key)
+        }
+        choices.prefs.registerOnSharedPreferenceChangeListener(listener)
+        onDispose { choices.prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+    if (saved.isNotBlank()) {
+        if (details) {
+            Surface(shape = RoundedCornerShape(14.dp), color = Panel) {
+                Column(Modifier.fillMaxWidth().padding(14.dp, 10.dp)) {
+                    Text("Next repack · $saved", color = Hot, fontWeight = FontWeight.SemiBold)
+                    Text("Repack and copy to apply. Reset uses the mod’s default animations on the next repack.",
+                        color = Ash, fontSize = 13.sp)
+                    TextButton({ choices.reset(key) }) { Text("Reset animation choices") }
+                }
+            }
+        } else Text("Next repack · $saved", color = Hot, fontSize = 13.sp)
+    }
+}
+
 @Composable
 internal fun Details(e: Entry, all: List<Entry>, data: StudioData, a: Actions, goBack: () -> Unit, close: () -> Unit) {
     val m = e.mod
-    val same = all.filter { it.mod.ready && it.mod.targetHash == m.targetHash }
+    val target = data.installed[e.uri] ?: m.targetHash
+    val same = all.filter { it.mod.ready && (data.installed[it.uri] ?: it.mod.targetHash) == target }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(18.dp, 0.dp, 18.dp, 20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -127,6 +181,8 @@ internal fun Details(e: Entry, all: List<Entry>, data: StudioData, a: Actions, g
             }
         }
         Text(m.name, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+        if (e.uri in data.installed) Text("Installed and verified", color = Moss, fontWeight = FontWeight.SemiBold)
+        if (m.pcFiles.isNotEmpty()) Text("PC skin · " + m.pcFiles.size + " files for this Android target", color = Hot)
         if (e.author.isNotEmpty()) Text("Author tag  ·  " + e.author, color = Ash)
         if (m.modifiedAt > 0L) Text("Modified  ·  " + DateFormat.getDateInstance().format(Date(m.modifiedAt)), color = Ash)
         if (!m.ready) Text(m.errorReason.orEmpty().ifBlank {
@@ -134,11 +190,12 @@ internal fun Details(e: Entry, all: List<Entry>, data: StudioData, a: Actions, g
             else "No target found. Check the asset names or refresh the game catalog."
         }, color = Rose)
         if (m.unresolvedFiles.isNotEmpty()) Text("Unmatched files\n" + m.unresolvedFiles.take(8).joinToString("\n"), color = Hot)
+        NextAnimations(e, details = true)
         Primary("Preview animation", Icons.Outlined.PlayArrow, Modifier.fillMaxWidth()) { a.preview(m) }
         if (m.ready) {
             OptionRow(if (e.uri in data.selected) "Deselect mod" else "Select mod", "Use Review to repack and install", Icons.Outlined.CheckBox) { a.toggle(e.uri) }
             Section("Target group")
-            Text(m.targetHash.orEmpty(), color = Ash, style = MaterialTheme.typography.bodySmall)
+            Text(target.orEmpty(), color = Ash, style = MaterialTheme.typography.bodySmall)
             if (same.size > 1) {
                 Text(same.joinToString("\n") { it.mod.name }, color = Paper, fontSize = 13.sp)
                 val picked = same.map { it.uri }
@@ -146,7 +203,7 @@ internal fun Details(e: Entry, all: List<Entry>, data: StudioData, a: Actions, g
                     "${same.size} mods share this target", Icons.Outlined.SelectAll) { a.visible(picked) }
             }
             OptionRow("Restore original", "Remove mods from this group", Icons.Outlined.Restore, !data.busy) {
-                close(); a.restore(requireNotNull(m.targetHash))
+                close(); a.restore(requireNotNull(target))
             }
         }
         TextButton(goBack, Modifier.fillMaxWidth()) { Text("Back") }
@@ -173,7 +230,10 @@ internal fun Review(data: StudioData, rows: List<Entry>, a: Actions, close: () -
                 items(group, key = { it.uri.toString() }) { e ->
                     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                         Avatar(e.outfit, 35.dp)
-                        Text(e.mod.name, fontSize = 14.sp, modifier = Modifier.weight(1f).padding(start = 12.dp))
+                        Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                            Text(e.mod.name, fontSize = 14.sp)
+                            NextAnimations(e)
+                        }
                         IconButton({ a.toggle(e.uri); if (chosen.size == 1) close() }) {
                             Icon(Icons.Outlined.RemoveCircleOutline, "Remove " + e.mod.name, tint = Ash)
                         }
@@ -181,11 +241,23 @@ internal fun Review(data: StudioData, rows: List<Entry>, a: Actions, close: () -
                     HorizontalDivider(color = Edge)
                 }
             }
-            item { Text("Each export gets its own BDroidStudio folder. Copying to the game is a separate step.", color = Ash,
+            item { Text("Restore disables mods in the selected groups. Repack prepares mods to install.", color = Ash,
                 style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(vertical = 10.dp)) }
         }
-        Primary("Repack selected", Icons.Outlined.Inventory2, Modifier.fillMaxWidth().padding(vertical = 12.dp),
-            enabled = chosen.isNotEmpty() && !data.busy && data.selected.size == chosen.size) { close(); a.repack() }
+        val enabled = chosen.isNotEmpty() && !data.busy && data.selected.size == chosen.size
+        // Both actions stay in view, even with hundreds of entries in the list.
+        OutlinedButton(
+            onClick = { close(); a.restoreSelected() }, enabled = enabled,
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 48.dp),
+            shape = androidx.compose.foundation.shape.CircleShape, border = BorderStroke(.7.dp, Edge),
+            colors = ButtonDefaults.outlinedButtonColors(containerColor = Tile, contentColor = Paper)
+        ) {
+            Icon(Icons.Outlined.Restore, null, Modifier.size(19.dp))
+            Spacer(Modifier.width(8.dp))
+            Text("Restore selected", fontWeight = FontWeight.Bold)
+        }
+        Primary("Repack selected", Icons.Outlined.Inventory2,
+            Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 12.dp), enabled = enabled) { close(); a.repack() }
     }
 }
 
@@ -207,12 +279,17 @@ private fun TableLine(e: Entry, data: StudioData, a: Actions, details: (Entry) -
         if (e.mod.modifiedAt > 0) DateFormat.getDateInstance(DateFormat.SHORT).format(Date(e.mod.modifiedAt)) else "—"
     }
     val tone = if (e.mod.ready) e.kind.tone else Rose
-    Row(Modifier.fillMaxWidth().background(if (picked) androidx.compose.ui.graphics.Color(0xff302720) else Panel)
+    Row(Modifier.fillMaxWidth().background(if (picked) Picked else Panel)
         .combinedClickable(onClick = { if (e.mod.ready) a.toggle(e.uri) else details(e) },
             onLongClickLabel = "Preview", onLongClick = { a.preview(e.mod) }).heightIn(min = 64.dp),
         verticalAlignment = Alignment.CenterVertically) {
-        Checkbox(picked, { a.toggle(e.uri) }, enabled = e.mod.ready)
-        TableCell(e.mod.name, 3.1f)
+        SelectionCircle(picked, "Select " + e.mod.name, e.mod.ready) { a.toggle(e.uri) }
+        Row(Modifier.weight(3.1f), verticalAlignment = Alignment.CenterVertically) {
+            if (e.uri in data.installed && e.mod.ready) Icon(Icons.Rounded.CheckCircle, "Installed " + e.mod.name,
+                Modifier.padding(end = 5.dp).size(16.dp), tint = Moss)
+            if (e.mod.sourceUri in data.newSources) NewBadge()
+            TableCell(e.mod.name, 1f)
+        }
         Row(Modifier.weight(1.3f), verticalAlignment = Alignment.CenterVertically) {
             Icon(if (e.mod.ready) e.kind.symbol else Icons.Outlined.ErrorOutline, null, Modifier.size(17.dp), tint = tone)
             Text(if (e.mod.ready) e.kind.label else "Check", fontSize = 13.sp, color = tone, modifier = Modifier.padding(start = 4.dp))
@@ -224,7 +301,7 @@ private fun TableLine(e: Entry, data: StudioData, a: Actions, details: (Entry) -
         }
         TableCell(e.author.ifEmpty { "—" }, 1.3f)
         TableCell(date, 1.25f)
-        IconButton({ details(e) }) { Icon(Icons.Outlined.MoreVert, "Details for " + e.mod.name, tint = Ash) }
+        IconButton({ details(e) }) { Icon(Icons.Rounded.MoreHoriz, "Details for " + e.mod.name, tint = Ash) }
     }
 }
 

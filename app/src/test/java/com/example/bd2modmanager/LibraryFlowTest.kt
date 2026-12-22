@@ -86,7 +86,7 @@ class LibraryFlowTest {
             false, ResolutionState.KNOWN, resolvedFamilyKey = "char000701")
         val list = ModFileListCacheEntry(42L, "Eclipse", false, "char000701", listOf("char000701.png"))
         context.filesDir.resolve(ModRepository.MOD_CACHE_FILENAME).writeText(Gson().toJson(mapOf(key to cached)))
-        context.filesDir.resolve("mod_filelist_cache_v1.json").writeText(Gson().toJson(mapOf(key to list)))
+        context.filesDir.resolve("mod_filelist_cache_v2.json").writeText(Gson().toJson(mapOf(key to list)))
     }
 
     private fun finish() {
@@ -124,6 +124,32 @@ class LibraryFlowTest {
         assertTrue(snapshot.available(vm.modsList.value).isEmpty())
         vm.removeProfile(snapshot)
         assertEquals("[]", prefs.getString(tree.toString(), null))
+    }
+
+    @Test fun returningToTheAppDetectsANewSourceOnlyOnce() {
+        present = false
+        vm.scanModSourceDirectory(tree)
+        finish()
+        assertTrue(vm.newSources.value.isEmpty())
+        setup()
+        present = true
+        vm.onForeground()
+        repeat(500) {
+            shadowOf(Looper.getMainLooper()).idle()
+            if (vm.newSources.value == setOf(file) && !vm.isLoading.value) {
+                val added = vm.modsList.value.single()
+                vm.scanModSourceDirectory(tree)
+                finish()
+                assertEquals(setOf(file),vm.newSources.value)
+                vm.markSeen(added)
+                vm.scanModSourceDirectory(tree)
+                finish()
+                assertTrue(vm.newSources.value.isEmpty())
+                return
+            }
+            Thread.sleep(10)
+        }
+        fail("No arrival after returning to the library")
     }
 
     @Test fun importAndRefuseDuplicate() {

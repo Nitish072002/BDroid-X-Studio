@@ -1,10 +1,16 @@
 package com.example.bd2modmanager.ui.screens
 
 import android.net.Uri
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.res.stringResource
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.automirrored.rounded.FactCheck
+import com.example.bd2modmanager.R
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -32,10 +38,18 @@ internal fun ProfileScreen(data: StudioData, a: Actions, goBack: () -> Unit) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
-            Column(Modifier.fillMaxWidth().background(Tile, RoundedCornerShape(17.dp)).padding(16.dp),
+            Column(Modifier.fillMaxWidth().background(Brush.linearGradient(listOf(Tint, Panel)),
+                RoundedCornerShape(23.dp)).border(.7.dp, Color.White.copy(.1f), RoundedCornerShape(23.dp)).padding(18.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Icon(Icons.Outlined.Layers, null, Modifier.size(28.dp), tint = Hot)
-                Text("Current selection", fontWeight = FontWeight.Bold, fontSize = 19.sp)
+                val portraits = remember(data.mods, data.selected, data.wardrobe) {
+                    data.mods.asSequence().filter { it.uri in data.selected }.mapNotNull { data.wardrobe?.identify(it)?.outfit }
+                        .distinctBy { it.id }.take(5).toList()
+                }
+                if (portraits.isEmpty()) Icon(Icons.Rounded.Layers, null, Modifier.size(30.dp), tint = Gold)
+                else Row(horizontalArrangement = Arrangement.spacedBy((-7).dp)) {
+                    portraits.forEach { Avatar(it, 46.dp) }
+                }
+                Text("Current selection", style = MaterialTheme.typography.titleLarge)
                 Text(if (data.selected.isEmpty()) "Select mods, then come back here to save a set for this folder."
                     else "${data.selected.size} selected. Save this combination to load it again later.",
                     color = Ash, style = MaterialTheme.typography.bodyMedium)
@@ -61,7 +75,7 @@ internal fun ProfileScreen(data: StudioData, a: Actions, goBack: () -> Unit) {
         items(data.profiles, key = { it.name }) { profile ->
             val resolved = profile.available(data.mods)
             val active = resolved.size == profile.mods.size && resolved == data.selected.toList()
-            Row(Modifier.fillMaxWidth().background(Tile, RoundedCornerShape(14.dp)).padding(12.dp),
+            Row(Modifier.fillMaxWidth().background(Panel, RoundedCornerShape(17.dp)).padding(12.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(profile.name, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -69,7 +83,7 @@ internal fun ProfileScreen(data: StudioData, a: Actions, goBack: () -> Unit) {
                         fontSize = 13.sp, color = if (active) Moss else Ash)
                 }
                 TextButton({ loading = profile.name }, enabled = resolved.isNotEmpty() && !data.busy) { Text("Load") }
-                IconButton({ deleting = profile.name }) { Icon(Icons.Outlined.DeleteOutline, "Delete " + profile.name, tint = Ash) }
+                IconButton({ deleting = profile.name }) { Icon(Icons.Rounded.DeleteOutline, "Delete " + profile.name, tint = Rose) }
             }
         }
     }
@@ -94,26 +108,27 @@ internal fun Confirm(title: String, body: String, ok: String, cancel: () -> Unit
 
 @Composable
 internal fun Section(title: String) {
-    Text(title, color = Hot, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 12.dp))
+    Text(title, color = Ash, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.Medium,
+        modifier = Modifier.padding(start = 9.dp, top = 12.dp))
 }
 
 @Composable
 internal fun PackingControls(data: StudioData, a: Actions) {
-    Column(Modifier.fillMaxWidth().background(Tile, RoundedCornerShape(15.dp)).padding(14.dp)) {
-        Text("Texture quality", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-        Text("Match the quality selected in your game.", fontSize = 13.sp, color = Ash)
-        Row(Modifier.padding(vertical = 7.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("SD", "HD", "FHD").forEach { quality ->
-                Pill(quality, data.quality == quality, { if (!data.busy) a.quality(quality) })
-            }
+    GroupedPanel {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 13.dp)) {
+            Text("Texture quality", fontSize = 16.sp, fontWeight = FontWeight.Medium)
+            Text("Match your in-game setting.", style = MaterialTheme.typography.bodySmall, color = Ash)
+            Spacer(Modifier.height(8.dp))
+            Segmented(listOf("SD", "HD", "FHD"), data.quality, !data.busy, a.quality)
         }
-        HorizontalDivider(color = Edge)
-        Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        InsetDivider(16.dp)
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 9.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Column(Modifier.weight(1f)) {
-                Text("ASTC compression", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                Text("Smaller textures, longer repacks.", fontSize = 12.sp, color = Ash)
+                Text("ASTC compression", fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                Text("Smaller files, longer repacks.", style = MaterialTheme.typography.bodySmall, color = Ash)
             }
-            Switch(data.astc, { a.astc(it) }, enabled = !data.busy)
+            SettingSwitch(data.astc, !data.busy, "ASTC compression", a.astc)
         }
     }
 }
@@ -127,31 +142,60 @@ internal fun ToolsScreen(data: StudioData, a: Actions) {
     val merge = selected?.isDirectory == true && !data.busy
     LazyColumn(contentPadding = PaddingValues(16.dp, 0.dp, 16.dp, 24.dp),
         verticalArrangement = Arrangement.spacedBy(9.dp), modifier = Modifier.fillMaxSize()) {
-        item { Banner(Modifier.fillMaxWidth().height(138.dp)) }
-        item { Primary("Launch game", Icons.Outlined.PlayArrow, Modifier.fillMaxWidth(), action = a.play) }
+        item {
+            GroupedPanel {
+                Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    AppIcon(Modifier.size(55.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium)
+                        Text("Version " + BuildConfig.VERSION_NAME +
+                            (if (BuildConfig.APPLICATION_ID.endsWith(".cuts")) " · Cuts" else " · Studio"),
+                            color = Ash, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+                InsetDivider(14.dp)
+                OptionRow("Launch game", "BrownDust II", Icons.Rounded.PlayArrow, grouped = true, action = a.play)
+            }
+        }
         item { Section("Library") }
-        item { OptionRow("Mods folder", data.folder.shortPath(), Icons.Outlined.FolderOpen, !data.busy, a.pick) }
-        item { OptionRow("Import ZIP", "Copy one archive into this folder", Icons.Outlined.PostAdd, !data.busy && data.folder != null, a.add) }
-        item { OptionRow("Refresh game catalog", "Update metadata and rescan the folder", Icons.Outlined.Sync,
-            !data.busy && data.folder != null, a.refresh) }
+        item {
+            GroupedPanel {
+                OptionRow("Mods folder", data.folder.shortPath(), Icons.Rounded.Folder, !data.busy,
+                    tone = Color(0xff147be4), grouped = true, action = a.pick)
+                InsetDivider()
+                OptionRow("Import ZIP", "Add an archive to this folder", Icons.Rounded.Add, !data.busy && data.folder != null,
+                    tone = Color(0xff249758), grouped = true, action = a.add)
+                InsetDivider()
+                OptionRow("Refresh game catalog", "Update metadata and rescan", Icons.Rounded.Sync,
+                    !data.busy && data.folder != null, tone = Color(0xff8854cc), grouped = true, action = a.refresh)
+            }
+        }
         item { Section("Repacking") }
         item { PackingControls(data, a) }
-        item { OptionRow("Shizuku", data.access + " · Optional file transfer", Icons.Outlined.Smartphone,
-            data.access != "Connected", a.access) }
+        item { Section("File transfer") }
         item {
             val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
             val context = androidx.compose.ui.platform.LocalContext.current
-            Column(Modifier.fillMaxWidth().background(Tile, RoundedCornerShape(15.dp)).padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Transfer check", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                Text("Test read access to the game folder. Check individual files in the copy dialog.",
-                    color = Ash, style = MaterialTheme.typography.bodySmall)
-                OutlinedButton(onClick = a.testTransfer, modifier = Modifier.fillMaxWidth(),
-                    enabled = !data.busy && data.access == "Connected") {
-                    Text(if (data.testing) "Checking…" else "Test connection")
-                }
+            val connected = data.access == "Connected"
+            GroupedPanel {
+                OptionRow("Shizuku", data.access, Icons.Rounded.Smartphone, !connected, grouped = true,
+                    tone = if (connected) Color(0xff249758) else Color(0xff5264c1), action = a.access)
+                InsetDivider()
+                OptionRow(if (data.testing) "Checking…" else "Test connection", "Check read access to the game folder",
+                    Icons.Rounded.VerifiedUser, !data.busy && connected, tone = Color(0xff157abb),
+                    grouped = true, action = a.testTransfer)
+                InsetDivider()
+                OptionRow("Check installed mods", when {
+                    data.folder == null -> "Choose your mods folder first"
+                    !connected -> "Connect Shizuku to read game files"
+                    else -> data.scan.detail
+                }, Icons.AutoMirrored.Rounded.FactCheck, !data.busy && !data.scan.running && data.folder != null,
+                    tone = Color(0xff269c79), grouped = true, action = if (connected) a.checkInstalled else a.access)
                 if (data.transferReport.isNotBlank()) {
-                    Text(data.transferReport, color = Paper, style = MaterialTheme.typography.bodySmall)
+                    InsetDivider(16.dp)
+                    Text(data.transferReport, Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                        color = Paper, style = MaterialTheme.typography.bodySmall)
                     TextButton(onClick = {
                         clipboard.setText(androidx.compose.ui.text.AnnotatedString(data.transferReport))
                         android.widget.Toast.makeText(context, "Transfer details copied", android.widget.Toast.LENGTH_SHORT).show()
@@ -160,13 +204,23 @@ internal fun ToolsScreen(data: StudioData, a: Actions) {
             }
         }
         item { Section("Utilities") }
-        item { OptionRow("Unpack bundle", "Extract files to Download/outputs", Icons.Outlined.Unarchive, !data.busy, a.unpack) }
-        item { OptionRow("Merge Spine", if (merge) selected!!.name else "Select one unzipped mod folder to merge",
-            Icons.Outlined.Merge, merge) { confirmMerge = true } }
+        item {
+            GroupedPanel {
+                OptionRow("Unpack bundle", "Extract files to Download/outputs", Icons.Rounded.Unarchive, !data.busy,
+                    tone = Color(0xffba6612), grouped = true, action = a.unpack)
+                InsetDivider()
+                OptionRow("Merge Spine", if (merge) selected!!.name else "Select one unzipped mod folder",
+                    Icons.Rounded.Merge, merge, tone = Color(0xff7456be), grouped = true) { confirmMerge = true }
+            }
+        }
         item { Section("About") }
         item {
-            Text("BDroid X Studio  " + BuildConfig.VERSION_NAME + "\nModified Android edition · BDroid X by Ark Repoleved\nBD2ModManager by bruhnn · Created by @bruhnn\nPC interface and catalog adapted from v4.5.2.\nGPL v3 · Original BDroid X code under MIT.",
-                color = Ash, style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.app_name) + "  " + BuildConfig.VERSION_NAME + """
+Modified Android edition · BDroid X by Ark Repoleved
+BD2ModManager by bruhnn · Created by @bruhnn
+PC interface and catalog adapted from v4.5.2.
+GPL v3 · Original BDroid X code under MIT.""",
+                modifier = Modifier.padding(horizontal = 9.dp), color = Ash, style = MaterialTheme.typography.bodySmall)
         }
     }
     if (confirmMerge && merge) Confirm("Merge Spine in place?",

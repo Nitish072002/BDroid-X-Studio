@@ -44,6 +44,8 @@ internal fun Exception.shortReason(): String = when {
     else -> (message?.takeIf { !it.contains('/') } ?: javaClass.simpleName).take(112)
 }
 
+internal const val SCAN_BLOCK = 128 * 1024
+internal const val MAX_SCAN_BYTES = 256L * 1024 * 1024
 internal const val CHECK_REQUIRED = "CHECK_REQUIRED|"
 
 internal fun missingCacheMessage() = CHECK_REQUIRED +
@@ -63,6 +65,50 @@ internal class GameBundleWriter(
         !cache.isDirectory -> "Cannot open UnityCache. Start BrownDust II in the main phone profile, let its download finish, then close the game. Android may also restrict this folder."
         !cache.canRead() -> "Android denied read access to UnityCache."
         else -> ""
+    }
+
+    // Restricted to the same catalog targets as transfers. This path never opens
+    // a file for update, including when the previous digest no longer matches.
+    fun snapshot(path: String, previous: String, receive: (ByteArray) -> Boolean): String {
+        return try {
+            checkedBundlePath(path)
+            val root = cache.canonicalFile
+            check(cache.absoluteFile == root && checkAccess().isEmpty())
+            val file = File(root, "Shared/" + path)
+            val location = file.toPath()
+            check(file.canonicalFile == file && !Files.isSymbolicLink(location))
+            fun stat() = Files.readAttributes(location, java.nio.file.attribute.BasicFileAttributes::class.java,
+                java.nio.file.LinkOption.NOFOLLOW_LINKS)
+            val before = stat()
+            if (!before.isRegularFile || !file.canRead()) return "blocked"
+            fun unchanged(): Boolean {
+                val after = stat()
+                return before.size() == after.size() && before.lastModifiedTime() == after.lastModifiedTime() &&
+                    before.fileKey() == after.fileKey() && after.isRegularFile && file.canonicalFile == file
+            }
+            val size = before.size()
+            if (previous.startsWith("$size:") && previous == "$size:" + file.bundleDigest() && unchanged())
+                return "same"
+            if (size !in 1L..MAX_SCAN_BYTES) return "unsupported"
+            val md = MessageDigest.getInstance("SHA-256")
+            var total = 0L
+            Files.newInputStream(location, java.nio.file.LinkOption.NOFOLLOW_LINKS).use { input ->
+                val buffer = ByteArray(SCAN_BLOCK)
+                while (true) {
+                    val count = input.read(buffer)
+                    if (count < 0) break
+                    total += count
+                    if (count == 0 || total > size) return "changed"
+                    md.update(buffer, 0, count)
+                    if (!receive(if (count == buffer.size) buffer else buffer.copyOf(count))) return "cancelled"
+                }
+            }
+            if (total != size || !unchanged()) "changed" else "$size:" + md.digest().hexDigest()
+        } catch (_: java.nio.file.NoSuchFileException) {
+            "missing"
+        } catch (e: Exception) {
+            "blocked"
+        }
     }
 
     /** A differing file is opened without creating, writing or truncating it. */
@@ -86,6 +132,8 @@ internal class GameBundleWriter(
                 java.nio.file.LinkOption.NOFOLLOW_LINKS)
             when {
                 !meta.isRegularFile || !dest.canRead() -> "Android denied access to the game file."
+                // Bulk restore can check for a cached target without downloading its original.
+                bytes == 0L && digest.isEmpty() -> "present"
                 meta.size() == bytes && dest.bundleDigest() == digest -> "same"
                 else -> accessToExisting(dest)
             }

@@ -3,6 +3,7 @@ package com.example.bd2modmanager.service
 import android.content.Context
 import com.example.bd2modmanager.IExportReader
 import com.example.bd2modmanager.IFileService
+import com.example.bd2modmanager.ICacheSink
 import com.example.bd2modmanager.utils.BatchOutput
 import java.io.File
 
@@ -16,6 +17,9 @@ class ShizukuFileService(context: Context? = null) : IFileService.Stub() {
 
     override fun inspect(relativePath: String, expectedBytes: Long, expectedDigest: String) =
         writer.inspect(relativePath, expectedBytes, expectedDigest)
+
+    override fun snapshot(path: String, previous: String, sink: ICacheSink) =
+        writer.snapshot(path, previous) { sink.receive(it) }
 
     override fun copyBundle(reader: IExportReader, relativePath: String,
                             expectedBytes: Long, expectedDigest: String): String {

@@ -1,20 +1,17 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
-
 :root {
-    --font-family: 'Inter', sans-serif;
-    --bg-color: #1a1a1a;
-    --surface-color: #2a2a2a;
-    --surface-color-hover: #3a3a3a;
-    --primary-color: #4a90e2;
-    --primary-color-hover: #5aa1f2;
-    --text-color: #e0e0e0;
-    --text-color-secondary: #a0a0a0;
-    --border-color: #404040;
-    --control-bg: #333;
-    --control-bg-hover: #444;
-    --success-color: #73c990;
-    --border-radius: 8px;
+    --font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --bg-color: #08080a;
+    --surface-color: #141419;
+    --surface-color-hover: #222229;
+    --primary-color: #c41d45;
+    --primary-color-hover: #ff607d;
+    --text-color: #faf9fc;
+    --text-color-secondary: #b5b5c1;
+    --border-color: #39393f;
+    --control-bg: #26262d;
+    --control-bg-hover: #35353c;
+    --success-color: #54df8c;
+    --border-radius: 13px;
     --transition-speed: 0.2s;
 }
 
@@ -97,8 +94,8 @@ html, body {
     top: 50%;
     right: 320px; /* Default: Open state */
     transform: translateY(-50%);
-    width: 24px;
-    height: 80px;
+    width: 34px;
+    height: 58px;
     background-color: var(--surface-color);
     border: 1px solid var(--border-color);
     border-right: none;
@@ -127,7 +124,8 @@ html, body {
 
 .control-group-title {
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 19px;
+    letter-spacing: -0.45px;
     color: var(--text-color);
     padding-bottom: 8px;
     border-bottom: 1px solid var(--border-color);
@@ -166,8 +164,8 @@ input[type='range'] {
 input[type='range']::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     background: var(--primary-color);
     cursor: pointer;
@@ -269,7 +267,7 @@ button:active {
 }
 
 .list input[type='radio']:checked + label span {
-    color: #e0e0e0;
+    color: #faf9fc;
 }
 
 #resolution {
@@ -283,4 +281,72 @@ button:active {
     color: var(--text-color-secondary);
     z-index: 5;
     display: none; /* Hidden by default as in original */
+}
+
+
+/* Keep the animation controls reachable on landscape and compact screens. */
+#side { width: min(320px, calc(100% - 36px)); }
+#toggle-button { right: min(320px, calc(100% - 36px)); }
+#scene { margin-right: min(320px, calc(100% - 36px)); }
+.control-group { flex-shrink: 0; }
+#cut-choices:not([hidden]) {
+    display: grid;
+    gap: 8px;
+    background: linear-gradient(135deg, #3b1c29, #221b22);
+    border: 1px solid #633545;
+    border-radius: 12px;
+    padding: 12px;
+    overflow-wrap: anywhere;
+}
+#cut-status { color: #ffd391; font-size: 13px; font-weight: 600; }
+#cut-hint { color: #d2ccd2; font-size: 12px; line-height: 1.4; }
+#cut-hint.error { color: #ff9b94; }
+#use-cut {
+    min-height: 42px;
+    background: linear-gradient(#e32952, #bd123a);
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    overflow-wrap: anywhere;
+}
+#use-cut:active { background: #bd123a; }
+#use-cut:disabled { background: #282d2e; color: #bce1ca; cursor: default; }
+#animations label { min-height: 40px; overflow-wrap: anywhere; gap: 6px; }
+#animations label.cut-saved span::before { content: "Saved · "; font-weight: bold; color: #a0e4bb; }
+#animations input:checked + label.cut-saved span::before { color: white; }
+
+#side {
+    border-radius: 23px 0 0 23px;
+    border-left-color: #ffffff2b;
+    padding: 22px 16px 30px;
+    gap: 22px;
+}
+#toggle-button { font-size: 26px; color: var(--primary-color-hover); }
+.control-group { gap: 10px; }
+.control-group-title { border: 0; padding-bottom: 1px; }
+.row { min-height: 36px; gap: 7px; }
+.row button, #use-cut { border-radius: 22px; min-height: 44px; font-weight: 600; }
+.row button { flex: 1; padding: 6px; }
+.row .option-value { font-variant-numeric: tabular-nums; color: #f2f2f7; }
+.row input[type="range"] { min-width: 30px; }
+input[type="range"]::-webkit-slider-thumb {
+    background: white;
+    border: 1px solid #ddd;
+    box-shadow: 0 1px 5px #0006;
+}
+.list { padding-right: 0; }
+.list label { min-height: 44px; font-size: 15px; letter-spacing: -.2px; }
+.list input[type="radio"]:checked + label {
+    background: #502130;
+    box-shadow: inset 0 0 0 1px #cc4965;
+    color: #fff1f4;
+}
+#animations label { min-height: 44px; }
+#animations label span { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+    #scene { margin-right: 0; }
+    #side { background: rgba(20, 20, 25, .97); }
+}
+@media (prefers-reduced-motion: reduce) {
+    :root { --transition-speed: 0s; }
 }

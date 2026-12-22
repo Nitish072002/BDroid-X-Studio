@@ -11,6 +11,8 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.example.bd2modmanager.data.model.*
 import com.example.bd2modmanager.ui.screens.*
 import com.example.bd2modmanager.ui.theme.BD2ModManagerTheme
+import com.example.bd2modmanager.ui.dialogs.SelectionRestoreDialog
+import com.example.bd2modmanager.service.*
 import org.junit.*
 import org.junit.Assert.*
 import org.junit.runner.RunWith
@@ -75,18 +77,175 @@ class StudioTest {
     }
 
     // Render the real Compose hierarchy with local fixtures. No game, network or permission requests.
-    private fun capture(name: String) {
+    private fun capture(name: String, popup: Boolean = false) {
         compose.waitForIdle()
         Thread.sleep(350)
         compose.waitForIdle()
         compose.runOnIdle {
-            val view = compose.activity.window.decorView
+            val view = if (popup) android.view.inspector.WindowInspector.getGlobalWindowViews()
+                .lastOrNull { it.width > 0 && it.height > 0 } ?: compose.activity.window.decorView
+                else compose.activity.window.decorView
             val frame = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
             view.draw(Canvas(frame))
             File("build/studio-renders").apply { mkdirs() }.resolve(name + ".png").outputStream().use {
                 frame.compress(Bitmap.CompressFormat.PNG, 100, it)
             }
         }
+    }
+
+    @Test fun galleryTicksOnlyVerifiedKindsAndSurvivesSwitchingViews() {
+        val db = wardrobe
+        val standing = row("char001206", "Liatris Neon Stalker [Idle]")
+        val cut = row("cutscene_char001206", "Liatris Neon Stalker [Cut]")
+        var active by mutableStateOf(emptyMap<Uri, String>())
+        compose.setContent {
+            BD2ModManagerTheme {
+                StudioScreen(StudioData(db,folder,listOf(standing,cut),setOf(standing.uri,cut.uri),installed=active),actions)
+            }
+        }
+        compose.onNodeWithContentDescription("Installed " + standing.name).assertDoesNotExist()
+        compose.onNodeWithText("Characters").performClick()
+        compose.onNodeWithText("With mods").performClick()
+        compose.onNodeWithContentDescription("Standing not verified").assertExists()
+        compose.onNodeWithContentDescription("Cutscene installed").assertDoesNotExist()
+        compose.runOnIdle { active = mapOf(standing.uri to "idle") }
+        compose.onNodeWithContentDescription("Standing installed").assertExists()
+        compose.onNodeWithContentDescription("Cutscene not verified").assertExists()
+        capture("verified-standing")
+        compose.onNodeWithText("Liatris").performClick()
+        compose.onNodeWithContentDescription("Installed " + standing.name).assertExists()
+        compose.onNodeWithContentDescription("Installed " + cut.name).assertDoesNotExist()
+        compose.onNodeWithText("Done").performClick()
+        compose.onNodeWithContentDescription("List view").performClick()
+        compose.onNodeWithContentDescription("Standing installed").assertExists()
+        compose.runOnIdle { active = emptyMap() }
+        compose.onNodeWithContentDescription("Standing installed").assertDoesNotExist()
+    }
+
+    @Test fun modDetailsAndReviewDisplayTheSavedCutWithoutClaimingInstallation() {
+        val m = row("cutscene_char068002", "Example cutscene")
+        val db = wardrobe
+        val e = db.identify(m)
+        val data = StudioData(db, folder, listOf(m), setOf(m.uri))
+        var reviewing by mutableStateOf(false)
+        compose.setContent {
+            BD2ModManagerTheme {
+                if (reviewing) Review(data, listOf(e), actions) {}
+                else Details(e, listOf(e), data, actions, {}, {})
+            }
+        }
+        compose.onNodeWithText("Reset animation choices").assertDoesNotExist()
+        compose.runOnIdle {
+            AnimationChoices(context).select(m.uri.toString(), "cutscene_char068002.skel",
+                "7".repeat(64), "A_cut", "A_cut_v2")
+        }
+        compose.onNodeWithText("Next repack · A_cut_v2").assertExists()
+        compose.onNodeWithText("Installed and verified").assertDoesNotExist()
+        compose.runOnIdle { reviewing = true }
+        compose.onNodeWithText("Next repack · A_cut_v2").assertExists()
+        compose.runOnIdle { reviewing = false }
+        compose.onNodeWithText("Reset animation choices").performScrollTo().performClick()
+        compose.onNodeWithText("Next repack · A_cut_v2").assertDoesNotExist()
+        assertEquals(0, repackCount)
+    }
+
+    @Test fun newAndInstalledAreIndependentAndDetailsAcknowledgeTheBadge() {
+        val db = wardrobe
+        var arrivals by mutableStateOf(setOf(mods[0].sourceUri,mods[2].sourceUri))
+        var checks = 0
+        val callbacks = actions.copy(seen = { arrivals = arrivals - it.sourceUri }, checkInstalled = { checks++ })
+        val verified = mapOf(mods[1].uri to "cut",mods[2].uri to "idle")
+        compose.setContent {
+            BD2ModManagerTheme {
+                StudioScreen(StudioData(db,folder,mods,selected,access = "Connected",installed = verified,
+                    newSources = arrivals,scan = InstallScan(checked = 12,total = 12,found = verified)), callbacks)
+            }
+        }
+        compose.onNodeWithText("New · 2").assertIsDisplayed()
+        compose.onAllNodesWithText("NEW").assertCountEquals(2)
+        compose.onNodeWithContentDescription("Installed " + mods[1].name).assertIsDisplayed()
+        compose.onNodeWithContentDescription("Installed " + mods[0].name).assertDoesNotExist()
+        capture("new-mods")
+        compose.onNodeWithText("New · 2").performClick()
+        compose.onNodeWithText("2 shown").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Select " + mods[0].name).performClick()
+        compose.onAllNodesWithText("NEW").assertCountEquals(2)
+        compose.onNodeWithContentDescription("Details for " + mods[0].name).performClick()
+        compose.onNodeWithText("Back").performScrollTo().performClick()
+        compose.onNodeWithText("New · 1").assertIsDisplayed()
+        compose.onNodeWithText("1 shown").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Filters and sorting").performClick()
+        compose.onNodeWithText("Installed").performScrollTo().performClick()
+        compose.onNodeWithText("Apply filters").performScrollTo().performClick()
+        compose.onNodeWithText("2 shown").assertIsDisplayed()
+        compose.onNodeWithText("Tools").performClick()
+        compose.onNodeWithText("Check installed mods").performScrollTo().performClick()
+        assertEquals(1,checks)
+    }
+
+    @Test fun brandAndSettingsStayConnected() {
+        assertEquals("Brown Lust II", context.getString(R.string.app_name))
+        val db = wardrobe
+        var quality by mutableStateOf("FHD")
+        var astc by mutableStateOf(false)
+        var launches = 0
+        val profiles = listOf(Profile("Favourites", selected.map { it.toString() }),
+            Profile("Evening", listOf(mods[2].uri.toString(), mods[5].uri.toString())))
+        val callbacks = actions.copy(play = { launches++ }, quality = { quality = it }, astc = { astc = it })
+        compose.setContent {
+            BD2ModManagerTheme {
+                StudioScreen(StudioData(db, folder, mods, selected, quality = quality,
+                    astc = astc, profiles = profiles), callbacks)
+            }
+        }
+        compose.onNodeWithText("Tools").performClick()
+        compose.onNodeWithText("Brown Lust II").assertIsDisplayed()
+        compose.onNodeWithText("Launch game").performClick()
+        assertEquals(1, launches)
+        compose.onNodeWithText("FHD").assertIsSelected()
+        compose.onNodeWithText("SD").performScrollTo().performClick()
+        compose.onNodeWithText("SD").assertIsSelected()
+        assertEquals("SD", quality)
+        compose.onNodeWithContentDescription("ASTC compression").performScrollTo().assertIsOff().performClick()
+        compose.onNodeWithContentDescription("ASTC compression").assertIsOn()
+        assertTrue(astc)
+        compose.onNodeWithText("Profiles").performClick()
+        compose.onNodeWithText("Favourites").assertIsDisplayed()
+        compose.onNodeWithText("Evening").assertIsDisplayed()
+        capture("profiles")
+        compose.onNodeWithText("Mods").performClick()
+        compose.onNodeWithText("SD").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Select " + mods[0].name).assertIsOff().performClick()
+        compose.onNodeWithContentDescription("Select " + mods[0].name).assertIsOn()
+        compose.onNodeWithContentDescription("Installed " + mods[0].name).assertDoesNotExist()
+        compose.onNodeWithText("Review (4)").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Clear selection").performClick()
+        compose.onNodeWithText("Review (4)").assertDoesNotExist()
+        assertTrue(selected.isEmpty())
+    }
+
+    @Test @Config(qualifiers = "w320dp-h568dp-xhdpi")
+    fun compactBulkReviewWithRealisticCounts() {
+        val db = wardrobe
+        val many = List(558) { i -> row("char000701",
+            "Eclipse · Dimension Witch · Alternative standing costume " + (i + 1),
+            "slot" + i, known = i < 541) }
+        var chosen by mutableStateOf(setOf<Uri>())
+        val callbacks = actions.copy(visible = { chosen = it.toSet() })
+        compose.setContent {
+            BD2ModManagerTheme {
+                StudioScreen(StudioData(db, folder, many, chosen, quality = "FHD"), callbacks)
+            }
+        }
+        compose.onNodeWithText("Select shown").performClick()
+        compose.onNodeWithText("541 of 558 selected").assertIsDisplayed()
+        compose.onNodeWithText("FHD").assertIsDisplayed()
+        compose.onNodeWithText("Review (541)").assertIsDisplayed()
+        capture("bulk-phone")
+        compose.onNodeWithText("Review (541)").performClick()
+        compose.onNodeWithText("Restore selected").assertIsDisplayed()
+        compose.onNodeWithText("Repack selected").assertIsDisplayed()
+        assertEquals(0, repackCount)
     }
 
     @Test fun allArtworkAndIdentifiers() {
@@ -143,6 +302,7 @@ class StudioTest {
 
     @Test fun firstRun() {
         show(true)
+        compose.onNodeWithText("Brown Lust II").assertIsDisplayed()
         capture("first")
         compose.onNodeWithText("Choose mods folder").performClick()
         assertTrue(picked)
@@ -212,5 +372,117 @@ class StudioTest {
         compose.onNodeWithText("Characters").performClick()
         compose.onNodeWithTag("gallery").assertExists()
         capture("small")
+    }
+
+    @Test @Config(qualifiers = "w360dp-h740dp-xhdpi")
+    fun restoreSelectedStaysVisibleFor386AndCancelDoesNotRepack() {
+        val large = List(398) { i ->
+            if (i < 386) row("char000701","Eclipse · Test mod " + (i + 1),"group" + i % 300)
+            else row("bad","Unknown $i", known = false)
+        }
+        var chosen by mutableStateOf(setOf<Uri>())
+        var dialog by mutableStateOf<SelectionRestoreState>(SelectionRestoreState.Idle)
+        var restores = 0
+        val callbacks = actions.copy(visible = { chosen = it.toSet() }, restoreSelected = {
+            dialog = SelectionRestoreState.Confirm(RestoreSelection.from(large, chosen, "FHD")!!)
+        })
+        val index = wardrobe
+        compose.setContent {
+            BD2ModManagerTheme {
+                StudioScreen(StudioData(index, folder, large, chosen, quality = "FHD"), callbacks)
+                SelectionRestoreDialog(dialog, true, false, {}, { restores++ }, {},
+                    { dialog = SelectionRestoreState.Idle })
+            }
+        }
+        compose.onNodeWithText("Select shown").performClick()
+        compose.onNodeWithText("Review (386)").performClick()
+        compose.onNodeWithText("Restore selected").assertIsDisplayed()
+        compose.onNodeWithText("Repack selected").assertIsDisplayed()
+        capture("restore-review", true)
+        compose.onNodeWithText("Restore selected").performClick()
+        compose.onNodeWithText("Restore selected?").assertIsDisplayed()
+        compose.onNodeWithText("386").assertExists()
+        compose.onNodeWithText("300").assertExists()
+        compose.onNodeWithText("Restore originals").assertIsDisplayed()
+        capture("restore-confirm", true)
+        compose.onNodeWithText("Cancel").performClick()
+        compose.onNodeWithText("Restore originals").assertDoesNotExist()
+        assertEquals(386,chosen.size)
+        assertEquals(0, restores)
+        assertEquals(0, repackCount)
+    }
+
+    @Test @Config(qualifiers = "w320dp-h568dp-xhdpi")
+    fun confirmBeforeRestoringSharedFileAndStopSafely() {
+        val plan = RestoreSelection.from(mods, setOf(mods[4].uri),"FHD")!!
+        var ui by mutableStateOf<SelectionRestoreState>(SelectionRestoreState.Confirm(plan))
+        var connected by mutableStateOf(false)
+        var stopping by mutableStateOf(false)
+        var starts = 0
+        compose.setContent {
+            BD2ModManagerTheme {
+                SelectionRestoreDialog(ui, connected, stopping, { connected = true },
+                    { starts++; ui = SelectionRestoreState.Active(plan) }, { stopping = true },
+                    { ui = SelectionRestoreState.Idle })
+            }
+        }
+        compose.onNodeWithText("One unselected mod shares a file",substring=true).performScrollTo().assertExists()
+        compose.onNodeWithText("Check Shizuku access").performClick()
+        assertEquals(0, starts)
+        compose.onNodeWithText("Restore originals").performClick()
+        compose.onNodeWithText("Restoring originals").assertExists()
+        compose.onNodeWithText("Cancel").assertDoesNotExist()
+        compose.onNodeWithText("Stop safely").performClick()
+        compose.onNodeWithText("Stopping…").assertIsNotEnabled()
+        compose.runOnIdle { ui = SelectionRestoreState.Done(plan, RestoreCounts(), stopped = true) }
+        compose.onNodeWithText("Restore stopped").assertExists()
+        compose.onNodeWithText("Unverified").assertExists()
+        compose.onNodeWithText("Done").performClick()
+        assertEquals(1, starts)
+        compose.onNodeWithText("Done").assertDoesNotExist()
+    }
+
+    @Test fun restoreFromCharactersShowsVerifiedOrPartialResult() {
+        var ui by mutableStateOf<SelectionRestoreState>(SelectionRestoreState.Idle)
+        val callbacks = actions.copy(restoreSelected = {
+            ui = SelectionRestoreState.Confirm(RestoreSelection.from(mods, selected, "HD")!!)
+        })
+        val index = wardrobe
+        compose.setContent {
+            BD2ModManagerTheme {
+                StudioScreen(StudioData(index, folder, mods, selected), callbacks)
+                SelectionRestoreDialog(ui, true, false, {}, {
+                    val plan = (ui as SelectionRestoreState.Confirm).plan
+                    ui = SelectionRestoreState.Active(plan, RestoreCounts(restored = 1), "Verifying restored file","Mod 2")
+                }, {}, { ui = SelectionRestoreState.Idle })
+            }
+        }
+        compose.onNodeWithText("Characters").performClick()
+        compose.onNodeWithText("Review (3)").performClick()
+        compose.onNodeWithText("Restore selected").performClick()
+        compose.onNodeWithText("Restore originals").performClick()
+        compose.onNodeWithText("1 of 3 files checked").assertExists()
+        compose.runOnIdle {
+            val plan = (ui as SelectionRestoreState.Active).plan
+            ui = SelectionRestoreState.Done(plan, RestoreCounts(restored = 1,missing = 1,failures = listOf("Offline")))
+        }
+        compose.onNodeWithText("Restore summary").assertExists()
+        compose.onNodeWithText("Not cached").assertExists()
+        compose.onNodeWithText("Copy restore details").performScrollTo().performClick()
+        compose.runOnIdle {
+            val clipboard = compose.activity.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+            val report = clipboard.primaryClip?.getItemAt(0)?.text.toString()
+            assertTrue(report.contains("Offline"))
+            assertTrue(report.contains("1 failed"))
+        }
+        compose.onNodeWithText("Originals verified").assertDoesNotExist()
+        compose.runOnIdle {
+            val plan = (ui as SelectionRestoreState.Done).plan
+            ui = SelectionRestoreState.Done(plan, RestoreCounts(restored=2,original=1,verified=selected))
+        }
+        compose.onNodeWithText("Originals verified").assertExists()
+        compose.onNodeWithText("Copy restore details").assertDoesNotExist()
+        compose.onNodeWithText("Done").performClick()
+        compose.onNodeWithTag("gallery").assertExists()
     }
 }

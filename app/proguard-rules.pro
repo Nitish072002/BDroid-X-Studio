@@ -16,4 +16,5 @@
 -keep class com.example.bd2modmanager.data.model.** { *; }
 -keep class com.example.bd2modmanager.IFileService** { *; }
 -keep class com.example.bd2modmanager.IExportReader** { *; }
+-keep class com.example.bd2modmanager.ICacheSink** { *; }
 -keep class com.example.bd2modmanager.ITransferWorker** { *; }

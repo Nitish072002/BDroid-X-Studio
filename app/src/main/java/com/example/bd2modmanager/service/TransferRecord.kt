@@ -1,5 +1,6 @@
 package com.example.bd2modmanager.service
 
+import com.example.bd2modmanager.R
 import android.app.ActivityManager
 import android.app.ApplicationExitInfo
 import android.content.Context
@@ -19,7 +20,7 @@ internal class TransferRecord(private val context: Context) {
     }
 
     fun report(): String = buildString {
-        append("Studio " + BuildConfig.VERSION_NAME + " · Android " + Build.VERSION.RELEASE)
+        append(context.getString(R.string.app_name) + " " + BuildConfig.VERSION_NAME + " · Android " + Build.VERSION.RELEASE)
         prefs.getString("transfer", null)?.let { append("\n\n" + it) }
         prefs.getString("check", null)?.let { append("\n\n" + it) }
         if (Build.VERSION.SDK_INT >= 30) {

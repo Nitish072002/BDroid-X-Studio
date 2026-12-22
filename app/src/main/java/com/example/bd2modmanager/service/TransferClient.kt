@@ -13,7 +13,9 @@ import com.example.bd2modmanager.utils.ExportedBundle
 import kotlinx.coroutines.*
 
 internal object TransferClient {
-    private suspend fun connected(context: Context, block: (ITransferWorker) -> MoveState): MoveState {
+    internal suspend fun <T> connected(
+        context: Context, unavailable: (String) -> T, block: (ITransferWorker) -> T
+    ): T {
         val waiting = CompletableDeferred<ITransferWorker?>()
         val connection = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
@@ -24,10 +26,10 @@ internal object TransferClient {
             override fun onNullBinding(name: ComponentName?) { waiting.complete(null) }
         }
         val bound = context.bindService(Intent(context, TransferWorker::class.java), connection, Context.BIND_AUTO_CREATE)
-        if (!bound) return MoveState.Failed("Android could not start the transfer worker.")
+        if (!bound) return unavailable("Android could not start the transfer worker.")
         try {
             val worker = withTimeoutOrNull(12000) { waiting.await() }
-                ?: return MoveState.Failed("The transfer worker did not connect. No copy was started.")
+                ?: return unavailable("The transfer worker did not connect. No copy was started.")
             currentCoroutineContext().ensureActive()
             return block(worker)
         } finally {
@@ -35,7 +37,8 @@ internal object TransferClient {
         }
     }
 
-    suspend fun run(context: Context, batch: BatchOutput?, restore: Boolean, checkOnly: Boolean): MoveState =
+    suspend fun run(context: Context, batch: BatchOutput?, restore: Boolean, checkOnly: Boolean,
+                    verified: (ExportedBundle) -> Unit = {}): MoveState =
         withContext(Dispatchers.IO) {
             val log = TransferRecord(context)
             val action = when {
@@ -49,8 +52,8 @@ internal object TransferClient {
             fun note(stage: String) { runCatching { log.note(checkOnly, label, stage) } }
             note("Starting the transfer worker")
             val result = try {
-                connected(context) { worker ->
-                    exchange(worker, batch?.snapshot(), checkOnly, restore, ::note)
+                connected(context, { MoveState.Failed(it) }) { worker ->
+                    exchange(worker, batch?.snapshot(), checkOnly, restore, verified, ::note)
                 }
             } catch (e: CancellationException) {
                 throw e
@@ -70,7 +73,7 @@ internal object TransferClient {
 
     /** All writes are explicit. A lost reply is never retried automatically. */
     internal fun exchange(worker: ITransferWorker, files: List<ExportedBundle>?, checkOnly: Boolean,
-                          restore: Boolean = true, note: (String) -> Unit): MoveState {
+                          restore: Boolean = true, verified: (ExportedBundle) -> Unit = {}, note: (String) -> Unit): MoveState {
         var stage = "Opening the game cache"
         var completed = 0
         var activeWrite = false
@@ -95,6 +98,7 @@ internal object TransferClient {
             for ((index, item) in files.withIndex()) {
                 record("Checking file ${index + 1} of ${files.size}")
                 val result = worker.inspect(item.path, item.size, item.digest)
+                if (result == "same") verified(item)
                 when (result) {
                     "same", "different", "different:editable", "different:locked", "missing" -> status.add(result)
                     else -> return fail(result ?: "No comparison result.")
@@ -111,6 +115,7 @@ internal object TransferClient {
                 if (worker.inspect(item.path, item.size, item.digest) != "same")
                     return fail("Could not confirm the saved file. Check before retrying.")
                 activeWrite = false
+                verified(item)
                 completed++
                 copied++
             }

@@ -2,6 +2,8 @@ package com.example.bd2modmanager.ui.screens
 
 import android.content.Context
 import android.net.Uri
+import android.provider.DocumentsContract
+import com.example.bd2modmanager.service.InstallScan
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -18,7 +20,9 @@ internal data class StudioData(
     val wardrobe: Wardrobe?, val folder: Uri?, val mods: List<ModInfo>, val selected: Set<Uri>,
     val status: String = "", val error: String? = null, val quality: String = "HD",
     val astc: Boolean = false, val access: String = "Not running", val profiles: List<Profile> = emptyList(),
-    val transferReport: String = "", val testing: Boolean = false
+    val transferReport: String = "", val testing: Boolean = false,
+    val installed: Map<Uri, String> = emptyMap(),
+    val newSources: Set<Uri> = emptySet(), val scan: InstallScan = InstallScan()
 ) {
     val busy get() = status.isNotEmpty() || testing
 }
@@ -29,7 +33,8 @@ internal data class Actions(
     val preview: (ModInfo) -> Unit, val restore: (String) -> Unit, val repack: () -> Unit,
     val merge: () -> Unit, val unpack: () -> Unit, val quality: (String) -> Unit, val astc: (Boolean) -> Unit,
     val access: () -> Unit, val save: (String) -> Unit, val remove: (Profile) -> Unit, val apply: (Profile) -> Unit,
-    val play: () -> Unit, val testTransfer: () -> Unit = {}
+    val play: () -> Unit, val testTransfer: () -> Unit = {}, val restoreSelected: () -> Unit = {},
+    val seen: (ModInfo) -> Unit = {}, val checkInstalled: () -> Unit = {}
 )
 
 private fun launchGame(context: Context) {
@@ -47,6 +52,20 @@ fun ModScreen(viewModel: MainViewModel, onSelectModSource: () -> Unit, onUninsta
     val folder by viewModel.modSourceDirectoryUri.collectAsState()
     val mods by viewModel.modsList.collectAsState()
     val selected by viewModel.selectedMods.collectAsState()
+    val installed by viewModel.installed.collectAsState()
+    val arrivals by viewModel.newSources.collectAsState()
+    val detection by viewModel.discovery.collectAsState()
+    DisposableEffect(folder) {
+        val tree = folder
+        val observer = object : android.database.ContentObserver(android.os.Handler(android.os.Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) { viewModel.checkFolder(true) }
+        }
+        if (tree != null) runCatching {
+            val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
+            app.contentResolver.registerContentObserver(children, true, observer)
+        }
+        onDispose { runCatching { app.contentResolver.unregisterContentObserver(observer) } }
+    }
     val quality by viewModel.selectedQuality.collectAsState()
     val astc by viewModel.useAstc.collectAsState()
     val access by viewModel.access.collectAsState()
@@ -70,20 +89,21 @@ fun ModScreen(viewModel: MainViewModel, onSelectModSource: () -> Unit, onUninsta
         if (uri != null) viewModel.importZip(uri)
     }
     StudioScreen(
-        StudioData(wardrobe, folder, mods, selected, status, error, quality, astc, access, profiles, report, testing),
+        StudioData(wardrobe, folder, mods, selected, status, error, quality, astc, access, profiles, report, testing, installed, arrivals, detection),
         Actions(
             pick = onSelectModSource,
             add = { picker.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) },
-            scan = { folder?.let { viewModel.scanModSourceDirectory(it) } },
+            scan = { folder?.let { viewModel.scanModSourceDirectory(it, fullScan = true) } },
             refresh = { folder?.let { viewModel.refreshModsAndMetadata(it) } },
             toggle = viewModel::toggleModSelection, visible = viewModel::toggleVisible,
             clear = { viewModel.replaceSelection(emptySet()) },
-            preview = { viewModel.prepareAndShowPreview(ctx, it) }, restore = onUninstallRequest,
+            preview = { viewModel.markSeen(it); viewModel.prepareAndShowPreview(ctx, it) }, restore = onUninstallRequest,
             repack = { viewModel.initiateBatchRepack(ctx) }, merge = onMergeRequest, unpack = onUnpackRequest,
             quality = viewModel::setSelectedQuality, astc = viewModel::setUseAstc,
             access = viewModel::requestShizuku, save = viewModel::saveProfile,
             remove = viewModel::removeProfile, apply = viewModel::applyProfile, play = { launchGame(ctx) },
-            testTransfer = viewModel::checkTransfer
+            testTransfer = viewModel::checkTransfer, restoreSelected = viewModel::reviewRestoreSelection,
+            seen = viewModel::markSeen, checkInstalled = { viewModel.refreshInstalled(deep = true) }
         )
     )
 }

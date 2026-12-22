@@ -1,5 +1,6 @@
 package com.example.bd2modmanager.ui.viewmodel
 
+import com.example.bd2modmanager.R
 import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
@@ -19,10 +20,24 @@ import com.example.bd2modmanager.data.model.*
 import com.example.bd2modmanager.data.repository.CharacterRepository
 import com.example.bd2modmanager.data.repository.ModRepository
 import com.example.bd2modmanager.service.ModdingService
+import com.example.bd2modmanager.service.AnimationChoices
+import com.example.bd2modmanager.service.bundleDigest
 import com.example.bd2modmanager.service.ShizukuManager
 import com.example.bd2modmanager.service.TransferClient
+import com.example.bd2modmanager.service.RestoreSelection
+import com.example.bd2modmanager.service.SelectionRestoreState
+import com.example.bd2modmanager.service.SelectionRestorer
+import com.example.bd2modmanager.service.InstalledTargets
+import com.example.bd2modmanager.service.InstallScan
+import com.example.bd2modmanager.service.InstallDiscovery
+import com.example.bd2modmanager.service.ModArrivals
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.job
+import com.example.bd2modmanager.service.VerifiedInstalls
+import com.example.bd2modmanager.utils.ExportedBundle
 import com.example.bd2modmanager.service.TransferRecord
 import com.example.bd2modmanager.utils.ModEntryUtils
+import com.example.bd2modmanager.utils.PcSkinFiles
 import com.example.bd2modmanager.utils.BatchOutput
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -80,10 +95,98 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
         }
     }
 
+    private val _installed = MutableStateFlow<Map<Uri, String>>(emptyMap())
+    val installed = _installed.asStateFlow()
+    private val _discovery = MutableStateFlow(InstallScan())
+    internal val discovery = _discovery.asStateFlow()
+    private val _newSources = MutableStateFlow<Set<Uri>>(emptySet())
+    val newSources = _newSources.asStateFlow()
+    private var scannedFolder: Uri? = null
+    private var folderCheck: Job? = null
+
+    fun markSeen(mod: ModInfo) {
+        val app = appContext ?: return
+        val folder = modSourceDirectoryUri.value ?: return
+        if (mod.sourceUri !in _newSources.value) return
+        ModArrivals(app, folder).seen(mod.sourceUri)
+        _newSources.update { it - mod.sourceUri }
+    }
+
+    fun onForeground() {
+        checkShizuku()
+        checkFolder(false)
+        if (verifying?.isActive != true || access.value != "Connected") refreshInstalled()
+    }
+
+    fun checkFolder(debounce: Boolean) {
+        val folder = modSourceDirectoryUri.value ?: return
+        if (scannedFolder != folder || !::modRepository.isInitialized) return
+        folderCheck?.cancel()
+        folderCheck = viewModelScope.launch {
+            if (debounce) kotlinx.coroutines.delay(1000)
+            if (folder != modSourceDirectoryUri.value || _importing.value || _isLoading.value ||
+                _isUpdatingCharacters.value || _moveState.value.busy || _showInstallDialog.value ||
+                restoringSelection || _uninstallState.value !is UninstallState.Idle) return@launch
+            val rows = modsList.value
+            val changed = withContext(Dispatchers.IO) {
+                runCatching { modRepository.changed(folder, rows) }.getOrDefault(true)
+            }
+            if (changed && folder == modSourceDirectoryUri.value && rows === modsList.value) {
+                scanModSourceDirectory(folder)
+            }
+        }
+    }
+
+    private var verifying: Job? = null
+    private fun stopChecking() {
+        verifying?.cancel()
+        verifying = null
+        _discovery.value = InstallScan()
+    }
+
+    fun refreshInstalled(deep: Boolean = false) {
+        val context = appContext ?: return
+        if (_moveState.value.busy || _restoreSelection.value is SelectionRestoreState.Active ||
+            _showInstallDialog.value || _uninstallState.value !is UninstallState.Idle) return
+        stopChecking()
+        checkShizuku()
+        val rows = modsList.value
+        val quality = selectedQuality.value
+        if (access.value != "Connected" || rows.isEmpty()) {
+            _installed.value = emptyMap()
+            if (rows.isNotEmpty()) _discovery.value = InstallScan(issue = "Connect Shizuku to check installed mods.")
+            return
+        }
+        val folder = modSourceDirectoryUri.value
+        _discovery.value = InstallScan(running = true)
+        verifying = viewModelScope.launch {
+            val ticket = currentCoroutineContext().job
+            fun publish(state: InstallScan) {
+                if (!ticket.isActive || folder != modSourceDirectoryUri.value || rows !== modsList.value ||
+                    (quality == "SD") != (selectedQuality.value == "SD")) return
+                _discovery.value = state
+                if (!state.running || state.checked > 0) _installed.value = state.found
+            }
+            try {
+                val result = repackSemaphore.withPermit {
+                    InstallDiscovery(context, quality).check(rows, deep) { state ->
+                        viewModelScope.launch { publish(state) }
+                    }
+                }
+                publish(result)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (e: Exception) {
+                Log.w("BrownLustII", "Install check unavailable", e)
+                publish(InstallScan(issue = "Check Shizuku access and refresh the game catalog."))
+            }
+        }
+    }
+
     fun requestShizuku() {
         checkShizuku()
         if (_access.value == "Permission needed") runCatching { ShizukuManager.requestPermission(1001) }
-            .onFailure { message("Open Shizuku and authorize BDroid X Studio.") }
+            .onFailure { appContext?.let { message("Open Shizuku and authorize " + it.getString(R.string.app_name) + ".") } }
         else if (_access.value == "Not running") message("Start Shizuku first. You can also transfer files manually.")
     }
 
@@ -243,6 +346,10 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
     fun setModSourceDirectoryUri(context: Context, uri: Uri?) {
         if (uri != null) {
             if (uri != modSourceDirectoryUri.value) {
+                stopChecking()
+                _installed.value = emptyMap()
+                scannedFolder = null
+                _newSources.value = emptySet()
                 _modsList.value = emptyList()
                 _selectedMods.value = emptySet()
                 readProfiles(uri)
@@ -277,6 +384,10 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
 
         val prevNormalized = if (previous.equals("SD", ignoreCase = true)) "SD" else "HD"
         val nextNormalized = if (quality.equals("SD", ignoreCase = true)) "SD" else "HD"
+        if (prevNormalized != nextNormalized) {
+            stopChecking()
+            _installed.value = emptyMap()
+        }
         if (libraryStarted && prevNormalized != nextNormalized && ::characterRepository.isInitialized) {
             viewModelScope.launch {
                 try {
@@ -359,7 +470,75 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
         }
     }
 
+    private val _restoreSelection = MutableStateFlow<SelectionRestoreState>(SelectionRestoreState.Idle)
+    internal val restoreSelection = _restoreSelection.asStateFlow()
+    private val _stopRestore = MutableStateFlow(false)
+    internal val stopRestore = _stopRestore.asStateFlow()
+    private val restoringSelection get() = _restoreSelection.value !is SelectionRestoreState.Idle
+
+    private fun currentRestorePlan(): RestoreSelection? {
+        val context = appContext ?: return null
+        val quality = selectedQuality.value
+        val targets = InstalledTargets(context, quality)
+        return RestoreSelection.from(modsList.value, selectedMods.value, quality, targets::known)
+    }
+
+    internal fun reviewRestoreSelection() {
+        if (restoringSelection || _showInstallDialog.value || uninstallState.value !is UninstallState.Idle ||
+            _moveState.value.busy || _testing.value || _isLoading.value || _isUpdatingCharacters.value) return
+        val plan = currentRestorePlan()
+        if (plan == null) {
+            message("The selection changed. Review it again.")
+            return
+        }
+        checkShizuku()
+        _stopRestore.value = false
+        _restoreSelection.value = SelectionRestoreState.Confirm(plan)
+    }
+
+    internal fun startRestoreSelection() {
+        val plan = (_restoreSelection.value as? SelectionRestoreState.Confirm)?.plan ?: return
+        val context = appContext ?: return
+        checkShizuku()
+        if (access.value != "Connected") {
+            requestShizuku()
+            return
+        }
+        if (plan != currentRestorePlan()) {
+            dismissRestoreSelection()
+            message("The selection or targets changed. Review them again.")
+            return
+        }
+        stopChecking()
+        _restoreSelection.value = SelectionRestoreState.Active(plan)
+        viewModelScope.launch {
+            val runner = SelectionRestorer(plan, { _stopRestore.value }) { _restoreSelection.value = it }
+            val done = runner.run(context)
+            // The checkboxes represent a selection. Keep skipped and unfinished mods selected.
+            val restored = plan.groups.filter { group -> group.mods.any { it.uri in done.counts.verified } }
+                .mapTo(mutableSetOf()) { it.target }
+            _installed.update { old -> old.filterValues { it !in restored } }
+            withContext(Dispatchers.IO) { VerifiedInstalls(context, plan.quality).clear(restored) }
+            _selectedMods.update { it - done.counts.verified }
+            _restoreSelection.value = done
+            refreshInstalled()
+            refreshTransferReport()
+        }
+    }
+
+    internal fun stopRestoreSelection() {
+        if (_restoreSelection.value is SelectionRestoreState.Active) _stopRestore.value = true
+    }
+
+    internal fun dismissRestoreSelection() {
+        if (_restoreSelection.value !is SelectionRestoreState.Active) {
+            _restoreSelection.value = SelectionRestoreState.Idle
+            _stopRestore.value = false
+        }
+    }
+
     fun initiateBatchRepack(context: Context) {
+        if (restoringSelection) return
         val allMods = _modsList.value
         val jobs = _selectedMods.value
             .mapNotNull { uri -> allMods.find { it.uri == uri } }
@@ -371,6 +550,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
             .map { (hash, mods) -> RepackJob(hash, mods) }
 
         if (jobs.isNotEmpty() && !_showInstallDialog.value && uninstallState.value is UninstallState.Idle && !moveState.value.busy) {
+            stopChecking()
             output = BatchOutput()
             _moveState.value = MoveState.Idle
             batchStartTimeMs = System.currentTimeMillis()  // 記錄開始時間
@@ -424,8 +604,12 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
             if (modAssetsDir.exists()) modAssetsDir.deleteRecursively()
             modAssetsDir.mkdirs()
 
+            val animationPlan = AnimationChoices(context).plan(job.modsToInstall)
+            val pcSkin = job.modsToInstall.any { it.pcFiles.isNotEmpty() }
             job.modsToInstall.forEach { modInfo ->
-                if (modInfo.isDirectory) {
+                if (modInfo.pcFiles.isNotEmpty()) {
+                    PcSkinFiles.stage(context, modInfo, modAssetsDir)
+                } else if (modInfo.isDirectory) {
                     DocumentFile.fromTreeUri(context, modInfo.uri)?.let { copyDirectoryToCache(context, it, modAssetsDir) }
                 } else {
                     context.contentResolver.openInputStream(modInfo.uri)?.use { fis ->
@@ -451,7 +635,9 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
             // The catalog is authoritative, but a family can be bundled in several
             // places. Try the best candidate first and fall back to alternatives when
             // some mod files do not exist in the downloaded bundle.
+            val planned = _installJobs.value.map { it.job.hashedName }.toSet()
             val candidates = (listOf(hashedName) + job.modsToInstall.flatMap { it.alternativeHashes })
+                .filter { it == hashedName || it !in planned }
                 .distinct()
                 .take(MAX_BUNDLE_CANDIDATES)
 
@@ -481,27 +667,43 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                 val relativePath = originalDataCache.relativeTo(bundleCacheDir)
 
                 updateJobStatus(hashedName, JobStatus.Installing("Waiting to repack..."))
-                val repackedFile = File(context.cacheDir, "repacked/${relativePath.path}")
+                val repackedFile = File(context.cacheDir, "repacked/$hashedName/${relativePath.path}")
                 if (repackedFile.exists()) repackedFile.delete()
                 repackedFile.parentFile?.mkdirs()
                 repackedFiles.add(repackedFile)
 
                 val (repackSuccess, repackMessage, unmatched) = repackSemaphore.withPermit {
                     updateJobStatus(hashedName, JobStatus.Installing("Repacking bundle..."))
-                    ModdingService.repackBundle(
-                        originalDataCache.absolutePath,
-                        modAssetsDir.absolutePath,
-                        repackedFile.absolutePath,
-                        useAstc.value
-                    ) { progress -> updateProgressThrottled({ JobStatus.Installing(it) }, progress) }
+                    // Atlas merging can modify the staging directory. Each Android
+                    // candidate for a PC skin must start from the untouched input.
+                    val attempt = if (pcSkin) File(modAssetsDir.parentFile, modAssetsDir.name + "_attempt") else modAssetsDir
+                    try {
+                        if (pcSkin) {
+                            if (attempt.exists()) check(attempt.deleteRecursively())
+                            check(modAssetsDir.copyRecursively(attempt))
+                        }
+                        ModdingService.repackBundle(
+                            originalDataCache.absolutePath,
+                            attempt.absolutePath,
+                            repackedFile.absolutePath,
+                            useAstc.value, pcSkin, animationPlan
+                        ) { progress -> updateProgressThrottled({ JobStatus.Installing(it) }, progress) }
+                    } finally {
+                        if (pcSkin) attempt.deleteRecursively()
+                    }
                 }
 
                 lastMessage = repackMessage
                 if (repackSuccess) {
                     if (unmatched.isEmpty()) {
+                        bestUnmatchedCount = 0
                         chosenRepoPath = relativePath.path
                         chosenRepackedFile = repackedFile
                         break
+                    }
+                    if (pcSkin) {
+                        candidateErrors.add("This Android bundle lacks " + unmatched.take(4).joinToString())
+                        continue
                     }
                     if (unmatched.size < bestUnmatchedCount) {
                         bestUnmatchedCount = unmatched.size
@@ -511,7 +713,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                 } else {
                     candidateErrors.add("$candidate: $repackMessage")
                     // Evict possibly corrupt cached original bundle so retry fetches fresh
-                    try {
+                    if (!pcSkin) try {
                         originalDataCache.takeIf { it.exists() }?.delete()
                     } catch (_: Exception) {}
                 }
@@ -597,6 +799,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
         _finalInstallResult.value = null
         _selectedMods.value = emptySet()
         _moveState.value = MoveState.Idle
+        refreshInstalled()
     }
 
     private val _transferReport = MutableStateFlow("")
@@ -614,7 +817,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
 
     fun checkTransfer() {
         val context = appContext ?: return
-        if (_testing.value || _moveState.value.busy) return
+        if (restoringSelection || _testing.value || _moveState.value.busy) return
         _testing.value = true
         viewModelScope.launch {
             try {
@@ -627,7 +830,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
     }
 
     fun moveFilesToGame(checkOnly: Boolean = false) {
-        if (_moveState.value.busy || _moveState.value is MoveState.Success || _testing.value) return
+        if (restoringSelection || _moveState.value.busy || _moveState.value is MoveState.Success || _testing.value) return
         val context = appContext ?: return
         val batch = output
         val restore = _uninstallState.value as? UninstallState.Finished
@@ -636,11 +839,29 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
             _moveState.value = MoveState.Failed("This export is no longer active. Prepare a fresh one.")
             return
         }
+        stopChecking()
+        val quality = selectedQuality.value
+        val jobs = _installJobs.value
         _moveState.value = if (checkOnly) MoveState.Checking else MoveState.Moving
         viewModelScope.launch {
-            val result = TransferClient.run(context, batch, restore != null, checkOnly)
+            val verified = mutableListOf<ExportedBundle>()
+            val result = TransferClient.run(context, batch, restore != null, checkOnly) { verified.add(it) }
             if (output !== batch) return@launch
+            if (verified.isNotEmpty()) {
+                val changed = verified.mapTo(mutableSetOf()) { it.path.substringBefore('/') }
+                val rows = modsList.value
+                val confirmed = withContext(Dispatchers.IO) {
+                    val store = VerifiedInstalls(context, quality)
+                    store.record(verified, jobs, restore != null)
+                    store.proofs(rows).filter { it.target in changed }
+                        .flatMap { proof -> proof.mods.map { it to proof.target } }.toMap()
+                }
+                if (quality == selectedQuality.value) _installed.update {
+                    it.filterValues { target -> target !in changed } + confirmed
+                }
+            }
             _moveState.value = result
+            if (result is MoveState.Failed || result is MoveState.Checked && !result.matches) refreshInstalled()
             refreshTransferReport()
         }
     }
@@ -650,8 +871,9 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
     }
 
     fun initiateUninstall(context: Context, hashedName: String) {
-        if (_uninstallState.value !is UninstallState.Idle || _showInstallDialog.value ||
+        if (restoringSelection || _uninstallState.value !is UninstallState.Idle || _showInstallDialog.value ||
             _moveState.value.busy) return
+        stopChecking()
         _moveState.value = MoveState.Idle
         output = BatchOutput()
 
@@ -700,6 +922,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
     fun resetUninstallState() {
         _uninstallState.value = UninstallState.Idle
         _moveState.value = MoveState.Idle
+        refreshInstalled()
     }
 
     fun setUnpackInputFile(uri: Uri?) {
@@ -792,6 +1015,11 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
 
         val modUri = selectedMods.value.first()
         val modInfo = _modsList.value.find { it.uri == modUri } ?: return
+        if (modInfo.pcFiles.isNotEmpty()) {
+            _showMergeDialog.value = true
+            _mergeState.value = MergeState.Failed("Use Review → Repack selected for PC skins. Textures merge in a temporary folder.")
+            return
+        }
         if (!modInfo.isDirectory) {
             _showMergeDialog.value = true
             _mergeState.value = MergeState.Failed("Spine merge only supports unzipped mod folders.")
@@ -917,8 +1145,11 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
     }
 
     // Serialize scans on the main dispatcher. The repository does file I/O on Dispatchers.IO.
-    fun scanModSourceDirectory(dirUri: Uri) {
+    private var rescanEntries = false
+
+    fun scanModSourceDirectory(dirUri: Uri, fullScan: Boolean = false) {
         if (dirUri != modSourceDirectoryUri.value) return
+        rescanEntries = rescanEntries || fullScan
         pendingScanUri = dirUri
         if (scanJob?.isActive == true) return
         scanJob = viewModelScope.launch {
@@ -930,18 +1161,28 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                     isUpdatingCharacters.first { !it }
                     if (current != modSourceDirectoryUri.value) continue
                     try {
-                        val mods = modRepository.scanMods(current)
+                        val fullPass = rescanEntries
+                        rescanEntries = false
+                        val prior = if (scannedFolder != current) withContext(Dispatchers.IO) {
+                            modRepository.previousSources(current)
+                        } else null
+                        val mods = modRepository.scanMods(current, fullPass)
                         if (current == modSourceDirectoryUri.value) {
+                            stopChecking()
+                            scannedFolder = current
+                            _newSources.value = ModArrivals(requireNotNull(appContext), current).update(mods, prior)
                             _scanError.value = null
                             _modsList.value = mods
                             replaceSelection(selectedMods.value)
+                            _installed.update { old -> old.filterKeys { id -> mods.any { it.uri == id && it.ready } } }
+                            refreshInstalled(deep = fullPass)
                         }
                     } catch (e: kotlinx.coroutines.CancellationException) {
                         throw e
                     } catch (e: Exception) {
                         if (current == modSourceDirectoryUri.value) {
                             _scanError.value = "Scan failed. Check access or choose your folder again."
-                            Log.w("Studio", "Folder scan failed", e)
+                            Log.w("BrownLustII", "Folder scan failed", e)
                         }
                     }
                 }
@@ -1112,7 +1353,15 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
             }
 
             try {
-                if (modInfo.isDirectory) {
+                if (modInfo.pcFiles.isNotEmpty()) {
+                    PcSkinFiles.stage(context, modInfo, tempDir)
+                    tempDir.listFiles().orEmpty().forEach { file ->
+                        when (file.extension.lowercase()) {
+                            "skel", "json" -> skelPath = file.absolutePath
+                            "atlas" -> atlasPath = file.absolutePath
+                        }
+                    }
+                } else if (modInfo.isDirectory) {
                     DocumentFile.fromTreeUri(context, modInfo.uri)?.let { copyPreviewDocDir(it, 0) }
                 } else {
                     context.contentResolver.openInputStream(modInfo.uri)?.use { fis ->
@@ -1152,8 +1401,16 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                     } else {
                         sourceSkelFile
                     }
+                    val digest = previewSkelFile.bundleDigest()
+                    val asset = sourceSkelFile.nameWithoutExtension.lowercase() + ".skel"
                     withContext(Dispatchers.Main) {
                         val intent = Intent(context, SpinePreviewActivity::class.java).apply {
+                            // Old Spine 3.x previews can still play, but cannot be converted to 4.2.
+                            if (inspection.isSpine42 || inspection.version?.startsWith("4.1.") == true) {
+                                putExtra("modKey", modInfo.uri.toString())
+                                putExtra("assetKey", asset)
+                                putExtra("skeletonDigest", digest)
+                            }
                             putExtra("skelPath", previewSkelFile.absolutePath)
                             putExtra("atlasPath", atlasPath)
                             putExtra("tempDirPath", tempDir.absolutePath)

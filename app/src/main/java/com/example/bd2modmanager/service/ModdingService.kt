@@ -30,7 +30,7 @@ object ModdingService {
         }
     }
 
-    fun repackBundle(originalBundlePath: String, moddedAssetsFolder: String, outputPath: String, useAstc: Boolean, onProgress: (String) -> Unit): Triple<Boolean, String, List<String>> {
+    fun repackBundle(originalBundlePath: String, moddedAssetsFolder: String, outputPath: String, useAstc: Boolean, pcSkin: Boolean = false, animationPlan: String = "{}", onProgress: (String) -> Unit): Triple<Boolean, String, List<String>> {
         return try {
             val py = Python.getInstance()
             val mainScript = py.getModule("main_script")
@@ -42,7 +42,9 @@ object ModdingService {
                 moddedAssetsFolder,
                 outputPath,
                 useAstc,
-                PyObject.fromJava(onProgress)
+                PyObject.fromJava(onProgress),
+                pcSkin,
+                animationPlan
             ).asList()
 
             val success = result[0].toBoolean()

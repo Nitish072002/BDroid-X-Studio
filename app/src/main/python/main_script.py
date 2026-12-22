@@ -276,7 +276,7 @@ def unpack_bundle(bundle_path, output_dir, progress_callback=None):
         return False, error_message
 
 
-def main(original_bundle_path, modded_assets_folder, output_path, use_astc, progress_callback=None):
+def main(original_bundle_path, modded_assets_folder, output_path, use_astc, progress_callback=None, pc_skin=False, animation_choices_json=None):
     """Repack a bundle with mod assets.
 
     Returns (success, message, unmatched_files_json).  ``unmatched_files_json``
@@ -291,6 +291,8 @@ def main(original_bundle_path, modded_assets_folder, output_path, use_astc, prog
             output_path=output_path,
             use_astc=use_astc,
             progress_callback=progress_callback,
+            pc_skin=pc_skin,
+            animation_choices=json.loads(animation_choices_json) if animation_choices_json else None,
         )
         print(message)
         return success, message, json.dumps(unmatched or [])

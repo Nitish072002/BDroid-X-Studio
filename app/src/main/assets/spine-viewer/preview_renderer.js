@@ -199,7 +199,8 @@ function showSkeleton(skeletonData) {
 
     // Populate animations
     availableAnimations = skeletonData.animations.map(a => ({ name: a.name, duration: a.duration.toFixed(3) }));
-    availableAnimations.forEach((a, index) => {
+    const initialTrack = window.studioCuts.start(availableAnimations);
+    availableAnimations.forEach(a => {
         const li = createTag('li');
         const label = createTag('label');
         const span = createTag('span');
@@ -209,17 +210,22 @@ function showSkeleton(skeletonData) {
         input.setAttribute('value', a.name);
         input.setAttribute('type', 'radio');
         input.setAttribute('name', 'animation');
-        input.addEventListener('click', (e) => playAnimation(e.target.value, true));
+        window.studioCuts.row(a.name, label);
+        input.addEventListener('click', (e) => {
+            playAnimation(e.target.value, true);
+            window.studioCuts.show(e.target.value);
+        });
         input.classList.add('list-option');
-        if (index === 0) {
-            input.checked = true;
-            playAnimation(a.name, true);
-        }
+        if (a.name === initialTrack) input.checked = true;
         span.innerText = a.duration + 's';
         label.append(document.createTextNode(a.name), span);
         li.append(input, label);
         animationList.append(li);
     });
+    if (initialTrack != null) {
+        playAnimation(initialTrack, true);
+        window.studioCuts.show(initialTrack);
+    }
 
     resetPosition();
 }

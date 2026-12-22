@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.grid.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -23,56 +24,55 @@ import com.example.bd2modmanager.data.model.*
 import com.example.bd2modmanager.ui.components.*
 import com.example.bd2modmanager.ui.theme.*
 
-internal fun Outfit.glow() = when (element) {
-    "dark" -> Color(0xff9273d9)
-    "water" -> Color(0xff60afde)
-    "fire" -> Color(0xffed825b)
-    "light" -> Color(0xffeab86e)
-    else -> Color(0xff6cce9a)
-}
-
 @Composable
-internal fun Gallery(rows: List<Rack>, list: Boolean, selected: Set<Uri>, state: LazyGridState,
+internal fun Gallery(rows: List<Rack>, list: Boolean, selected: Set<Uri>, installed: Set<Uri>, state: LazyGridState,
                      open: (Rack) -> Unit) {
     LazyVerticalGrid(
-        columns = if (list) GridCells.Fixed(1) else GridCells.Adaptive(140.dp),
-        state = state, contentPadding = PaddingValues(14.dp, 5.dp, 14.dp, 20.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
+        columns = if (list) GridCells.Fixed(1) else GridCells.Adaptive(136.dp),
+        state = state, contentPadding = PaddingValues(16.dp, 4.dp, 16.dp, 20.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.fillMaxSize().testTag("gallery")
     ) {
         items(rows, key = { it.outfit.id }, contentType = { list }) { row ->
             val checked = row.items.count { it.uri in selected }
             val o = row.outfit
-            val shape = RoundedCornerShape(16.dp)
+            val shape = RoundedCornerShape(21.dp)
             Surface(modifier = Modifier.fillMaxWidth().clip(shape).clickable(role = Role.Button) { open(row) },
-                shape = shape, color = Tile, border = BorderStroke(1.dp, if (checked > 0) Copper else Edge.copy(alpha = .65f))) {
+                shape = shape, color = Panel, border = BorderStroke(if (checked > 0) 1.4.dp else .7.dp,
+                    if (checked > 0) Accent else Color.White.copy(.11f))) {
                 if (list) {
-                    Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically,
+                    Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Avatar(o, 51.dp)
-                        Column(Modifier.weight(1f)) { Labels(o) }
+                        Avatar(o, 46.dp)
+                        Column(Modifier.weight(1f)) {
+                            Labels(o)
+                            Spacer(Modifier.height(6.dp))
+                            StatusFlags(row, installed)
+                        }
                         if (row.items.isNotEmpty()) BadgeCount(row.items.size)
-                        Icon(Icons.Outlined.ChevronRight, null, tint = Ash, modifier = Modifier.size(18.dp))
+
                     }
                 } else {
                     Column {
-                        Box(Modifier.fillMaxWidth().aspectRatio(.91f).background(
-                            Brush.radialGradient(listOf(o.glow().copy(alpha = .2f), Color.Transparent)))) {
-                            Art("portraits/" + o.id + ".webp", Modifier.fillMaxSize().padding(6.dp, 9.dp, 6.dp, 0.dp))
+                        Box(Modifier.fillMaxWidth().aspectRatio(.90f).background(
+                            Brush.verticalGradient(listOf(o.glow().copy(.32f), o.glow().copy(.10f), Color.Transparent)))) {
+                            Box(Modifier.matchParentSize().background(Brush.radialGradient(
+                                listOf(o.glow().copy(.22f), Color.Transparent))))
+                            Art("portraits/" + o.id + ".webp", Modifier.fillMaxSize().padding(4.dp, 9.dp, 4.dp, 0.dp))
+                            Box(Modifier.matchParentSize().background(Brush.verticalGradient(
+                                0f to Color.Transparent, .82f to Color.Transparent, 1f to Panel)))
                             if (row.items.isNotEmpty()) Box(Modifier.align(Alignment.TopStart).padding(8.dp)) {
                                 BadgeCount(row.items.size)
                             }
-                            if (checked != 0) Icon(Icons.Outlined.CheckCircle,
-                                "$checked selected", Modifier.align(Alignment.TopEnd).padding(8.dp)
-                                    .size(21.dp).background(Well, CircleShape), tint = Hot)
-                        }
-                        Column(Modifier.padding(horizontal = 11.dp, vertical = 9.dp)) {
-                            Labels(o)
-                            HorizontalDivider(Modifier.padding(vertical = 8.dp), color = Edge)
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Flag(Kind.CUT, row)
-                                Flag(Kind.STAND, row)
+                            if (checked != 0) Box(Modifier.align(Alignment.TopEnd).padding(8.dp)
+                                .size(24.dp).background(Well.copy(.88f), CircleShape), contentAlignment = Alignment.Center) {
+                                Icon(Icons.Rounded.Layers, "$checked selected", Modifier.size(16.dp), tint = Hot)
                             }
+                        }
+                        Column(Modifier.padding(start = 10.dp, end = 10.dp, top = 2.dp, bottom = 12.dp)) {
+                            Labels(o)
+                            Spacer(Modifier.height(9.dp))
+                            StatusFlags(row, installed)
                         }
                     }
                 }
@@ -83,25 +83,37 @@ internal fun Gallery(rows: List<Rack>, list: Boolean, selected: Set<Uri>, state:
 
 @Composable
 private fun Labels(o: Outfit) {
-    Text(o.name, color = Paper, fontWeight = FontWeight.Bold, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Text(o.name, color = Paper, fontWeight = FontWeight.Bold, fontSize = 17.sp, lineHeight = 21.sp, letterSpacing = (-.35).sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
     Text(o.costume, color = Ash, fontSize = 13.sp, lineHeight = 19.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
 }
 
 @Composable
 private fun BadgeCount(count: Int) {
     Text(if (count == 1) "1 mod" else "$count mods",
-        fontWeight = FontWeight.Bold, fontSize = 11.sp, color = Color(0xffffd5bb),
-        modifier = Modifier.background(Color(0xf05d3a27), CircleShape).border(1.dp, Copper.copy(.36f), CircleShape)
-            .padding(horizontal = 9.dp, vertical = 4.dp))
+        fontWeight = FontWeight.SemiBold, fontSize = 11.sp, lineHeight = 15.sp, color = Paper,
+        modifier = Modifier.background(Color(0xd916161b), CircleShape)
+            .border(.6.dp, Color.White.copy(.15f), CircleShape).padding(horizontal = 8.dp, vertical = 4.dp))
+}
+
+// Keep complete labels together and wrap the second status on narrow cards or at large font scales.
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun StatusFlags(row: Rack, installed: Set<Uri>) {
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Flag(Kind.CUT, row, installed)
+        Flag(Kind.STAND, row, installed)
+    }
 }
 
 @Composable
-private fun RowScope.Flag(kind: Kind, row: Rack) {
-    val present = row.items.any { it.kind == kind }
-    Row(Modifier.weight(1f), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-        Icon(if (present) Icons.Outlined.Check else Icons.Outlined.Remove,
-            if (present) "Mod found" else "No mod", Modifier.size(14.dp), tint = if (present) Moss else Ash.copy(.65f))
-        Text(kind.label, color = if (present) Paper else Ash, fontSize = 11.sp, maxLines = 1,
+private fun Flag(kind: Kind, row: Rack, installed: Set<Uri>) {
+    val present = row.items.any { it.kind == kind && it.mod.ready && it.uri in installed }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Icon(if (present) Icons.Rounded.CheckCircle else Icons.Outlined.Remove,
+            kind.label + if (present) " installed" else " not verified", Modifier.size(12.dp), tint = if (present) Moss else Muted)
+        Spacer(Modifier.width(2.dp))
+        Text(kind.label, color = if (present) Paper else Ash, fontSize = 11.sp, lineHeight = 14.sp, maxLines = 1,
             overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.Medium)
     }
 }

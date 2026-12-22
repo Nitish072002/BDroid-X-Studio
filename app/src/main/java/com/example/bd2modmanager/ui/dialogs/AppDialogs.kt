@@ -1,5 +1,6 @@
 package com.example.bd2modmanager.ui.dialogs
 
+import com.example.bd2modmanager.R
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -457,7 +458,7 @@ internal fun TransferPanel(
                     Text(state.error, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 }
                 OutlinedButton(onClick = {
-                    clipboard.setText(AnnotatedString("Studio " + com.example.bd2modmanager.BuildConfig.VERSION_NAME +
+                    clipboard.setText(AnnotatedString(context.getString(R.string.app_name) + " " + com.example.bd2modmanager.BuildConfig.VERSION_NAME +
                         " · Android " + android.os.Build.VERSION.RELEASE + "\n" +
                         (if (restore) "Restore " else "Apply ") +
                         batch + "\n" + state.error))
@@ -465,7 +466,7 @@ internal fun TransferPanel(
                 }, modifier = Modifier.fillMaxWidth()) { Text("Copy error details") }
             }
             Text(if (connected) "Close BrownDust II before copying. Shizuku is connected."
-                else "Start Shizuku, then authorize BDroid X Studio to copy from your phone.",
+                else "Open Shizuku and allow " + context.getString(R.string.app_name) + " to copy files.",
                 style = MaterialTheme.typography.bodySmall)
             if (connected && onCheckOriginal != null) {
                 OutlinedButton(onClick = onCheckOriginal, modifier = Modifier.fillMaxWidth()) {
@@ -479,7 +480,7 @@ internal fun TransferPanel(
                 SelectionContainer { Text(outputPath, style = MaterialTheme.typography.bodySmall) }
             } else {
                 if (connected) {
-                    Text("Keep Studio open. If in-place editing is needed, Studio verifies a backup in Downloads first.",
+                    Text("Keep this app open. Before editing a file in place, the app verifies a backup in Downloads.",
                         style = MaterialTheme.typography.bodySmall)
                 }
                 Button(onClick = if (connected) onCopy else onConnect, modifier = Modifier.fillMaxWidth()) {

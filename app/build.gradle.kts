@@ -27,10 +27,15 @@ android {
 
     defaultConfig {
         applicationId = "com.example.bd2modmanager.studio"
+        // Useful alongside a locally signed copy of Studio. The ordinary build
+        // keeps the Studio application ID for in-place updates with the same key.
+        if (providers.gradleProperty("studioCuts").orNull == "true") {
+            applicationIdSuffix = ".cuts"
+        }
         minSdk = 26
         targetSdk = 34
-        versionCode = 20003
-        versionName = System.getenv("APP_VERSION_NAME") ?: "2.0.0-beta4"
+        versionCode = 20009
+        versionName = System.getenv("APP_VERSION_NAME") ?: "2.0.0-beta10"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

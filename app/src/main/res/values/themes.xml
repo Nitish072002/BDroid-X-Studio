@@ -2,7 +2,7 @@
 <resources>
 
     <style name="Theme.BD2ModManager" parent="android:Theme.Material.NoActionBar">
-        <item name="android:statusBarColor">#141513</item>
-        <item name="android:windowBackground">#141513</item>
+        <item name="android:statusBarColor">#08080A</item>
+        <item name="android:windowBackground">#08080A</item>
     </style>
 </resources>

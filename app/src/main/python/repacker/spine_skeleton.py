@@ -20,6 +20,7 @@ Keep this module compatible with Python 3.8 (Chaquopy).
 import base64
 import hashlib
 import json
+import re
 import struct
 
 GAME_SPINE_VERSION = '4.2.43'
@@ -808,7 +809,7 @@ def read_skel_41(data):
 # Spine 4.2 binary reader (used to validate converted output)
 # ---------------------------------------------------------------------------
 
-def read_skel_42(data):
+def read_skel_42(data, _timeline_ranges=None):
     """Parse a Spine 4.2 binary skeleton into the Spine JSON layout."""
     inp = _Input(data)
     hash_raw = inp.raw(8)
@@ -1049,6 +1050,7 @@ def read_skel_42(data):
     animations = {}
     for _ in range(inp.varint()):
         name = inp.string()
+        payload_start = inp.pos
         anim = {}
         inp.varint()  # timeline count
         anim['slots'] = _read_slot_timelines(inp, slots)
@@ -1134,7 +1136,14 @@ def read_skel_42(data):
         event_frames = _read_events_timeline(inp, events_list, False)
         if event_frames:
             anim['events'] = event_frames
-        animations[name] = anim
+        if _timeline_ranges is None:
+            animations[name] = anim
+        else:
+            # Keep only offsets when indexing. Retaining all the decoded keyframes
+            # at once can be expensive on mobile.
+            if not name or name in _timeline_ranges:
+                raise SpineFormatError('Missing or duplicate Spine animation name.')
+            _timeline_ranges[name] = (payload_start, inp.pos)
 
     if inp.pos != len(inp.data):
         raise SpineFormatError('Spine 4.2 skeleton has {} unread trailing bytes.'.format(len(inp.data) - inp.pos))
@@ -2051,3 +2060,56 @@ def convert_skeleton_file(path, warnings=None):
         return data, version, True
     data, version = skel_to_skel42_bytes(raw, warnings=warnings)
     return data, version, _major_minor(version) != (4, 2)
+
+
+def animation_ranges(data):
+    """Offsets of entire Spine 4.2 timeline blocks, excluding their names."""
+    if _major_minor(binary_skel_version(data)) != (4, 2):
+        raise SpineFormatError('Animation choices require a converted Spine 4.2 file.')
+    spans = {}
+    read_skel_42(data, _timeline_ranges=spans)
+    return spans
+
+
+def apply_animation_choices(data, tracks):
+    """Give a base track the chosen timeline, preserving names, indices and variants.
+
+    A timeline only uses indices into the same skeleton. Copy the original bytes
+    from this file, including draw order, attachments, deformation and events.
+    Never search for strings in the binary or re-export a 4.2 rig.
+    """
+    if not tracks:
+        return data
+    if not isinstance(tracks, dict) or len(tracks) > 64:
+        raise SpineFormatError('Invalid animation choices. Reset them in mod details.')
+    spans = animation_ranges(data)
+    replacements = []
+    for base, variant in tracks.items():
+        if (not isinstance(base, str) or not isinstance(variant, str) or
+                base not in spans or variant not in spans or
+                not re.fullmatch(re.escape(base) + r'_?[vV][0-9]{1,4}', variant) or
+                variant in tracks):
+            raise SpineFormatError('Animation pair {} / {} unavailable. Choose again in preview.'.format(
+                base, variant))
+        start, end = spans[base]
+        src, stop = spans[variant]
+        replacements.append((start, end, src, stop))
+    original = memoryview(data)
+    parts = []
+    last = 0
+    for start, end, src, stop in sorted(replacements):
+        parts.extend((original[last:start], original[src:stop]))
+        last = end
+    parts.append(original[last:])
+    return b''.join(parts)
+
+
+def selected_skeleton(path, data, choice):
+    """Fail closed if the repacker chose a different file from the preview."""
+    with open(path, 'rb') as source:
+        digest = hashlib.sha256()
+        for chunk in iter(lambda: source.read(128 * 1024), b''):
+            digest.update(chunk)
+    if digest.hexdigest() != choice.get('sha256') or not choice.get('tracks'):
+        raise SpineFormatError('Animation source changed. Reset choices in mod details and preview again.')
+    return apply_animation_choices(data, choice['tracks'])

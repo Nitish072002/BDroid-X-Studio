@@ -23,11 +23,14 @@ class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
 
     private val shizukuPermissionListener =
-        Shizuku.OnRequestPermissionResultListener { _, _ -> viewModel.checkShizuku() }
+        Shizuku.OnRequestPermissionResultListener { _, _ -> viewModel.checkShizuku(); viewModel.refreshInstalled() }
+
+    private val binderReady = Shizuku.OnBinderReceivedListener { viewModel.onForeground() }
+    private val binderLost = Shizuku.OnBinderDeadListener { viewModel.refreshInstalled() }
 
     override fun onResume() {
         super.onResume()
-        viewModel.checkShizuku()
+        viewModel.onForeground()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,6 +41,8 @@ class MainActivity : ComponentActivity() {
 
         try {
             Shizuku.addRequestPermissionResultListener(shizukuPermissionListener)
+            Shizuku.addBinderReceivedListenerSticky(binderReady)
+            Shizuku.addBinderDeadListener(binderLost)
         } catch (_: Exception) {
             // Shizuku not available
         }
@@ -69,6 +74,14 @@ class MainActivity : ComponentActivity() {
                 val showInstallDialog by viewModel.showInstallDialog.collectAsState()
                 val moveState by viewModel.moveState.collectAsState()
                 val access by viewModel.access.collectAsState()
+
+                val selectionRestore by viewModel.restoreSelection.collectAsState()
+                val stopping by viewModel.stopRestore.collectAsState()
+                SelectionRestoreDialog(
+                    state = selectionRestore, connected = access == "Connected", stopping = stopping,
+                    onConnect = viewModel::requestShizuku, onRestore = viewModel::startRestoreSelection,
+                    onStop = viewModel::stopRestoreSelection, onDismiss = viewModel::dismissRestoreSelection
+                )
 
                 if (showInstallDialog) {
                     val installJobs by viewModel.installJobs.collectAsState()
@@ -136,6 +149,8 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
         try {
             Shizuku.removeRequestPermissionResultListener(shizukuPermissionListener)
+            Shizuku.removeBinderReceivedListener(binderReady)
+            Shizuku.removeBinderDeadListener(binderLost)
         } catch (_: Exception) {
             // Shizuku not available
         }

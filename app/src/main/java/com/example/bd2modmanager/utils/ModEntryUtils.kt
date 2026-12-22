@@ -38,7 +38,8 @@ object ModEntryUtils {
         ".gif",
         ".bmp",
         ".url",
-        ".lnk"
+        ".lnk",
+        ".dll", ".exe", ".bat", ".cmd", ".ps1", ".ini", ".so", ".apk", ".js"
     )
 
     private val PREVIEW_IMAGE_BASENAMES = setOf(

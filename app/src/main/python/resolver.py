@@ -31,7 +31,8 @@ _IGNORED_NAMES = {
     'preview.png', 'cover.png', 'thumb.png', 'thumbnail.png',
 }
 _IGNORED_DIRS = {'__macosx', '.git', '.old'}
-_IGNORED_EXTS = ('.modfile', '.md', '.jpg', '.jpeg', '.webp', '.gif', '.bmp', '.url', '.lnk')
+_IGNORED_EXTS = ('.modfile', '.md', '.jpg', '.jpeg', '.webp', '.gif', '.bmp', '.url', '.lnk',
+                 '.dll', '.exe', '.bat', '.cmd', '.ps1', '.ini', '.so', '.apk', '.js')
 
 
 def _is_ignored(file_name):
@@ -108,6 +109,11 @@ def _collect_candidates(stems, index, hints):
 
 
 def resolve_mod_folder(mod_file_names, index, hints=None):
+    from pc_skins import resolve_package
+    return resolve_package(mod_file_names, index, hints, _resolve_single, _is_ignored)
+
+
+def _resolve_single(mod_file_names, index, hints=None):
     """Resolve a mod folder's files to a single target bundle.
 
     Returns a Kotlin-compatible dict; ``candidateHashes`` holds ranked

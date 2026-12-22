@@ -24,15 +24,24 @@ private val types = listOf("All") + Kind.values().map { it.label }
 private val ownership = listOf("All", "With mods", "No mods")
 
 @Composable
-internal fun QuickFilters(chars: Boolean, filters: Filters, set: (Filters) -> Unit) {
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp),
+internal fun QuickFilters(chars: Boolean, filters: Filters, set: (Filters) -> Unit, arrivals: Int = 0) {
+    if (chars) {
+        Box(Modifier.padding(horizontal = 16.dp, vertical = 7.dp)) {
+            Segmented(ownership, filters.status) { set(filters.copy(status = it)) }
+        }
+        return
+    }
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-        val choices = if (chars) ownership else types
-        choices.forEach { s ->
-            val active = (if (chars) filters.status else filters.kind) == s
-            val value = if (active) "All" else s
-            Pill(s, active, { set(if (chars) filters.copy(status = value) else filters.copy(kind = value)) },
-                if (chars) null else Kind.values().find { it.label == s }?.symbol)
+        if (arrivals > 0 || filters.status == "New") {
+            val active = filters.status == "New"
+            Pill("New · $arrivals", active, { set(filters.copy(status = if (active) "All" else "New", kind = "All")) })
+        }
+        types.forEach { s ->
+            val active = filters.kind == s && filters.status != "New"
+            Pill(s, active, { set(filters.copy(kind = if (active) "All" else s,
+                status = if (filters.status == "New") "All" else filters.status)) },
+                Kind.values().find { it.label == s }?.symbol)
         }
     }
 }
@@ -48,7 +57,7 @@ internal fun FilterPanel(chars: Boolean, initial: Filters, apply: (Filters) -> U
         val options = if (chars) listOf("Most mods","Name","Newest","Oldest")
                       else listOf("Name","Character","Author","Target","Modified")
         ChoiceGroup("Sort by", options, f.sort) { f = f.copy(sort = it) }
-        ChoiceGroup("Status", if (chars) ownership else listOf("All","Selected","Unselected","Ready","Needs review"),
+        ChoiceGroup("Status", if (chars) ownership else listOf("All","New","Installed","Selected","Unselected","Ready","Needs review"),
             f.status) { f = f.copy(status = it) }
         ChoiceGroup("Mod type", types, f.kind) { f = f.copy(kind = it) }
         if (chars) {

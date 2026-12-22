@@ -3,6 +3,9 @@
 package com.example.bd2modmanager.ui.components
 
 import android.graphics.BitmapFactory
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material.icons.rounded.*
+import com.example.bd2modmanager.R
 import android.util.LruCache
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.*
@@ -57,79 +60,72 @@ fun Art(path: String, modifier: Modifier, crop: Boolean = false, label: String? 
 
 @Composable
 fun Crest(modifier: Modifier = Modifier) {
-    Canvas(modifier.size(26.dp)) {
-        val k = size.minDimension / 4
-        listOf(2f to .82f, .82f to 2f, 2f to 3.18f, 3.18f to 2f).forEachIndexed { i, (x, y) ->
-            val path = Path().apply {
-                moveTo(x*k, (y-.78f)*k)
-                lineTo((x+.78f)*k, y*k)
-                lineTo(x*k, (y+.78f)*k)
-                lineTo((x-.78f)*k, y*k)
-                close()
-            }
-            drawPath(path, if (i == 3) Color(0xffffe5cf) else Copper)
-        }
-    }
+    Image(painterResource(R.drawable.royal_crown), null, modifier.size(28.dp))
 }
 
 @Composable
-fun Banner(modifier: Modifier) {
-    Box(modifier.background(Panel), contentAlignment = Alignment.Center) {
-        Art("banner.webp", Modifier.matchParentSize(), crop = true)
-        Box(Modifier.matchParentSize().background(Brush.verticalGradient(
-            listOf(Color.Black.copy(alpha = .25f), Color.Black.copy(alpha = .46f), Panel))))
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("BROWNDUST II", fontFamily = FontFamily.Serif, fontSize = 18.sp,
-                fontWeight = FontWeight.Bold, letterSpacing = 1.sp, color = Color.White)
-            Text("BDroid X Studio", fontSize = 12.sp, color = Paper, fontWeight = FontWeight.Medium)
-        }
+fun AppIcon(modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(24)
+    Box(modifier.aspectRatio(1f).clip(shape).background(
+        Brush.linearGradient(listOf(Color(0xffea345b), Color(0xff941239), Color(0xff260719))))
+        .border(.8.dp, Color.White.copy(.32f), shape), contentAlignment = Alignment.Center) {
+        Crest(Modifier.fillMaxSize(.71f))
     }
+}
+
+internal fun Outfit.glow() = when (element) {
+    "dark" -> Color(0xff9273d9)
+    "water" -> Color(0xff60afde)
+    "fire" -> Color(0xffed825b)
+    "light" -> Color(0xffeab86e)
+    else -> Color(0xff6cce9a)
 }
 
 @Composable
 fun SearchLine(value: String, hint: String, filtered: Boolean, change: (String) -> Unit, filters: () -> Unit) {
     val focus = LocalFocusManager.current
-    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-        Row(Modifier.weight(1f).heightIn(min = 48.dp).background(Well, RoundedCornerShape(13.dp))
-            .border(1.dp, Edge, RoundedCornerShape(13.dp)).padding(start = 13.dp),
-            verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.Search, null, Modifier.size(21.dp), tint = Ash)
-            BasicTextField(value, change, singleLine = true,
-                textStyle = TextStyle(fontSize = 15.sp, color = Paper), cursorBrush = SolidColor(Copper),
-                modifier = Modifier.weight(1f).padding(start = 9.dp, end = 4.dp).heightIn(min = 46.dp)
-                    .semantics { contentDescription = hint },
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
-                decorationBox = { field ->
-                    Box(contentAlignment = Alignment.CenterStart) {
-                        if (value.isEmpty()) Text(hint, color = Ash, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        field()
-                    }
-                })
-            if (value.isNotEmpty()) IconButton({ change("") }) {
-                Icon(Icons.Outlined.Close, "Clear search", Modifier.size(19.dp))
-            }
+    val shape = RoundedCornerShape(16.dp)
+    Row(Modifier.padding(horizontal = 16.dp).fillMaxWidth().heightIn(min = 46.dp)
+        .clip(shape).background(Color(0xff222227)).padding(start = 12.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.Rounded.Search, null, Modifier.size(22.dp), tint = Ash)
+        BasicTextField(value, change, singleLine = true,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = Paper), cursorBrush = SolidColor(Accent),
+            modifier = Modifier.weight(1f).padding(start = 6.dp, end = 4.dp).heightIn(min = 46.dp)
+                .semantics { contentDescription = hint },
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
+            decorationBox = { field ->
+                Box(contentAlignment = Alignment.CenterStart) {
+                    if (value.isEmpty()) Text(hint, color = Ash, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    field()
+                }
+            })
+        if (value.isNotEmpty()) IconButton({ change("") }, Modifier.size(44.dp)) {
+            Icon(Icons.Rounded.Cancel, "Clear search", Modifier.size(19.dp), tint = Ash)
         }
-        IconButton({ focus.clearFocus(); filters() }, Modifier.size(48.dp).background(
-            if (filtered) Tint else Tile, RoundedCornerShape(13.dp)).border(1.dp, if (filtered) Copper else Edge, RoundedCornerShape(13.dp))) {
-            Icon(Icons.Outlined.Tune, "Filters and sorting", tint = if (filtered) Hot else Paper)
+        VerticalDivider(Modifier.height(21.dp), thickness = .7.dp, color = Color(0xff49494f))
+        IconButton({ focus.clearFocus(); filters() }, Modifier.size(46.dp)) {
+            Box(contentAlignment = Alignment.TopEnd) {
+                Icon(Icons.Rounded.Tune, "Filters and sorting", Modifier.size(22.dp),
+                    tint = if (filtered) Accent else Paper)
+                if (filtered) Box(Modifier.size(7.dp).background(Accent, CircleShape))
+            }
         }
     }
 }
 
 @Composable
 fun Pill(title: String, active: Boolean, choose: () -> Unit, icon: ImageVector? = null) {
-    val bg by animateColorAsState(if (active) Copper else Tile, label = "filter")
-    Row(Modifier.heightIn(min = 46.dp).clip(RoundedCornerShape(22.dp))
-        .semantics { selected = active }.clickable(role = Role.Button, onClick = choose)
-        .padding(vertical = 6.dp).background(bg, CircleShape)
-        .border(1.dp, if (active) Copper else Edge, CircleShape)
+    val bg by animateColorAsState(if (active) Paper else Panel, label = "Filter")
+    Row(Modifier.heightIn(min = 44.dp).clip(CircleShape).semantics { selected = active }
+        .clickable(role = Role.Button, onClick = choose)
+        .padding(vertical = 5.dp).background(bg, CircleShape)
         .padding(horizontal = 14.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-        if (icon != null) Icon(icon, null, Modifier.size(15.dp), tint = if (active) Ink else Ash)
-        Text(title, color = if (active) Well else Paper, fontSize = 13.sp, lineHeight = 18.sp,
-            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium, maxLines = 1)
+        if (icon != null) Icon(icon, null, Modifier.size(16.dp), tint = if (active) Ink else Ash)
+        Text(title, color = if (active) Ink else Paper, fontSize = 14.sp, lineHeight = 19.sp,
+            fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium, maxLines = 1)
     }
 }
 
@@ -142,37 +138,32 @@ fun ChoiceGroup(label: String, choices: List<String>, value: String, change: (St
 }
 
 @Composable
-fun Primary(text: String, icon: ImageVector, modifier: Modifier = Modifier, enabled: Boolean = true, action: () -> Unit) {
-    Button(action, modifier.heightIn(min = 48.dp), enabled = enabled, shape = RoundedCornerShape(14.dp),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)) {
-        Icon(icon, null, Modifier.size(19.dp))
-        Spacer(Modifier.width(8.dp))
-        Text(text, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-    }
-}
-
-@Composable
 fun Empty(title: String, message: String, icon: ImageVector, label: String? = null, action: () -> Unit = {}) {
     Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Icon(icon, null, tint = Copper, modifier = Modifier.size(38.dp))
+        Icon(icon, null, tint = Accent, modifier = Modifier.size(38.dp))
         Text(title, fontSize = 20.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         Text(message, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, color = Ash)
-        if (label != null) Primary(label, Icons.Outlined.ArrowForward, action = action)
+        if (label != null) Primary(label, Icons.Rounded.ChevronRight, action = action)
     }
 }
 
 @Composable
-fun OptionRow(name: String, caption: String, icon: ImageVector, enabled: Boolean = true, action: () -> Unit) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 66.dp).clip(RoundedCornerShape(14.dp))
-        .background(Tile).clickable(enabled = enabled, onClick = action).padding(14.dp),
+fun OptionRow(name: String, caption: String, icon: ImageVector, enabled: Boolean = true,
+              tone: Color = Color(0xffe13458), grouped: Boolean = false, action: () -> Unit) {
+    val shape = if (grouped) RectangleShape else RoundedCornerShape(17.dp)
+    Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).clip(shape).background(Panel)
+        .clickable(enabled = enabled, onClick = action).padding(horizontal = 14.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Icon(icon, null, tint = if (enabled) Copper else Ash)
-        Column(Modifier.weight(1f)) {
-            Text(name, color = if (enabled) Paper else Ash, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
-            if (caption.isNotBlank()) Text(caption, color = Ash, fontSize = 12.sp, lineHeight = 17.sp)
+        Box(Modifier.size(31.dp).background(if (enabled) tone else tone.copy(.55f), RoundedCornerShape(8.dp)),
+            contentAlignment = Alignment.Center) {
+            Icon(icon, null, Modifier.size(21.dp), tint = Color.White)
         }
-        if (enabled) Icon(Icons.Outlined.ChevronRight, null, Modifier.size(19.dp), tint = Ash)
+        Column(Modifier.weight(1f)) {
+            Text(name, color = if (enabled) Paper else Ash, fontWeight = FontWeight.Medium, fontSize = 16.sp)
+            if (caption.isNotBlank()) Text(caption, color = Ash, fontSize = 13.sp, lineHeight = 17.sp)
+        }
+        if (enabled) Icon(Icons.Rounded.ChevronRight, null, Modifier.size(20.dp), tint = Muted)
     }
 }
 
@@ -197,30 +188,44 @@ val Kind.tone: Color get() = when (this) {
 
 @Composable
 fun Avatar(outfit: Outfit?, size: Dp = 42.dp) {
-    Box(Modifier.size(size).clip(CircleShape).background(Well), contentAlignment = Alignment.Center) {
-        if (outfit != null) Art("heads/" + outfit.id + ".png", Modifier.fillMaxSize())
+    val shape = RoundedCornerShape(28)
+    val tone = if (outfit == null) Edge else outfit.glow()
+    Box(Modifier.size(size).clip(shape).background(Brush.linearGradient(listOf(tone.copy(.32f), Well)))
+        .border(.6.dp, Color.White.copy(.10f), shape), contentAlignment = Alignment.Center) {
+        if (outfit != null) Art("heads/" + outfit.id + ".png", Modifier.fillMaxSize().padding(1.dp))
         else Icon(Icons.Outlined.Inventory2, null, tint = Ash)
     }
 }
 
 @Composable
-fun ModLine(e: Entry, checked: Boolean, toggle: () -> Unit, details: () -> Unit, preview: () -> Unit) {
+internal fun NewBadge() {
+    Text("NEW", color = Color(0xff9acbff), fontSize = 10.sp, lineHeight = 14.sp, letterSpacing = .3.sp,
+        fontWeight = FontWeight.Bold, maxLines = 1,
+        modifier = Modifier.padding(end = 5.dp).clip(RoundedCornerShape(5.dp))
+            .background(Color(0xff16385c)).padding(horizontal = 5.dp, vertical = 2.dp))
+}
+
+@Composable
+fun ModLine(e: Entry, checked: Boolean, installed: Boolean, fresh: Boolean, toggle: () -> Unit, details: () -> Unit, preview: () -> Unit) {
     val valid = e.mod.ready
-    val bg by animateColorAsState(if (checked) Color(0xff302720) else Panel, label = "selection")
+    val bg by animateColorAsState(if (checked) Picked else Panel, label = "selection")
     Row(Modifier.fillMaxWidth().background(bg)
         .semantics { if (valid) selected = checked }
         .combinedClickable(onClick = if (valid) toggle else details, onLongClick = preview, onLongClickLabel = "Preview")
-        .padding(start = 12.dp, end = 3.dp).heightIn(min = 86.dp),
+        .padding(start = 12.dp, end = 1.dp).heightIn(min = 80.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Box(contentAlignment = Alignment.BottomEnd) {
-            Avatar(e.outfit, 45.dp)
-            if (checked) Icon(Icons.Outlined.CheckCircle, null,
-                Modifier.size(19.dp).background(Well, CircleShape), tint = Copper)
+            Avatar(e.outfit, 47.dp)
+            if (installed && valid) Icon(Icons.Rounded.CheckCircle, "Installed " + e.mod.name,
+                Modifier.size(19.dp).background(Well, CircleShape), tint = Moss)
         }
         Spacer(Modifier.width(11.dp))
-        Column(Modifier.weight(1f).padding(vertical = 11.dp)) {
-            Text(e.mod.name, color = Paper, fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold,
-                maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Column(Modifier.weight(1f).padding(vertical = 10.dp)) {
+            Row(Modifier.fillMaxWidth()) {
+                if (fresh) NewBadge()
+                Text(e.mod.name, color = Paper, fontSize = 16.sp, lineHeight = 20.sp, letterSpacing = (-.25).sp,
+                    fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
             Text(e.title, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Ash, fontSize = 13.sp, lineHeight = 19.sp)
             Row(Modifier.padding(top = 3.dp), verticalAlignment = Alignment.CenterVertically) {
                 val tone = if (valid) e.kind.tone else Rose
@@ -230,9 +235,9 @@ fun ModLine(e: Entry, checked: Boolean, toggle: () -> Unit, details: () -> Unit,
                 if (e.author.isNotEmpty()) Text("  ·  " + e.author, fontSize = 12.sp, color = Ash, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        Checkbox(checked, { toggle() }, enabled = valid, modifier = Modifier.semantics { contentDescription = "Select " + e.mod.name })
-        IconButton(details, Modifier.width(36.dp)) {
-            Icon(Icons.Outlined.MoreVert, "Details for " + e.mod.name, tint = Ash, modifier = Modifier.size(21.dp))
+        SelectionCircle(checked, "Select " + e.mod.name, valid, toggle)
+        IconButton(details, Modifier.width(44.dp)) {
+            Icon(Icons.Rounded.MoreHoriz, "Details for " + e.mod.name, tint = Ash, modifier = Modifier.size(21.dp))
         }
     }
 }

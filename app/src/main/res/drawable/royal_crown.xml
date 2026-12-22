@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp" android:height="64dp" android:viewportWidth="64" android:viewportHeight="64">
+    <!-- The twin bars are cut out of the gold band. -->
+    <path android:fillType="evenOdd" android:pathData="M4.2,20 Q3.8,18 5.6,19.1 L17.7,26.7 Q19.5,27.8 21,25.8 L30.8,12.9 Q32,11.1 33.2,12.9 L43,25.8 Q44.5,27.8 46.3,26.7 L58.4,19.1 Q60.2,18 59.8,20 L52.7,45.7 Q52.4,47 51,47 L13,47 Q11.6,47 11.3,45.7 Z M26.6,30 L30.1,30 L30.1,42 L26.6,42 Z M33.9,30 L37.4,30 L37.4,42 L33.9,42 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="10" android:startY="14" android:endX="53" android:endY="48">
+                <item android:offset="0" android:color="#FFE19C"/>
+                <item android:offset="0.42" android:color="#FFF6D5"/>
+                <item android:offset="0.72" android:color="#EFB35E"/>
+                <item android:offset="1" android:color="#FFDC95"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M14,50 L50,50 Q52,50 51,52.6 L50.5,54 Q50.1,55 48.6,55 L15.4,55 Q13.9,55 13.5,54 L13,52.6 Q12,50 14,50Z" android:fillColor="#FFD488"/>
+    <path android:pathData="M32,1 L33.7,5.2 L38,7 L33.7,8.6 L32,11 L30.3,8.6 L26,7 L30.3,5.2 Z M14,10 L15.5,14 L19.5,15.5 L15.5,17 L14,21 L12.5,17 L8.5,15.5 L12.5,14 Z M50,10 L51.5,14 L55.5,15.5 L51.5,17 L50,21 L48.5,17 L44.5,15.5 L48.5,14 Z" android:fillColor="#FFF1BE"/>
+</vector>

@@ -27,18 +27,22 @@ class ModRepository(
 
     companion object {
         // Bumped when the cached ModCacheInfo schema or resolution logic changes.
-        const val MOD_CACHE_FILENAME = "mod_cache_v3.json"
-        private const val MOD_FILELIST_CACHE_FILENAME = "mod_filelist_cache_v1.json"
+        const val MOD_CACHE_FILENAME = "mod_cache_v5.json"
+        private const val MOD_FILELIST_CACHE_FILENAME = "mod_filelist_cache_v2.json"
         private const val CHARACTERS_JSON_FILENAME = "characters.json"
     }
 
     private fun shouldIgnoreModEntry(entryName: String?): Boolean {
+        // Capture the PC marker name for resolution only. Never read its contents.
+        if (entryName != null && entryName.endsWith(".modfile", true)) {
+            return ModEntryUtils.shouldIgnoreModEntry(entryName.dropLast(8) + "marker.png")
+        }
         return ModEntryUtils.shouldIgnoreModEntry(entryName)
     }
 
     private val gson = Gson()
 
-    private data class ScannedModCandidate(
+    internal data class ScannedModCandidate(
         val uriString: String,
         val lastModified: Long,
         val name: String,
@@ -47,10 +51,47 @@ class ModRepository(
         val modDetails: ModDetails
     )
 
-    suspend fun scanMods(dirUri: Uri): List<ModInfo> {
+    // Use a previous Beta 9 listing if it belonged to this very tree. A brand
+    // new folder with no history is a baseline, even if it has hundreds of ZIPs.
+    internal fun previousSources(tree: Uri): Set<String>? {
+        val keys = loadFileListCache().keys
+        if (keys.isEmpty()) return null
+        return keys.takeIf { entries -> entries.all { s ->
+            val doc = Uri.parse(s)
+            doc.authority == tree.authority && runCatching {
+                DocumentsContract.getTreeDocumentId(doc) == DocumentsContract.getTreeDocumentId(tree)
+            }.getOrDefault(false)
+        } }
+    }
+
+    // A foreground check reads only the top-level cursor. Avoid reopening hundreds
+    // of ZIPs each time the user returns from a file manager or the game.
+    internal fun changed(tree: Uri, rows: List<ModInfo>): Boolean {
+        val before = rows.associate { it.sourceUri to it.modifiedAt }
+        val root = DocumentsContract.buildChildDocumentsUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
+        val columns = arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+            DocumentsContract.Document.COLUMN_DISPLAY_NAME, DocumentsContract.Document.COLUMN_MIME_TYPE,
+            DocumentsContract.Document.COLUMN_LAST_MODIFIED)
+        val now = mutableMapOf<Uri, Long>()
+        context.contentResolver.query(root, columns, null, null, null)?.use { cursor ->
+            val id = cursor.getColumnIndexOrThrow(columns[0])
+            val name = cursor.getColumnIndexOrThrow(columns[1])
+            val type = cursor.getColumnIndexOrThrow(columns[2])
+            val time = cursor.getColumnIndexOrThrow(columns[3])
+            while (cursor.moveToNext()) {
+                val doc = cursor.getString(id) ?: continue
+                val label = cursor.getString(name) ?: continue
+                if (cursor.getString(type) == DocumentsContract.Document.MIME_TYPE_DIR || label.endsWith(".zip", true))
+                    now[DocumentsContract.buildDocumentUriUsingTree(tree, doc)] = cursor.getLong(time)
+            }
+        } ?: throw java.io.IOException("Folder unavailable")
+        return now != before
+    }
+
+    suspend fun scanMods(dirUri: Uri, fullScan: Boolean = false): List<ModInfo> {
         return withContext(Dispatchers.IO) {
-            val existingCache = loadModCache()
-            val existingFileListCache = loadFileListCache()
+            val existingCache = if (fullScan) emptyMap() else loadModCache()
+            val existingFileListCache = if (fullScan) emptyMap() else loadFileListCache()
             val newCache = mutableMapOf<String, ModCacheInfo>()
             val newFileListCache = mutableMapOf<String, ModFileListCacheEntry>()
             val tempModsList = mutableListOf<ModInfo>()
@@ -95,25 +136,7 @@ class ModRepository(
 
                     if (cachedInfo != null && uriString in newFileListCache && cachedInfo.lastModified == lastModified) {
                         newCache[uriString] = cachedInfo
-                        tempModsList.add(
-                            ModInfo(
-                                name = cachedInfo.name,
-                                character = cachedInfo.character,
-                                costume = cachedInfo.costume,
-                                type = cachedInfo.type,
-                                assetId = cachedFileList?.fileId,
-                                modifiedAt = lastModified,
-                                uri = fileUri,
-                                targetHashedName = cachedInfo.targetHashedName,
-                                isDirectory = cachedInfo.isDirectory,
-                                resolutionState = cachedInfo.resolutionState,
-                                targetHash = cachedInfo.targetHash,
-                                resolvedFamilyKey = cachedInfo.resolvedFamilyKey,
-                                unresolvedFiles = cachedInfo.unresolvedFiles,
-                                errorReason = cachedInfo.errorReason,
-                                alternativeHashes = cachedInfo.alternativeHashes
-                            )
-                        )
+                        tempModsList.addAll(expand(cachedInfo, fileUri, requireNotNull(cachedFileList)))
                     } else {
                         val modDetails = if (cachedFileList != null && lastModified > 0 && cachedFileList.name == modName && cachedFileList.lastModified == lastModified) {
                             ModDetails(cachedFileList.fileId, cachedFileList.fileNames)
@@ -180,82 +203,10 @@ class ModRepository(
                 }
 
                 candidates.forEachIndexed { index, candidate ->
-                    val resolvePayload = resultsById[index] ?: buildResolverFallback(candidate.modDetails.fileNames)
-                    val resolutionState = parseResolutionState(resolvePayload)
-                    val targetHash = resolvePayload.optNullableString("targetHash")
-                    val resolvedFamilyKey = resolvePayload.optNullableString("resolvedFamilyKey")
-                    val unresolvedFiles = jsonArrayToStringList(resolvePayload.optJSONArray("unresolvedFiles"))
-                    val errorReason = resolvePayload.optNullableString("errorReason")
-                    val alternativeHashes = jsonArrayToStringList(resolvePayload.optJSONArray("candidateHashes"))
-                        .filter { it != targetHash }
-                    val bestMatch = characterRepository.findBestMatch(candidate.modDetails.fileId, candidate.modDetails.fileNames)
-
-                    val displayCharacter: String
-                    val displayCostume: String
-                    val displayType: String
-                    when {
-                        resolutionState == ResolutionState.INVALID -> {
-                            displayCharacter = "Invalid Mod"
-                            displayCostume = "Split Required"
-                            displayType = "invalid"
-                        }
-                        resolutionState == ResolutionState.UNKNOWN -> {
-                            displayCharacter = "Unknown"
-                            displayCostume = "Unknown"
-                            displayType = "unknown"
-                        }
-                        bestMatch != null -> {
-                            displayCharacter = bestMatch.character
-                            displayCostume = bestMatch.costume
-                            displayType = bestMatch.type
-                        }
-                        else -> {
-                            val fallbackType = inferFallbackType(resolvedFamilyKey, candidate.modDetails.fileNames)
-                            val fallbackLabel = (resolvedFamilyKey ?: candidate.modDetails.fileId)?.uppercase()
-                            displayCharacter = fallbackLabel ?: "Other"
-                            displayCostume = if (fallbackLabel != null) "New / Unlisted" else "Other"
-                            displayType = fallbackType
-                        }
-                    }
-
-                    val resolvedHash = targetHash
-                    val newCacheInfo = ModCacheInfo(
-                        uriString = candidate.uriString,
-                        lastModified = candidate.lastModified,
-                        name = candidate.name,
-                        character = displayCharacter,
-                        costume = displayCostume,
-                        type = displayType,
-                        targetHashedName = resolvedHash,
-                        isDirectory = candidate.isDirectory,
-                        resolutionState = resolutionState,
-                        targetHash = resolvedHash,
-                        resolvedFamilyKey = resolvedFamilyKey,
-                        unresolvedFiles = unresolvedFiles,
-                        errorReason = errorReason,
-                        alternativeHashes = alternativeHashes
-                    )
-                    newCache[candidate.uriString] = newCacheInfo
-
-                    tempModsList.add(
-                        ModInfo(
-                            name = candidate.name,
-                            character = displayCharacter,
-                            costume = displayCostume,
-                            type = displayType,
-                            assetId = candidate.modDetails.fileId,
-                            modifiedAt = candidate.lastModified,
-                            uri = candidate.uri,
-                            targetHashedName = resolvedHash,
-                            isDirectory = candidate.isDirectory,
-                            resolutionState = resolutionState,
-                            targetHash = resolvedHash,
-                            resolvedFamilyKey = resolvedFamilyKey,
-                            unresolvedFiles = unresolvedFiles,
-                            errorReason = errorReason,
-                            alternativeHashes = alternativeHashes
-                        )
-                    )
+                    val result = resultsById[index] ?: buildResolverFallback(candidate.modDetails.fileNames)
+                    val cache = cacheResult(candidate, result)
+                    newCache[candidate.uriString] = cache
+                    tempModsList.addAll(expand(cache, candidate.uri, newFileListCache.getValue(candidate.uriString)))
                 }
             }
 
@@ -264,6 +215,70 @@ class ModRepository(
             tempModsList.sortedBy { it.name }
         }
     }
+
+    internal fun cacheResult(candidate: ScannedModCandidate, result: JSONObject): ModCacheInfo {
+        val parts = result.optJSONArray("parts")
+        val count = parts?.length() ?: 0
+        val all = if (count > 0) List(count) { requireNotNull(parts).getJSONObject(it) } else listOf(result)
+        val seen = mutableSetOf<String>()
+        val records = all.map { payload ->
+            val state = parseResolutionState(payload)
+            val target = payload.optNullableString("targetHash")
+            val family = payload.optNullableString("resolvedFamilyKey")
+            val files = payload.optJSONObject("pcFiles")?.let { obj ->
+                obj.keys().asSequence().associateWith { obj.getString(it) }
+            }.orEmpty()
+            val fileNames = if (files.isEmpty()) candidate.modDetails.fileNames else files.values.toList()
+            val fileId = family?.let { characterRepository.extractFileId(it) }
+                ?: if (files.isNotEmpty()) fileNames.firstNotNullOfOrNull(characterRepository::extractFileId)
+                else candidate.modDetails.fileId
+            val best = characterRepository.findBestMatch(fileId, fileNames)
+            val (character, costume, type) = when {
+                state == ResolutionState.INVALID -> Triple("Needs review", "Check files", "invalid")
+                state == ResolutionState.UNKNOWN -> Triple("Unknown", "Unknown", "unknown")
+                best != null -> Triple(best.character, best.costume, best.type)
+                else -> Triple((family ?: fileId)?.uppercase() ?: "Other",
+                    if (family != null || fileId != null) "New / Unlisted" else "Other",
+                    inferFallbackType(family, fileNames))
+            }
+            // Keep the real SAF document URI separate from a logical selection ID.
+            // The first single-target mod retains its original profile ID.
+            val label = family ?: target ?: "Unmatched files"
+            var id = candidate.uriString
+            var name = candidate.name
+            if (count > 1) {
+                val base = "studio-" + (family ?: target ?: "unmatched")
+                var key = base
+                var ordinal = 1
+                while (!seen.add(key)) key = base + "-" + (++ordinal)
+                id = candidate.uri.buildUpon().fragment(key).build().toString()
+                name += " · " + label + if (ordinal > 1) " ($ordinal)" else ""
+            }
+            ModCacheInfo(uriString = id, lastModified = candidate.lastModified, name = name, character = character,
+                costume = costume, type = type, targetHashedName = target, isDirectory = candidate.isDirectory,
+                resolutionState = state, targetHash = target, resolvedFamilyKey = family,
+                unresolvedFiles = jsonArrayToStringList(payload.optJSONArray("unresolvedFiles")),
+                errorReason = payload.optNullableString("errorReason"),
+                alternativeHashes = jsonArrayToStringList(payload.optJSONArray("candidateHashes")).filter { it != target },
+                pcFiles = files)
+        }
+        return records.first().copy(siblings = records.drop(1))
+    }
+
+    internal fun expand(cached: ModCacheInfo, source: Uri, listing: ModFileListCacheEntry): List<ModInfo> =
+        (listOf(cached) + cached.siblings).map { info ->
+            val assets = if (info.pcFiles.isEmpty()) listing.fileNames.filterNot { it.endsWith(".modfile", true) }
+                else info.pcFiles.values.toList()
+            val asset = if (cached.siblings.isEmpty() && info.pcFiles.isEmpty()) listing.fileId
+                else assets.firstNotNullOfOrNull(characterRepository::extractFileId)
+            ModInfo(name = info.name, character = info.character, costume = info.costume, type = info.type,
+                assetId = asset, modifiedAt = info.lastModified, uri = Uri.parse(info.uriString),
+                targetHashedName = info.targetHashedName, isDirectory = info.isDirectory,
+                resolutionState = info.resolutionState, targetHash = info.targetHash,
+                resolvedFamilyKey = info.resolvedFamilyKey, unresolvedFiles = info.unresolvedFiles,
+                errorReason = info.errorReason, alternativeHashes = info.alternativeHashes,
+                pcFiles = info.pcFiles, assetNames = assets, sourceUri = source)
+        }
 
     private fun getModCacheFile(): File {
         return File(context.filesDir, MOD_CACHE_FILENAME)

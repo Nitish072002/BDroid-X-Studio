@@ -2,7 +2,7 @@ from PIL import Image, ImageFile
 import os
 import ctypes
 from ctypes import *
-from .spine_skeleton import convert_skeleton_file, SpineFormatError
+from .spine_skeleton import convert_skeleton_file, selected_skeleton, SpineFormatError
 import tempfile
 import gc
 import re
@@ -198,6 +198,7 @@ def _build_file_index(working_dir: str) -> dict:
 
 
 from utils.atlas_operations import parse_atlas_file, offset_and_scale_atlas_sprites
+from pc_skins import drop_duplicate_skeletons, page_index, page_pattern
 
 
 def _find_atlas_path(mod_dir_path: str, base_name: str):
@@ -249,10 +250,11 @@ def _pack_shelf_2d(group_images: list, max_width: int = MAX_ATLAS_PAGE_DIM):
 def _merge_spine_assets(mod_dir_path, base_name, target_count, report_progress, target_texture_names=None):
     report_progress(f"Starting Spine asset merge for '{base_name}' in temporary directory.")
 
-    _png_pattern = re.compile(rf'^{re.escape(base_name)}(_\d+)?\.png$', re.IGNORECASE)
+    _pages = page_pattern(base_name)
     original_png_files = [
         os.path.join(mod_dir_path, f) for f in os.listdir(mod_dir_path)
-        if os.path.isfile(os.path.join(mod_dir_path, f)) and _png_pattern.match(f)
+        if os.path.isfile(os.path.join(mod_dir_path, f))
+        and f.lower().endswith('.png') and _pages.match(f[:-4])
     ]
     original_atlas_path = _find_atlas_path(mod_dir_path, base_name)
 
@@ -263,12 +265,9 @@ def _merge_spine_assets(mod_dir_path, base_name, target_count, report_progress, 
     if err or not atlas_db:
         return f"Could not parse atlas file: {err or 'empty atlas'}"
 
-    # Sort pngs naturally (_2 before _10)
+    # Sort pngs naturally (page 2 before page 10)
     def sort_key(filename):
-        if filename.lower() == f"{base_name.lower()}.png":
-            return (0, 0)
-        match = re.search(r'_(\d+)\.png$', filename, re.IGNORECASE)
-        return (1, int(match.group(1))) if match else (2, float('inf'))
+        return page_index(os.path.splitext(filename)[0], base_name)
 
     original_png_files.sort(key=lambda x: sort_key(os.path.basename(x)))
 
@@ -512,7 +511,7 @@ def _asset_objects(asset_map, target_asset_name: str, type_name: str = None):
     return objects
 
 
-def repack_bundle(original_bundle_path: str, modded_assets_folder: str, output_path: str, use_astc: bool, progress_callback=None):
+def repack_bundle(original_bundle_path: str, modded_assets_folder: str, output_path: str, use_astc: bool, progress_callback=None, pc_skin=False, animation_choices=None):
     """
     Repack a unity bundle with modded assets.
     Returns a tuple: (success: bool, message: str)
@@ -550,6 +549,8 @@ def repack_bundle(original_bundle_path: str, modded_assets_folder: str, output_p
                     name = getattr(data, 'm_Name', None)
                 if name:
                     key = name.lower()
+                    if pc_skin and obj.type.name == "TextAsset" and key.endswith(('.skel.bytes', '.skel.txt', '.atlas.txt')):
+                        key = key.rsplit('.', 1)[0]
                     asset_map.setdefault(key, []).append(obj)
                     if obj.type.name == "Texture2D" and key not in texture_original_names:
                         texture_original_names[key] = name
@@ -566,7 +567,7 @@ def repack_bundle(original_bundle_path: str, modded_assets_folder: str, output_p
             report_progress(f"Detected {len(spine_mods_to_process)} unique Spine mods for pre-processing: {list(spine_mods_to_process.keys())}")
             for spine_base_name, mod_dir_path in spine_mods_to_process.items():
                 report_progress(f"--- Processing: {spine_base_name} ---")
-                pattern = re.compile(rf"^{re.escape(spine_base_name)}(_\d+)?$", re.IGNORECASE)
+                pattern = page_pattern(spine_base_name)
 
                 matching_tex_keys = [
                     key for key in texture_original_names
@@ -574,21 +575,23 @@ def repack_bundle(original_bundle_path: str, modded_assets_folder: str, output_p
                 ]
 
                 def _tex_sort_key(k):
-                    if k == spine_base_name.lower():
-                        return (0, 0)
-                    m = re.search(r'_(\d+)$', k)
-                    return (1, int(m.group(1))) if m else (2, float('inf'))
+                    return page_index(k, spine_base_name)
 
                 matching_tex_keys.sort(key=_tex_sort_key)
                 target_texture_names = [texture_original_names[k] for k in matching_tex_keys]
                 original_texture_count = len(target_texture_names)
+                if pc_skin:
+                    from pc_skins import align_texture_pages
+                    if align_texture_pages(mod_dir_path, spine_base_name, target_texture_names):
+                        file_index = _build_file_index(working_dir)
+                        report_progress("Mapped PC pages to Android texture names.")
 
                 report_progress(f"Found {original_texture_count} matching textures in the original game file for {spine_base_name}.")
 
-                _mod_png_pattern = re.compile(rf'^{re.escape(spine_base_name)}(_\d+)?\.png$', re.IGNORECASE)
                 mod_texture_count = sum(
                     1 for f in os.listdir(mod_dir_path)
-                    if os.path.isfile(os.path.join(mod_dir_path, f)) and _mod_png_pattern.match(f)
+                    if os.path.isfile(os.path.join(mod_dir_path, f))
+                    and f.lower().endswith('.png') and pattern.match(f[:-4])
                 )
                 report_progress(f"Mod has {mod_texture_count} textures for {spine_base_name}.")
 
@@ -613,7 +616,8 @@ def repack_bundle(original_bundle_path: str, modded_assets_folder: str, output_p
                     report_progress("Texture count matches or is lower, no merge needed.")
 
         # 直接使用索引中的檔案列表
-        mod_files = file_index['all_files']
+        mod_files = drop_duplicate_skeletons(
+            file_index['all_files'], convert_skeleton_file, report_progress)
 
         # ========== 階段一：分類所有 mod 檔案 ==========
         report_progress("Phase 1: Categorizing mod files...")
@@ -663,6 +667,17 @@ def repack_bundle(original_bundle_path: str, modded_assets_folder: str, output_p
                 else:
                     unmatched_mod_files.append(mod_filename)
 
+        # One job can contain several mods and may retry different Android
+        # bundles. A requested variant must bind to exactly one matching rig.
+        choices = animation_choices or {}
+        for key in choices:
+            if sum(1 for _, name in skeleton_files if name == key) != 1:
+                return False, ("Missing or ambiguous animation target " + key +
+                               ". Check your selection or reset animation choices."), unmatched_mod_files
+
+        if pc_skin and unmatched_mod_files:
+            return False, "Android bundle lacks " + ", ".join(unmatched_mod_files[:5]), unmatched_mod_files
+
         if unmatched_mod_files:
             report_progress("WARNING: {} file(s) did not match any asset in this bundle: {}".format(
                 len(unmatched_mod_files), ', '.join(sorted(unmatched_mod_files)[:8])))
@@ -688,7 +703,12 @@ def repack_bundle(original_bundle_path: str, modded_assets_folder: str, output_p
                 skel_binary_data, source_version, converted = convert_skeleton_file(mod_filepath, warnings)
                 if converted:
                     report_progress(f"{current_progress}Converted Spine {source_version} -> 4.2 ({len(skel_binary_data)} bytes)")
-                else:
+                if target_asset_name in choices:
+                    choice = choices[target_asset_name]
+                    skel_binary_data = selected_skeleton(mod_filepath, skel_binary_data, choice)
+                    for base, variant in choice['tracks'].items():
+                        report_progress(f"{current_progress}{base} now plays {variant}")
+                elif not converted:
                     report_progress(f"{current_progress}Already Spine {source_version}, copied as-is")
                 for warning in warnings[:5]:
                     report_progress(f"{current_progress}Note: {warning}")

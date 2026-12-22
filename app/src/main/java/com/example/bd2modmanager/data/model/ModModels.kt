@@ -23,8 +23,21 @@ data class ModInfo(
     val resolvedFamilyKey: String? = null,
     val unresolvedFiles: List<String> = emptyList(),
     val errorReason: String? = null,
-    val alternativeHashes: List<String> = emptyList()
+    val alternativeHashes: List<String> = emptyList(),
+    val pcFiles: Map<String, String> = emptyMap(),
+    val assetNames: List<String> = emptyList(),
+    val sourceUri: Uri = uri
 )
+
+internal fun ModInfo.installKeys(): Set<String> {
+    val names = if (pcFiles.isEmpty()) assetNames else pcFiles.values
+    return names.mapTo(mutableSetOf()) {
+        it.replace('\\','/').substringAfterLast('/').lowercase()
+            .replace(Regex("""\.skel\.(txt|bytes)$"""), ".skel")
+            .replace(Regex("""\.atlas\.txt$"""), ".atlas")
+            .replace(Regex("""\.json$"""), ".skel")
+    }.ifEmpty { setOf(resolvedFamilyKey ?: targetHash.orEmpty()) }
+}
 
 data class ModCacheInfo(
     val uriString: String,
@@ -40,7 +53,9 @@ data class ModCacheInfo(
     val resolvedFamilyKey: String? = null,
     val unresolvedFiles: List<String> = emptyList(),
     val errorReason: String? = null,
-    val alternativeHashes: List<String> = emptyList()
+    val alternativeHashes: List<String> = emptyList(),
+    val pcFiles: Map<String, String> = emptyMap(),
+    val siblings: List<ModCacheInfo> = emptyList()
 )
 
 data class CharacterInfo(val character: String, val costume: String, val type: String, val hashedName: String)

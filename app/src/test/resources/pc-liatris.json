@@ -1,0 +1,175 @@
+{
+  "index": {
+    "bundles": {
+      "standing": {
+        "hash": "idle1"
+      },
+      "cut": {
+        "hash": "cut1"
+      }
+    },
+    "exact": {
+      "char001206": {
+        "standing": 12
+      },
+      "cutscene_char001206": {
+        "cut": 12
+      }
+    }
+  },
+  "files": [
+    "PC/char001206.modfile",
+    "PC/intro.modfile",
+    "PC/Neon.atlas",
+    "PC/Neon.skel",
+    "PC/Textures/page.png",
+    "PC/preview.png",
+    "PC/Cut/cutscene_char001206.modfile",
+    "PC/Cut/cutscene_char001206.json",
+    "PC/Cut/cutscene_char001206.atlas",
+    "PC/Cut/cutscene_char001206.png"
+  ],
+  "result": {
+    "targetHash": "standing",
+    "resolvedFamilyKey": "char001206",
+    "resolvedTargets": [
+      {
+        "originalFileName": "char001206.skel",
+        "resolvedAssetKey": "char001206",
+        "resolvedBundleName": "standing",
+        "targetHash": "standing",
+        "familyKey": "char001206",
+        "assetType": "TextAsset",
+        "matchStrategy": "EXACT",
+        "confidence": 1.0
+      },
+      {
+        "originalFileName": "char001206.atlas",
+        "resolvedAssetKey": "char001206",
+        "resolvedBundleName": "standing",
+        "targetHash": "standing",
+        "familyKey": "char001206",
+        "assetType": "TextAsset",
+        "matchStrategy": "EXACT",
+        "confidence": 1.0
+      },
+      {
+        "originalFileName": "char001206.png",
+        "resolvedAssetKey": "char001206",
+        "resolvedBundleName": "standing",
+        "targetHash": "standing",
+        "familyKey": "char001206",
+        "assetType": "Texture2D",
+        "matchStrategy": "EXACT",
+        "confidence": 1.0
+      }
+    ],
+    "unresolvedFiles": [],
+    "candidateHashes": [
+      "standing"
+    ],
+    "resolutionState": "KNOWN",
+    "errorReason": null,
+    "pcFiles": {
+      "PC/Neon.skel": "char001206.skel",
+      "PC/Neon.atlas": "char001206.atlas",
+      "PC/Textures/page.png": "char001206.png"
+    },
+    "parts": [
+      {
+        "targetHash": "standing",
+        "resolvedFamilyKey": "char001206",
+        "resolvedTargets": [
+          {
+            "originalFileName": "char001206.skel",
+            "resolvedAssetKey": "char001206",
+            "resolvedBundleName": "standing",
+            "targetHash": "standing",
+            "familyKey": "char001206",
+            "assetType": "TextAsset",
+            "matchStrategy": "EXACT",
+            "confidence": 1.0
+          },
+          {
+            "originalFileName": "char001206.atlas",
+            "resolvedAssetKey": "char001206",
+            "resolvedBundleName": "standing",
+            "targetHash": "standing",
+            "familyKey": "char001206",
+            "assetType": "TextAsset",
+            "matchStrategy": "EXACT",
+            "confidence": 1.0
+          },
+          {
+            "originalFileName": "char001206.png",
+            "resolvedAssetKey": "char001206",
+            "resolvedBundleName": "standing",
+            "targetHash": "standing",
+            "familyKey": "char001206",
+            "assetType": "Texture2D",
+            "matchStrategy": "EXACT",
+            "confidence": 1.0
+          }
+        ],
+        "unresolvedFiles": [],
+        "candidateHashes": [
+          "standing"
+        ],
+        "resolutionState": "KNOWN",
+        "errorReason": null,
+        "pcFiles": {
+          "PC/Neon.skel": "char001206.skel",
+          "PC/Neon.atlas": "char001206.atlas",
+          "PC/Textures/page.png": "char001206.png"
+        }
+      },
+      {
+        "targetHash": "cut",
+        "resolvedFamilyKey": "cutscene_char001206",
+        "resolvedTargets": [
+          {
+            "originalFileName": "cutscene_char001206.json",
+            "resolvedAssetKey": "cutscene_char001206",
+            "resolvedBundleName": "cut",
+            "targetHash": "cut",
+            "familyKey": "cutscene_char001206",
+            "assetType": "JsonSkeleton",
+            "matchStrategy": "EXACT",
+            "confidence": 1.0
+          },
+          {
+            "originalFileName": "cutscene_char001206.atlas",
+            "resolvedAssetKey": "cutscene_char001206",
+            "resolvedBundleName": "cut",
+            "targetHash": "cut",
+            "familyKey": "cutscene_char001206",
+            "assetType": "TextAsset",
+            "matchStrategy": "EXACT",
+            "confidence": 1.0
+          },
+          {
+            "originalFileName": "cutscene_char001206.png",
+            "resolvedAssetKey": "cutscene_char001206",
+            "resolvedBundleName": "cut",
+            "targetHash": "cut",
+            "familyKey": "cutscene_char001206",
+            "assetType": "Texture2D",
+            "matchStrategy": "EXACT",
+            "confidence": 1.0
+          }
+        ],
+        "unresolvedFiles": [],
+        "candidateHashes": [
+          "cut"
+        ],
+        "resolutionState": "KNOWN",
+        "errorReason": null,
+        "pcFiles": {
+          "PC/Cut/cutscene_char001206.json": "cutscene_char001206.json",
+          "PC/Cut/cutscene_char001206.atlas": "cutscene_char001206.atlas",
+          "PC/Cut/cutscene_char001206.png": "cutscene_char001206.png"
+        }
+      }
+    ]
+  }
+}

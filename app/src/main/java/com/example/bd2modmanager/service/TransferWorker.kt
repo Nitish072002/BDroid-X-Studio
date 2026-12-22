@@ -1,10 +1,12 @@
 package com.example.bd2modmanager.service
 
+import com.example.bd2modmanager.R
 import android.app.Service
 import android.content.Intent
 import android.net.Uri
 import android.os.IBinder
 import com.example.bd2modmanager.IFileService
+import com.example.bd2modmanager.ICacheSink
 import com.example.bd2modmanager.ITransferWorker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -45,7 +47,7 @@ class TransferWorker : Service() {
                     true
                 }
                 if (authorized == true) ShizukuManager.ensureServiceBound() else null
-            } ?: return "Could not reach the Shizuku file service. Check that Shizuku is running and Studio is authorized."
+            } ?: return "Could not reach the Shizuku file service. Check that Shizuku is running and " + getString(R.string.app_name) + " is authorized."
             action(remote)
         } catch (e: Exception) {
             ShizukuManager.invalidate()
@@ -59,6 +61,9 @@ class TransferWorker : Service() {
         override fun checkAccess() = callRemote { it.checkAccess() }
         override fun inspect(path: String, byteCount: Long, digest: String) =
             callRemote { it.inspect(path, byteCount, digest) }
+
+        override fun snapshot(path: String, previous: String, sink: ICacheSink) =
+            callRemote { it.snapshot(checkedBundlePath(path), previous, sink) }
 
         override fun writeExport(uri: String, path: String, byteCount: Long, digest: String): String =
             callRemote { remote ->

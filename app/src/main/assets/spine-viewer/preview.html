@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Spine Preview</title>
+    <title>Brown Lust II · Animation preview</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <!-- PixiJS 7.4.3 + official Spine 4.2 runtime (@esotericsoftware/spine-pixi-v7 4.2.120) -->
     <script src="./js/pixi-7.4.3.min.js"></script>
@@ -17,7 +17,7 @@
             <div>Height: <span id="resolution-height"></span>px</div>
         </div>
     </div>
-    <button id="toggle-button"></button>
+    <button id="toggle-button" aria-label="Toggle playback controls"></button>
     <div id="side">
         <div class="control-group">
             <div class="control-group-title">Playback</div>
@@ -42,12 +42,12 @@
             <div class="control-group-title">Scene</div>
              <div class="row">
                 <label for="colorInput">Background</label>
-                <input type="color" id="colorInput" value="#1a1a1a">
+                <input type="color" id="colorInput" value="#08080a">
             </div>
             <div class="row">
-                <button onclick="resetPosition()">Reset Position</button>
-                <button onclick="pauseAnimation()">Pause/Play</button>
-                <button onclick="resetZoom()">Reset Zoom</button>
+                <button onclick="resetPosition()">Center</button>
+                <button onclick="pauseAnimation()">Play / pause</button>
+                <button onclick="resetZoom()">Reset zoom</button>
             </div>
         </div>
 
@@ -58,11 +58,17 @@
 
         <div class="control-group" style="flex-grow: 1; display: flex; flex-direction: column;">
             <div class="control-group-title">Animations</div>
+            <section id="cut-choices" hidden aria-label="In-game animation">
+                <strong id="cut-status" aria-live="polite"></strong>
+                <button type="button" id="use-cut"></button>
+                <p id="cut-hint" aria-live="polite"></p>
+            </section>
             <ol class="list" id="animations"></ol>
         </div>
     </div>
 </main>
 <script src="js/util.js"></script>
+<script src="js/cut-choices.js"></script>
 <script src="preview_renderer.js"></script>
 </body>
 </html>

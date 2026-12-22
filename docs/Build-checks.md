@@ -1,69 +1,137 @@
-# BDroid X Studio 2.0.0-beta4
+# Brown Lust II 2.0.0-beta10
 
-The Android release was assembled with Gradle 8.14.2, JDK 17, SDK 34, Kotlin 1.9.0 and Chaquopy 15.0.1. The archive excludes signing keys and build caches. Studio has an independent beta signature.
+The standard package and the side-by-side Cuts package have version code 20009. Both use the Studio beta certificate, target API 34 and support ARM64 from API 26. The Android build used Gradle 8.14.2, JDK 17, Build Tools 34.0.0 and cached Python dependencies. Both releases passed the APK v2 signature and ZIP alignment checks. All packaged viewer and catalog assets matched the source files. The provider authorities and AndroidX receiver permission follow each application ID.
 
-## Signed APK checks
+| Package | APK SHA-256 |
+| --- | --- |
+| Cuts update | `f97f0ae8cc4a0de29ecf5d2af69f573c903e9e4f61de4bc5ba524712d476785c` |
+| Studio update | `201ece57a9c6c7b2c4cf77ee1b5460dd36a1b0e0b435bf4170e524979967003e` |
 
-- Package ID `com.example.bd2modmanager.studio`, version code 20003, Android API 26 minimum, API 34 target, ARM64
-- APK SHA-256 `38f702ecee2f17bc5402a9e7b0eb375477dfd04e9c0fcd01f8b8ddba50aaddd9`
-- Signing certificate SHA-256 `0f58bd6dcc6a57ce3c5c77faebd98be427d049d78471d9ff871089097c5ee3ca`
-- Android APK signature v2 and four-byte ZIP alignment passed. The release archive passed its CRC check.
-- All 215 head icons, 215 portraits, the banner and the gallery data in the APK matched the source files byte for byte.
-- The package includes the ARM64 ASTC encoder, texture decoder, embedded Python modules, and both Spine viewer pages.
+## Interface and update checks
 
-## File transfer and Android UI tests
+- Both launcher labels resolve to Brown Lust II. The package IDs, signing certificate and Android permission lists match the corresponding Beta 9 builds. Both version codes increased from 20008 to 20009.
+- The Compose tests run with Robolectric on API 34. The screen previews use local fixtures at widths from 320 to 1152 dp, including landscape and a tablet. They cover the start screen, mods, character cards, profiles, settings, restore review and confirmation.
+- The compact selection test selected 541 of 558 sample rows, opened Review and checked that both bulk actions were visible. Another test checked 386 selected entries sharing 300 targets and cancellation without repacking. The settings test exercised quality, compression, launch, navigation and the selection controls.
+- The existing Python bytecode matches Beta 9. Comparisons ignore only the source timestamp field of the Python bytecode header. The new inspection module in each APK matches the tested Python 3.8 source.
 
-All 43 tests passed. Ten host tests use temporary files, including real POSIX permission restrictions and simulated write failures. The other tests use Robolectric on Android API 34. One test applies and restores a sample file with temporary file creation denied, checking both results against the prepared bytes. The storage tests use a local test provider with cached resolver data. The UI tests use sample mod rows. The file transfer and manual shell tests used isolated temporary files. Worker disconnects were simulated using a test double. No physical device was attached. No real game files were used.
+## Installation detection and new mods
 
-- `deniedTempWithMissingFileDoesNotInventNewFile`
-- `actualReadOnlyFileAndDirectoryRefuseChange`
-- `deniedTempBackupSupportsShorterAndLargerBundles`
+- Android tests exercised recovery starting without any receipts, a same-length variant change, a restore, deletion, an alternate target and a catalog change. The test worker rejects any request to write a game file. Additional tests checked cancellation, blocked reads, duplicate variants, unchanged misses, bounded reads, symlinks and a game file that changes mid-scan.
+- Temporary UnityFS test bundles were built locally. The reader distinguished an original, a matching mod, a one-pixel difference, an identical duplicate, a PC texture remap and a PNG-only source. Both A_cut_v2 and A_cut_v3 were recognized without access to saved choices. The test compared the game file digest before and after inspection. The ASTC branch used simulated encoder output on the host.
+- Twelve additional bundle comparisons covered ordinary Android and PC skin inputs, binary and JSON rigs, single-page textures, merged pages and separate pages. Input and game file checksums stayed the same after detection.
+- Tests also covered a file appearing while the app was away, per-folder baselines, source badges surviving rescans and reopening, grouped PC packages, nested ZIP and folder staging, clearing on details, and the independent New and Installed filters.
+
+## Animation compatibility
+
+The source is based on Beta 9, including the supplied Fix 2 changes. The animation changes in the repacker preserve Fix 2’s page mapping and duplicate skeleton handling. Local testing used a user-supplied Spine 4.2.43 cutscene with 13 animations. The mod and game files are excluded from this distribution.
+
+- Four generated UnityFS Android targets were repacked and reopened using the supplied skeleton, atlas and texture. The tests covered the default, V2, V3 and independent choices for two cutscenes. The new base animation matched the requested timeline bytes. With only the first cut changed, all 12 other animation blocks matched their source. Missing targets, a changed file and a missing version produced no output.
+- The Python code packaged in both APKs produced matching V2 and V3 skeletons. The bundled Spine 4.2 JavaScript parser and runtime read the results without rendering. For each choice, bone transforms, slot state, draw order and events matched at all 151 sampled times across the five-second first cut. The second cut and the other tracks were also sampled, for 393 pose comparisons per choice.
+- Both preview scripts passed interaction tests with a simulated document and player. Robolectric exercised Android preview navigation, saving and reloading, independent choices, reset, source conflicts, review and details. The 27 Python unit tests include Fix 2, binary edits, converted JSON, truncated input and stale selections. Four additional UnityFS tests exercise PC skin conversion and texture mapping.
+- Both configurations passed the same 94 Android project tests. They include verified install indicators, Android storage simulations, selection, bulk restoration, interrupted transfers and the preview controls.
+
+These checks used host fixtures and an Android simulation. They did not exercise a physical device, a live game cache, an Android WebView renderer, the native ARM64 compressor, a live Shizuku service or the game’s own camera and playback scripts. The host repacks used RGBA textures. Existing exports and choices use the same data formats.
+
+## Android test names
+
+- `absentAndAlreadyOriginalFilesAreSkipped`
+- `accessFailureOrBadVerificationStopsTheBatch`
 - `actualReadOnlyDirectoryWithWritableFileWorks`
-- `lostHandleRetainsRecoveryFileAndTarget`
-- `destinationSymlinkIsRefused`
-- `backupRefusesIncompleteOrChangedExports`
-- `deniedRenameUsesVerifiedStagedBytes`
-- `failureToBackUpLeavesFileIntact`
-- `writeFailureAfterPartialUpdateRestoresExactBackup`
-- `browseBeforeChoosingFolder`
-- `importAndRefuseDuplicate`
-- `cacheSelectionAndProfileStorage`
-- `toolsAndProfiles`
-- `tablet`
-- `smallWindow`
-- `firstRun`
-- `phoneBrowser`
+- `actualReadOnlyFileAndDirectoryRefuseChange`
+- `aliasedAppCacheUsesExistingOriginalWithoutDownloading`
+- `aliasedFreshOriginalSurvivesVerificationAndCleansUp`
+- `all386PassThroughAliasedCacheAndOriginalPreparation`
 - `allArtworkAndIdentifiers`
-- `separateBatches`
-- `filtersAndMissingProfiles`
-- `landscape`
-- `filterAndSelectionScope`
-- `verificationFailsIfDataChangesAfterCopy`
-- `blockReaderMakesAnExactCopyAndSkipsRepeat`
-- `oversizedStreamKeepsOldFile`
-- `lostReplyDoesNotRepeatWriteAndCompareCanConfirm`
-- `checkModsIsReadOnlyAcrossMixedResults`
-- `transferCheckAndCompareAreReadOnly`
-- `directRestoreButtonShowsProgressAndThenSuccess`
-- `deniedRestoreHasNoBlindRetryOrSameCommand`
-- `lastTransferSurvivesNewRecordInstance`
 - `applyOneModAndRestoreSameTargetWithTempCreationDenied`
+- `arbitraryResponseCannotOverrideCatalogLength`
+- `arrivalsAreFolderScopedPersistAcrossRestartsAndFollowSplitPackages`
+- `backupRefusesIncompleteOrChangedExports`
+- `blockReaderMakesAnExactCopyAndSkipsRepeat`
+- `bothViewerPagesSaveOnlyFromLocalMainFrameAndReloadTheSelection`
+- `brandAndSettingsStayConnected`
+- `browseBeforeChoosingFolder`
+- `cacheSelectionAndProfileStorage`
+- `catalogReadsOnlySelectedQualityAndValidatedTargets`
 - `checkGameFilesDoesNotStartCopyAndRecognizesMatch`
-- `restoreUiKeepsDialogAcrossCheckCopyAndLostProcess`
-- `directBatchButtonShowsProgressAndThenSuccess`
+- `checkModsIsReadOnlyAcrossMixedResults`
+- `compactBulkReviewWithRealisticCounts`
+- `completeUnityBundleWithDifferentCatalogLength`
+- `confirmBeforeRestoringSharedFileAndStopSafely`
+- `deniedReadDoesNotReportAnEmptyVerifiedLibrary`
+- `deniedRenameUsesVerifiedStagedBytes`
+- `deniedRestoreHasNoBlindRetryOrSameCommand`
+- `deniedTempBackupSupportsShorterAndLargerBundles`
+- `deniedTempWithMissingFileDoesNotInventNewFile`
 - `deniedTempWithRemoteStreamVerifiesOnBothSides`
-- `retryRestoreAndOptionalCommand`
-- `truncatedOrChangedExportKeepsOriginalAndCanRetry`
-- `missingGameAndInvalidTargets`
+- `destinationSymlinkIsRefused`
+- `directBatchButtonShowsProgressAndThenSuccess`
+- `directRestoreButtonShowsProgressAndThenSuccess`
+- `disconnectAfterWriteDoesNotRetryOrClaimSuccess`
+- `duplicateNamesAndUnsafePathsAreNeverStaged`
+- `failureToBackUpLeavesFileIntact`
 - `fallbackUsesTheExactBatchAndVerifiesBeforeReplacing`
-- `repackKeepsAccessAndCopySeparate`
+- `fileUriReadsCurrentPrivateOriginalAndLeavesCacheIntact`
+- `filterAndSelectionScope`
+- `filtersAndMissingProfiles`
+- `firstRun`
+- `freshInstallRecoversOnlyMatchingSiblingsThenRechecksTheGame`
+- `galleryTicksOnlyVerifiedKindsAndSurvivesSwitchingViews`
+- `hiddenSelectionAndSharedWarningAreScoped`
+- `importAndRefuseDuplicate`
+- `incompleteAndShadowedVariantsNeverClaimInstallation`
+- `independentCutsPersistAndResetWithoutChangingSiblings`
+- `inspectionReadStagingPreservesNestedOrdinaryArchives`
+- `interruptedAndAmbiguousInspectionsNeverEarnChecks`
+- `landscape`
+- `lastTransferSurvivesNewRecordInstance`
+- `linkedDownloadFolderIsRejectedAndCleanupPreservesItsContents`
+- `linksBelowPrivateRootCannotSupplyCachedOriginal`
+- `lostHandleRetainsRecoveryFileAndTarget`
+- `lostReplyDoesNotRepeatWriteAndCompareCanConfirm`
+- `missingAssetAndDanglingAtlasPageAreRejected`
+- `missingCatalogAndFailedDownloadKeepSelectionAndContinue`
+- `missingGameAndInvalidTargets`
+- `modDetailsAndReviewDisplayTheSavedCutWithoutClaimingInstallation`
+- `nestedFolderReadsOnlyTheChosenDocumentAndSelectedPages`
+- `newAndInstalledAreIndependentAndDetailsAcknowledgeTheBadge`
+- `oversizedStreamKeepsOldFile`
+- `partialTransfersOnlyReportVerifiedTargets`
+- `phoneBrowser`
+- `previewRejectsOtherFamiliesAndConflictingMods`
+- `recoveryUsesTheActualAlternativeAndValidatesCatalogVersions`
 - `renamedFileViaDescriptorAndUnrelatedFiles`
+- `reopenRequiresSameCatalogQualityModRevisionAndActualBytes`
+- `repackKeepsAccessAndCopySeparate`
+- `repeatedPreparationFailuresStopWithoutWriting`
+- `replacementAndBothRestoreModesRemoveOnlyAffectedTicks`
+- `restore386SelectionsOncePerGroupLeavesUnselectedFilesAlone`
+- `restoreFromCharactersShowsVerifiedOrPartialResult`
+- `restoreSelectedStaysVisibleFor386AndCancelDoesNotRepack`
+- `restoreUiKeepsDialogAcrossCheckCopyAndLostProcess`
+- `retryRestoreAndOptionalCommand`
+- `returningToTheAppDetectsANewSourceOnlyOnce`
+- `scannerOutputSurvivesCacheAndRestoresIndependently`
+- `selectionExportOrNonMatchingComparisonCannotMakeATick`
+- `separateBatches`
+- `smallWindow`
+- `snapshotsAreBoundedAndCannotFollowLinksOrEscapeTheGame`
+- `stopAfterFirstWriteVerifiesAndLeavesRemainder`
+- `stopDuringPreparationDoesNotStartWriting`
+- `successfulPreparationResetsFailureCount`
+- `tablet`
+- `toolsAndProfiles`
+- `transferCheckAndCompareAreReadOnly`
+- `truncatedOrChangedExportKeepsOriginalAndCanRetry`
+- `truncatedUnityFileFailsEvenWhenCatalogSizeMatches`
+- `unchangedMissesAreCachedUntilASourceOrGameFileChanges`
+- `verificationFailsIfDataChangesAfterCopy`
+- `verifiedFallbackSurvivesReopenAndRespectsRevisionAndQuality`
+- `writeFailureAfterPartialUpdateRestoresExactBackup`
+- `wrongVersionFailsEvenWithCompleteBundle`
 
-See the README for features that require physical device testing.
+## Embedded Python dependencies
 
-## Embedded Python package versions
-
-The release used the cached Python dependency tree from the previous build. The Python source and dependency specifications are unchanged. Future dependency resolution may produce different versions.
+The cached Python requirement archives match those in the corresponding Beta 9 APK. Dependency specifications remain unchanged.
 
 ```text
 Brotli==1.0.7

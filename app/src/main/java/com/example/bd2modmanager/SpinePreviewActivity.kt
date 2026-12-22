@@ -3,7 +3,10 @@ package com.example.bd2modmanager
 import android.annotation.SuppressLint
 import android.net.Uri
 import android.os.Bundle
+import android.webkit.WebResourceRequest
 import android.webkit.WebView
+import android.webkit.WebViewClient
+import com.example.bd2modmanager.service.AnimationChoices
 import androidx.activity.ComponentActivity
 import java.io.File
 
@@ -39,7 +42,8 @@ class SpinePreviewActivity : ComponentActivity() {
             allowFileAccess = true
             domStorageEnabled = true
             allowFileAccessFromFileURLs = true
-            allowUniversalAccessFromFileURLs = true // Needed for loading local files
+            allowUniversalAccessFromFileURLs = false
+            blockNetworkLoads = true
         }
 
         // Encode paths to be safe for URL
@@ -47,7 +51,33 @@ class SpinePreviewActivity : ComponentActivity() {
         val encodedAtlasPath = Uri.encode(atlasPath)
 
         val htmlFile = if (useSpine42) "preview.html" else "preview_legacy.html"
-        val url = "file:///android_asset/spine-viewer/$htmlFile?skel=$encodedSkelPath&atlas=$encodedAtlasPath"
+        val page = "file:///android_asset/spine-viewer/$htmlFile"
+        val mod = intent.getStringExtra("modKey")
+        val asset = intent.getStringExtra("assetKey")
+        val digest = intent.getStringExtra("skeletonDigest")
+        val choices = AnimationChoices(this)
+        var url = "$page?skel=$encodedSkelPath&atlas=$encodedAtlasPath"
+        if (mod != null && asset != null && digest != null) {
+            val saved = choices.tracks(mod, asset, digest)
+            url += "&choices=" + Uri.encode(saved?.toString() ?: "null")
+        }
+        // The viewer may request a preference update for its own rig only.
+        // No file paths, mod identifiers or transfer operations come from script.
+        webView?.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                val target = request.url
+                if (request.isForMainFrame && view.url?.substringBefore('?') == page &&
+                    target.scheme == "bdroid-cut" && target.host == "use" &&
+                    mod != null && asset != null && digest != null) {
+                    val saved = runCatching {
+                        choices.select(mod, asset, digest, requireNotNull(target.getQueryParameter("base")),
+                            requireNotNull(target.getQueryParameter("track")))
+                    }.isSuccess
+                    view.evaluateJavascript("window.studioCuts.saved($saved)", null)
+                }
+                return true
+            }
+        }
         webView?.loadUrl(url)
     }
 

@@ -38,7 +38,7 @@ class TransferRecoveryTest {
     private var disconnect = false
     private var corrupt = false
     private val worker by lazy {
-        object : ITransferWorker.Stub() {
+        object : TestTransferWorker() {
             override fun checkAccess() = dst.checkAccess()
             override fun inspect(path: String, byteCount: Long, digest: String) = dst.inspect(path, byteCount, digest)
             override fun writeExport(uri: String, path: String, byteCount: Long, digest: String): String {
@@ -179,7 +179,7 @@ class TransferRecoveryTest {
         val replies = listOf("same", "different:editable", "different:locked", "missing")
         val batch = replies.indices.map { file.copy(path = "bundle/$it/__data") }
         var checks = 0
-        val remote = object : ITransferWorker.Stub() {
+        val remote = object : TestTransferWorker() {
             override fun checkAccess() = ""
             override fun inspect(path: String, byteCount: Long, digest: String) = replies[checks++]
             override fun writeExport(uri: String, path: String, byteCount: Long, digest: String): String {
@@ -217,7 +217,7 @@ class TransferRecoveryTest {
     }
 
     @Test fun deniedRestoreHasNoBlindRetryOrSameCommand() {
-        val remote = object : ITransferWorker.Stub() {
+        val remote = object : TestTransferWorker() {
             override fun checkAccess() = ""
             override fun inspect(path: String, byteCount: Long, digest: String) = "different:locked"
             override fun writeExport(uri: String, path: String, byteCount: Long, digest: String) =
@@ -248,7 +248,7 @@ class TransferRecoveryTest {
         target.writeText("old")
         val destination = GameBundleWriter(cache, ExistingBundleUpdate(temp.newFolder("Recovery")),
             createStage = { throw java.nio.file.AccessDeniedException("bdroid-910.tmp") })
-        val remote = object : ITransferWorker.Stub() {
+        val remote = object : TestTransferWorker() {
             override fun checkAccess() = destination.checkAccess()
             override fun inspect(path: String, byteCount: Long, digest: String) =
                 destination.inspect(path, byteCount, digest)
@@ -281,7 +281,7 @@ class TransferRecoveryTest {
         val recovery = temp.newFolder("Recovery")
         val destination = GameBundleWriter(cache, ExistingBundleUpdate(recovery),
             createStage = { throw java.nio.file.AccessDeniedException("bdroid-91.tmp") })
-        val remote = object : ITransferWorker.Stub() {
+        val remote = object : TestTransferWorker() {
             override fun checkAccess() = destination.checkAccess()
             override fun inspect(path: String, byteCount: Long, digest: String) =
                 destination.inspect(path, byteCount, digest)

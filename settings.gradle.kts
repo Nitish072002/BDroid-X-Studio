@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "BD2ModManager"
+rootProject.name = "BrownLustII"
 include(":app")

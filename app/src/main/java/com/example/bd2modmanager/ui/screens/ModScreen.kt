@@ -3,6 +3,14 @@
 package com.example.bd2modmanager.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.automirrored.rounded.ViewList
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import com.example.bd2modmanager.R
+import kotlinx.coroutines.launch
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -52,13 +60,22 @@ internal fun StudioScreen(data: StudioData, actions: Actions) {
     val library = page == Page.MODS || chars
     val filters = if (chars) charFilters else modFilters
     val query = if (chars) charSearch else modSearch
-    val shownMods = remember(entries, data.selected, modSearch, modFilters) {
-        visibleEntries(entries, data.selected, modSearch, modFilters.kind, modFilters.status, modFilters.sort)
+    val verifiedFilter = if (modFilters.status == "Installed") data.installed.keys else emptySet()
+    val shownMods = remember(entries, data.selected, modSearch, modFilters, data.newSources, verifiedFilter) {
+        visibleEntries(entries, data.selected, modSearch, modFilters.kind, modFilters.status, modFilters.sort,
+            data.newSources, verifiedFilter)
     }
     val shownChars = remember(racks, charSearch, charFilters) {
         with(charFilters) { visibleRacks(racks, charSearch, status, element, gender, collab, kind, sort) }
     }
+    val scope = rememberCoroutineScope()
     fun setPage(p: Page) {
+        if (p == page) {
+            if (chars && shownChars.isNotEmpty()) scope.launch { gridState.animateScrollToItem(0) }
+            if (p == Page.MODS && data.folder != null && shownMods.isNotEmpty()) {
+                scope.launch { modState.animateScrollToItem(0) }
+            }
+        }
         focus.clearFocus()
         overlay = null
         page = p
@@ -70,6 +87,7 @@ internal fun StudioScreen(data: StudioData, actions: Actions) {
         else { modFilters = Filters(); modSearch = "" }
     }
     fun details(e: Entry) {
+        actions.seen(e.mod)
         modId = e.uri.toString()
         overlay = Overlay.DETAIL
     }
@@ -103,49 +121,60 @@ internal fun StudioScreen(data: StudioData, actions: Actions) {
             focus.clearFocus()
         } else setPage(Page.MODS)
     }
-    val subtitle = when (page) {
-        Page.MODS -> if (data.folder == null) "BDroid X Studio" else "${data.selected.size} of ${entries.size} selected"
-        Page.CHARACTERS -> "${shownChars.size} costumes · ${shownChars.count { it.items.isNotEmpty() }} with mods"
+    val subtitle = if (library && data.scan.running) {
+        if (data.scan.total == 0) "Checking game files…" else
+            "Checking " + data.scan.checked + "/" + data.scan.total + " · " + data.installed.size + " found"
+    } else if (chars && data.scan.issue != null) {
+        if (data.access != "Connected") "Connect Shizuku in Tools" else "Check game files in Tools"
+    } else when (page) {
+        Page.MODS -> if (data.folder == null) stringResource(R.string.app_name) else "${data.selected.size} of ${entries.size} selected"
+        Page.CHARACTERS -> "${shownChars.size} " + (if (shownChars.size == 1) "costume" else "costumes") +
+            " · ${shownChars.count { row -> row.items.any { it.uri in data.installed } }} installed"
         Page.PROFILES -> "${data.profiles.size} saved · ${data.selected.size} selected"
         Page.TOOLS -> "Settings & utilities"
     }
     BoxWithConstraints(Modifier.fillMaxSize().background(Ink)) {
+        val welcome = page == Page.MODS && data.folder == null
+        if (!welcome) Box(Modifier.fillMaxWidth().height(222.dp).background(
+            Brush.verticalGradient(listOf(Color(0xFF211119), Ink))))
         val wide = maxWidth >= 620.dp
-        val phonePlay = maxWidth >= 355.dp
         val small = maxHeight < 490.dp
         val desktop = maxWidth >= 1030.dp && !small
         val table = maxWidth >= 1000.dp && !small
         val compact = maxWidth < 900.dp || small
-        val typing = WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+        val density = LocalDensity.current
+        val typing = WindowInsets.ime.getBottom(density) > 0
+        val shortHint = maxWidth < 128.dp + 234.dp * density.fontScale
         Row(Modifier.fillMaxSize()) {
             if (wide) SideTabs(page, ::setPage, compact, actions.play)
             Column(Modifier.weight(1f).fillMaxHeight()) {
-                if (!typing || !library) Header(page, subtitle, wide) {
-                    if (page == Page.MODS && data.folder != null) {
-                        IconButton(actions.scan, enabled = !data.busy) {
-                            Icon(Icons.Outlined.Refresh, "Rescan folder")
-                        }
-                        FilledTonalIconButton(actions.add, enabled = !data.busy) {
-                            Icon(Icons.Outlined.Add, "Import ZIP")
-                        }
+                if ((!typing || !library) && !welcome) Header(page, subtitle, small) {
+                    if (page == Page.MODS) {
+                        RoundAction(Icons.Rounded.Refresh, "Rescan folder", enabled = !data.busy, action = actions.scan)
+                        RoundAction(Icons.Rounded.Add, "Import ZIP", enabled = !data.busy, emphasized = true, action = actions.add)
                     }
-                    if (chars) IconButton({ list = !list }) {
-                        Icon(if (list) Icons.Outlined.GridView else Icons.Outlined.ViewList,
-                            if (list) "Grid view" else "List view")
-                    }
-                    if (!wide && library && (phonePlay || data.folder == null && !chars)) IconButton(actions.play) {
-                        Icon(Icons.Outlined.PlayCircleOutline, "Launch game", tint = Copper)
-                    }
+                    if (chars) RoundAction(if (list) Icons.Outlined.GridView else Icons.AutoMirrored.Rounded.ViewList,
+                        if (list) "Grid view" else "List view") { list = !list }
+                    if (!wide && library) RoundAction(Icons.Rounded.PlayArrow, "Launch game", action = actions.play)
                 }
                 if (data.busy && (data.folder != null || page == Page.TOOLS)) {
                     LinearProgressIndicator(Modifier.fillMaxWidth().height(2.dp))
+                } else if (library && data.scan.running && data.scan.total > 0) {
+                    LinearProgressIndicator(progress = { data.scan.checked.toFloat() / data.scan.total },
+                        modifier = Modifier.fillMaxWidth().height(2.dp), color = Hot, trackColor = Tile)
                 }
                 if (chars || (page == Page.MODS && data.folder != null)) {
-                    SearchLine(query, if (chars) "Search characters or costumes" else "Search mods, characters, authors",
+                    val hint = when {
+                        chars && shortHint -> "Search characters"
+                        chars -> "Search characters or costumes"
+                        shortHint -> "Search mods"
+                        else -> "Search mods, characters, authors"
+                    }
+                    SearchLine(query, hint,
                         filters != (if (chars) defaultGallery else Filters()),
                         { if (chars) charSearch = it else modSearch = it },
                         { if (desktop && chars) sidebar = !sidebar else overlay = Overlay.FILTER })
-                    if (!small && !typing) key(chars) { QuickFilters(chars, filters, ::changeFilters) }
+                    if (!small && !typing) key(chars) { QuickFilters(chars, filters, ::changeFilters, data.newSources.size) }
                     else Spacer(Modifier.height(5.dp))
                 }
                 Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -164,7 +193,7 @@ internal fun StudioScreen(data: StudioData, actions: Actions) {
                             shownChars.isEmpty() -> Column(Modifier.verticalScroll(rememberScrollState())) {
                                 Empty("No matches", "Try a different costume or remove filters.", Icons.Outlined.SearchOff, "Clear filters", ::reset)
                             }
-                            else -> Gallery(shownChars, list, data.selected, gridState) {
+                            else -> Gallery(shownChars, list, data.selected, data.installed.keys, gridState) {
                                 outfitId = it.outfit.id
                                 overlay = Overlay.COSTUME
                             }
@@ -187,7 +216,8 @@ internal fun StudioScreen(data: StudioData, actions: Actions) {
         fun close() { overlay = null }
         fun back() { overlay = if (current == Overlay.DETAIL && chars) Overlay.COSTUME else null }
         val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-        ModalBottomSheet(onDismissRequest = ::close, sheetState = sheet, containerColor = Panel, contentColor = Paper) {
+        ModalBottomSheet(onDismissRequest = ::close, sheetState = sheet, containerColor = Well, contentColor = Paper,
+            dragHandle = { BottomSheetDefaults.DragHandle(color = Muted) }) {
             key(current) {
                 when (current) {
                     Overlay.FILTER -> FilterPanel(chars, filters) { changeFilters(it); close() }
